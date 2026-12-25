@@ -51,7 +51,7 @@ const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `https://${siteConfig.domain}/#organization`,
-  sameAs: Object.values(siteConfig.socials),
+  sameAs: [...Object.values(siteConfig.socials), "https://github.com/Logixyn"],
   email: siteConfig.contactEmail,
   logo: `https://${siteConfig.domain}/apple-icon.png`,
   name: siteConfig.name,

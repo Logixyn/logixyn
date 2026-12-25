@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/blog";
 import type { GuideFaq } from "@/components/guides/GuideBody";
 import { GUIDES_PUBLISH_DATE } from "@/lib/resources";
+import { wave2GuidePosts } from "@/lib/wave2-guides";
 
 /* Long-form guides, listed with the posts in lib/blog.ts. */
 
@@ -62,6 +63,7 @@ const costFaq: GuideFaq[] = [
 ];
 
 export const guidePosts: BlogPost[] = [
+  ...wave2GuidePosts,
   {
     slug: "inspection-to-estimate-workflow",
     title: "Closing the inspection-to-estimate handoff for commercial service contractors",
