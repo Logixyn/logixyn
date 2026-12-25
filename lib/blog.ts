@@ -18,6 +18,10 @@ export type BlogPost = {
   date: string;
   related: string;
   about?: string[];
+  /** Short answer shown above the post under "In short". */
+  summary?: string;
+  /** Extra links shown after the related service. */
+  links?: { href: string; label: string }[];
   /** Questions shown on the page; also emitted as FAQPage data. */
   faq?: GuideFaq[];
   body: BlogBlock[];
@@ -32,6 +36,22 @@ export const posts: BlogPost[] = [
     "description": "Start with one change that should travel between two systems. Decide what happens when it arrives twice.",
     "related": "/solutions/connect",
     "date": "2026-12-22",
+    "summary": "To scope an API connector, start with one change that should travel between two systems and decide what happens if it arrives twice. Agree on the stable record ID, which system owns each field and what a blank value means, then replay an interrupted update in a sandbox and confirm the record changed only once.",
+    "links": [
+      { "href": "/services/software-integration", "label": "Custom software and systems integration" },
+      { "href": "/blog/integration-handoff", "label": "Who owns an integration after launch?" },
+      { "href": "/blog/technical-work-package", "label": "How a prime can define an automation work package" }
+    ],
+    "faq": [
+      {
+        "q": "What should an API connector scope define first?",
+        "a": "Define one change that should travel between two systems, the stable record ID, which system owns each field and what a blank value means."
+      },
+      {
+        "q": "How do you test duplicate updates?",
+        "a": "In a sandbox, let the destination save the update, interrupt the acknowledgement and replay the same event, then check that the record changed once."
+      }
+    ],
     "body": [
       "Start with one change that should travel between two systems. Decide what happens when it arrives twice.",
       {
@@ -50,6 +70,21 @@ export const posts: BlogPost[] = [
     "description": "Separate the answer an assistant suggests from the action it is allowed to take.",
     "related": "/solutions/voice-ai",
     "date": "2026-12-22",
+    "summary": "Test an AI agent before it acts by separating the answer it suggests from the action it is allowed to take. Write the expected decision for routine, conflicting and urgent requests first, then disconnect a test dependency such as a calendar and confirm the request stays pending for a person instead of being confirmed.",
+    "links": [
+      { "href": "/services/ai-agents", "label": "AI agents and voice automation" },
+      { "href": "/blog/receptionist-options", "label": "AI receptionist or answering service?" }
+    ],
+    "faq": [
+      {
+        "q": "What should be written before testing an AI agent?",
+        "a": "Write the expected decision for a routine request, conflicting dates and an urgent message, including what the agent may collect, when to stop and who takes over."
+      },
+      {
+        "q": "Why is a transcript not enough?",
+        "a": "A convincing transcript alone cannot show whether an appointment was created. Check the calendar and the staff queue."
+      }
+    ],
     "body": [
       "Separate the answer an assistant suggests from the action it is allowed to take.",
       {
@@ -68,6 +103,22 @@ export const posts: BlogPost[] = [
     "description": "A handoff should let the receiving team diagnose a failed sync without sharing a developer account.",
     "related": "/security",
     "date": "2026-12-22",
+    "summary": "After launch, the team that owns an integration should be able to diagnose a failed sync without sharing a developer account. A good handoff lists each connection and its required operations, names a credential owner, keeps secrets out of runbooks, and rehearses pausing, finding the last successful record and resuming.",
+    "links": [
+      { "href": "/services/software-integration", "label": "Custom software and systems integration" },
+      { "href": "/blog/scope-api-connector", "label": "How to scope an API connector" },
+      { "href": "/solutions", "label": "Logixyn solutions" }
+    ],
+    "faq": [
+      {
+        "q": "Who should own an integration after launch?",
+        "a": "The receiving team should own it, with a named credential owner and enough documented access to diagnose a failed sync without sharing a developer account."
+      },
+      {
+        "q": "How do you rehearse recovery?",
+        "a": "Have a second person pause a test job, find the last successful record and resume from that point, then compare source and destination counts and inspect skipped records."
+      }
+    ],
     "body": [
       "A handoff should let the receiving team diagnose a failed sync without sharing a developer account.",
       {
@@ -86,6 +137,22 @@ export const posts: BlogPost[] = [
     "description": "Describe an independently testable deliverable before sharing project data with a potential partner.",
     "related": "/government",
     "date": "2026-12-22",
+    "summary": "A prime can define an automation work package by describing an independently testable deliverable before sharing project data with a potential partner. Set the boundary, such as synthetic submissions and a routing table in and a prototype with exception tests out, and name the reviewer and review gate before work starts.",
+    "links": [
+      { "href": "/blog/scope-api-connector", "label": "How to scope an API connector" },
+      { "href": "/blog/integration-handoff", "label": "Who owns an integration after launch?" },
+      { "href": "/services", "label": "Technology capabilities" }
+    ],
+    "faq": [
+      {
+        "q": "What belongs in an automation work package?",
+        "a": "An independently testable deliverable, the inputs the prime supplies, the outputs the delivery team returns, and the review gate for recovery and handoff notes."
+      },
+      {
+        "q": "What should preliminary outreach include?",
+        "a": "Keep preliminary outreach limited to public details until the boundary, environment and data restrictions are agreed."
+      }
+    ],
     "body": [
       "Describe an independently testable deliverable before sharing project data with a potential partner.",
       {
@@ -105,6 +172,22 @@ export const posts: BlogPost[] = [
     "description": "Compare frequency, staff time and the cost of errors before choosing a small first project.",
     "related": "/services/workflow-automation",
     "date": "2026-12-22",
+    "summary": "Choose the first workflow to automate by comparing how often a task happens, how much staff time it takes and what an error would cost. Start with a repeatable step that has a clear finish and can be reversed, keep a person approving the result, and compare corrections and missed exceptions with the original process.",
+    "links": [
+      { "href": "/blog/nonprofit-intake", "label": "Nonprofit intake and reporting checklist" },
+      { "href": "/solutions/workflow", "label": "Business process automation" },
+      { "href": "/charlotte", "label": "Workflow automation in Charlotte" }
+    ],
+    "faq": [
+      {
+        "q": "Which workflow should you automate first?",
+        "a": "Start with a repeatable step that has a clear finish and can be reversed, such as suggesting a label for a staff member to approve."
+      },
+      {
+        "q": "What counts as a successful pilot?",
+        "a": "Before the pilot, set a target for time saved and a limit on mistakes, then count corrections and missed exceptions with the team at the end of a week."
+      }
+    ],
     "body": [
       "Start with five recent requests. For each one, write down who received it, what they looked up, who approved the answer and how they knew the job was complete. Include one that went wrong. A repeatable step with a clear finish is easier to test than an entire department.",
       {
@@ -127,6 +210,21 @@ export const posts: BlogPost[] = [
     "description": "Use your call mix to decide where a scripted assistant, a person or a combination makes sense.",
     "related": "/solutions/voice-ai",
     "date": "2026-12-22",
+    "summary": "Choose between an AI receptionist and an answering service by sorting your recent missed calls into published answers, appointment requests and judgment calls. Test both providers on the same calls, including a disconnected calendar and an unavailable transfer line, and compare total monthly costs, including errors and transfers.",
+    "links": [
+      { "href": "/services/ai-agents", "label": "AI agents and voice automation" },
+      { "href": "/blog/agent-review", "label": "How to test an AI agent before it acts" }
+    ],
+    "faq": [
+      {
+        "q": "How should you compare an AI receptionist with an answering service?",
+        "a": "Sort recent missed calls by what they needed, then ask both providers to demonstrate the same handoffs using fictional records."
+      },
+      {
+        "q": "When is a mixed model useful?",
+        "a": "A mixed model can route routine requests with approved answers while preserving a direct human option for complex or sensitive calls."
+      }
+    ],
     "body": [
       "Think of the last ten calls your team missed. Mark the ones that needed a published answer, an appointment request or a judgment call. Then mark any that touched sensitive information. This gives you a short test script for comparing providers.",
       {
@@ -150,6 +248,22 @@ export const posts: BlogPost[] = [
     "description": "Plan a volunteer intake pilot with consent checks, staff review and a reliable count for the board.",
     "related": "/nonprofits",
     "date": "2026-12-22",
+    "summary": "A nonprofit intake and reporting checklist should separate shift requests from verified attendance, keep communication preferences separate from scheduling, and reconcile changes before totals reach the board. In the fictional pantry example, twelve requests, ten confirmations and eight full attendances produce sixteen verified volunteer hours.",
+    "links": [
+      { "href": "/blog/first-workflow", "label": "Which workflow should you automate first?" },
+      { "href": "/solutions/workflow", "label": "Routing routine requests for approval" },
+      { "href": "/charlotte", "label": "Technology solutions in Charlotte" }
+    ],
+    "faq": [
+      {
+        "q": "Why separate volunteer requests from attendance?",
+        "a": "Counting submissions as hours worked would overstate the result, so record distinct statuses for requested, confirmed, attended and canceled."
+      },
+      {
+        "q": "What should a board report use?",
+        "a": "Use verified attendance after the coordinator reconciles changes, not the number of sign-up submissions."
+      }
+    ],
     "body": [
       "Take a fictional food pantry offering two Saturday shifts. Volunteers sign up through a form, a coordinator confirms attendance and a program manager reports hours. Counting submissions as hours worked would overstate the result. Design the workflow around what the report actually needs.",
       {

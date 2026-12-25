@@ -12,7 +12,28 @@ const content = [
   "Measure the pilot|Compare staff handling time, corrections and missed handoffs with a similar week before the pilot. Include software fees when deciding whether to expand.",
   "Discuss Your Project|/contact?topic=workflow-automation",
   "Property inbox case study|/portfolio/email-automation",
-  "Choose your first workflow|/blog/first-workflow"
+  "Choose your first workflow|/blog/first-workflow",
+  "Business process automation|/solutions/workflow",
+  "Who owns an integration after launch|/blog/integration-handoff",
+  "Workflow automation in Charlotte|/charlotte"
+];
+
+const opening =
+  "Workflow automation at Logixyn starts by tracing how one request moves from the inbox to the person who completes it. We identify the steps that still need staff approval, test exceptions such as duplicates and schedule changes, and measure a pilot by handling time, corrections and missed handoffs before deciding whether to expand.";
+
+const faqs = [
+  {
+    q: "Which workflow should we automate first?",
+    a: "Start with one repeatable request that has a clear finish, and identify which steps still need staff approval.",
+  },
+  {
+    q: "How are exceptions handled?",
+    a: "Test cases such as duplicate sign-ups, missing contact permission and schedule changes, and assign a person to reconcile anything left open.",
+  },
+  {
+    q: "How do you measure a workflow automation pilot?",
+    a: "Compare staff handling time, corrections and missed handoffs with a similar week before the pilot, and include software fees when deciding whether to expand.",
+  },
 ];
 
 export const metadata = pageMetadata({
@@ -26,7 +47,7 @@ export default function Page() {
   return (
     <>
       {service ? <JsonLd data={service} /> : null}
-      <BriefPage content={content} path="/services/workflow-automation" />
+      <BriefPage content={content} path="/services/workflow-automation" opening={opening} faqs={faqs} faqTitle="Common questions about workflow automation" />
     </>
   );
 }

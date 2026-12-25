@@ -27,6 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const p = getPost((await params).slug);
   if (!p) notFound();
+  // Guides place their FAQ inside the body; other posts show it at the end.
+  const hasFaqBlock = p.body.some((b) => typeof b === "object" && "faq" in b);
+  const blocks = p.faq && !hasFaqBlock ? [...p.body, { faq: p.faq }] : p.body;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -47,12 +50,21 @@ export default async function BlogPostPage({ params }: Props) {
           Logixyn &middot; <time dateTime={p.date}>{formatDate(p.date)}</time>
         </p>
         <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">{p.title}</h1>
-        <GuideBody blocks={p.body} />
+        {p.summary ? (
+          <div className="mt-8 rounded-card border border-line bg-surface-muted p-6">
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">In short</p>
+            <p className="mt-3 text-lg leading-relaxed text-ink">{p.summary}</p>
+          </div>
+        ) : null}
+        <GuideBody blocks={blocks} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {p.faq ? <JsonLd data={faqJsonLd(p.faq)} /> : null}
       </article>
-      <div className="mx-auto max-w-3xl px-5 pb-12"><Link className="text-accent underline" href={p.related}>Explore the related service</Link></div>
-      {p.faq ? <CtaBand title="Discuss a workflow project." /> : <CtaBand />}
+      <div className="mx-auto flex max-w-3xl flex-wrap gap-x-6 gap-y-3 px-5 pb-12 text-accent">
+        <Link className="underline" href={p.related}>Explore the related service</Link>
+        {p.links?.map((l) => <Link key={l.href} className="underline" href={l.href}>{l.label}</Link>)}
+      </div>
+      <CtaBand title="Discuss a workflow project." />
     </>
   );
 }
