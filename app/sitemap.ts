@@ -63,6 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : []),
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.6, changeFrequency: "yearly" as const })),
     { path: "/resources", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/tools/ops-leak-estimator", priority: 0.6, changeFrequency: "monthly" },
     ...resources.map((r) => ({ path: `/resources/${r.slug}`, priority: 0.6, changeFrequency: "yearly" as const })),
   ];
 

@@ -329,6 +329,14 @@ export const resources: ResourceGuide[] = [
         }
       },
       "Resolve held rows before relying on the review totals.",
+      [
+        "For a rough first look before you compare records, try the ",
+        {
+          "text": "unbilled work and admin time estimator",
+          "href": "/tools/ops-leak-estimator"
+        },
+        " with your own numbers."
+      ],
       {
         "h2": "Fictional Example: 22 invented rows"
       },

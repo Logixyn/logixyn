@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/page/PageHero";
 import CtaBand from "@/components/page/CtaBand";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { ESTIMATOR_NAME, ESTIMATOR_PATH } from "@/lib/ops-leak-estimator";
 import { resources, formatResourceDate } from "@/lib/resources";
 
 export const metadata: Metadata = pageMetadata({
@@ -34,6 +35,13 @@ export default function ResourcesIndex() {
                 <p className="mt-2 text-muted">{r.description}</p>
               </li>
             ))}
+            <li className="py-7">
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted">Free tool</p>
+              <h2 className="mt-2 font-heading text-2xl font-bold">
+                <Link href={ESTIMATOR_PATH} className="hover:text-accent">{ESTIMATOR_NAME}</Link>
+              </h2>
+              <p className="mt-2 text-muted">Use your own numbers to estimate work that may be unbilled and the time spent reconciling jobs and invoices.</p>
+            </li>
           </ul>
         </div>
       </section>

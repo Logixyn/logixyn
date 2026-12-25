@@ -61,6 +61,7 @@ const topLevelPages: Record<string, string> = {
   "/security": "Security",
   "/blog": "Insights",
   "/resources": "Resources",
+  "/tools/ops-leak-estimator": "Unbilled Work and Admin Time Estimator",
   "/privacy": "Privacy",
   "/terms": "Terms",
   "/technologies": "Technologies",
@@ -227,6 +228,30 @@ export function faqJsonLd(items: { q: string; a: string }[]): JsonLd {
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
+  };
+}
+
+export function webApplicationJsonLd({
+  path,
+  name,
+  description,
+}: {
+  path: string;
+  name: string;
+  description: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    description,
+    url: canonicalUrl(path),
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    provider: { "@id": ORGANIZATION_ID },
   };
 }
 
