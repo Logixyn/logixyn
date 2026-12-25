@@ -7,6 +7,8 @@ export type BlogBlock = string | { h2: string };
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Optional document title when the H1 plus brand would exceed 60 characters. */
+  metaTitle?: string;
   description: string;
   /** ISO date, e.g. "2027-01-15" */
   date: string;
@@ -136,6 +138,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "nonprofit-intake",
     "title": "A practical nonprofit intake and reporting checklist",
+    "metaTitle": "Nonprofit intake and reporting checklist | Logixyn",
     "description": "Plan a volunteer intake pilot with consent checks, staff review and a reliable count for the board.",
     "related": "/nonprofits",
     "date": "2026-12-22",

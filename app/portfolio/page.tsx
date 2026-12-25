@@ -6,6 +6,7 @@ import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import CaseIllustration from "@/components/CaseIllustration";
 import { caseStudies } from "@/lib/case-studies";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 
 export const metadata: Metadata = pageMetadata({
@@ -17,6 +18,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PortfolioPage() {
   return (
+    <>
+    <BreadcrumbJsonLd path="/portfolio" />
     <section className="mx-auto max-w-6xl px-4 py-section sm:px-6">
       <Reveal>
         <p className="text-sm font-semibold uppercase tracking-widest text-accent">
@@ -78,5 +81,6 @@ export default function PortfolioPage() {
         </div>
       </Reveal>
     </section>
+    </>
   );
 }

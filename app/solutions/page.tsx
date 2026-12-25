@@ -2,10 +2,12 @@ import { solutions } from "@/lib/solutions";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/page/PageHero";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata = pageMetadata({path:"/solutions",title:"Logixyn Solutions | AI, Integration & Custom Software",description:"Explore seven ways to handle calls, manage messages, automate work, connect systems and support software."});
 export default function Solutions(){
  return <>
+ <BreadcrumbJsonLd path="/solutions" />
  <PageHero eyebrow="Logixyn" title="Solutions for everyday work">
  <p>Start with a task your team needs to complete. We confirm the tools, integrations and custom work each project requires during discovery.</p>
  </PageHero>

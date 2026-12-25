@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { techCategories } from "@/lib/technologies";
 import { siteConfig } from "@/lib/site-config";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/technologies",
@@ -17,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
 export default function TechnologiesPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/technologies" />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line py-section">
         <div aria-hidden className="absolute inset-0">

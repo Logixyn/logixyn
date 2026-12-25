@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import BookingButton from "@/components/BookingButton";
 import { siteConfig } from "@/lib/site-config";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
@@ -17,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/contact" />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line py-section">
         <div aria-hidden className="absolute inset-0">

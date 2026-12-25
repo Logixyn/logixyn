@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { siteConfig } from "@/lib/site-config";
 import CtaBand from "@/components/page/CtaBand";
 import { posts, getPost, formatDate } from "@/lib/blog";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  return pageMetadata({ path: `/blog/${p.slug}`, title: `${p.title} | Logixyn`, description: p.description });
+  return pageMetadata({ path: `/blog/${p.slug}`, title: p.metaTitle ?? `${p.title} | Logixyn`, description: p.description });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -35,6 +36,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
   return (
     <>
+      <BreadcrumbJsonLd path={`/blog/${p.slug}`} />
       <article className="mx-auto max-w-3xl px-4 py-section sm:px-6">
         <Link href="/blog" className="text-sm text-muted hover:text-accent">← All posts</Link>
         <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-muted">

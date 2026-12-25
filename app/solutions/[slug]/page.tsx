@@ -34,7 +34,7 @@ export default async function Solution(props:Props){
  }
  return <>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(service).replace(/</g,"\\u003c")}}/>
- <BriefPage content={["Solutions",item.name,topics[item.slug]+". "+item.intro,
+ <BriefPage path={"/solutions/"+item.slug} content={["Solutions",item.name,topics[item.slug]+". "+item.intro,
  "Illustrative workflow with sample data|"+item.example,
  "Before rollout|"+item.checks,
  "Project scope|"+(item.slug==="managed-ai"?"Support is optional and contracted separately.":"Configuration and custom development depend on the systems you use and the permissions available."),

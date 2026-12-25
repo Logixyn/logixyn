@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import AuditButton from "@/components/AuditButton";
 import { serviceCategories, clientPath } from "@/lib/services";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
@@ -26,6 +27,7 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/services" />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line bg-surface py-section">
         <div aria-hidden className="absolute inset-0">

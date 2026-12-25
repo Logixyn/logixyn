@@ -10,6 +10,7 @@ import PageHero from "@/components/page/PageHero";
 import FaqList from "@/components/page/FaqList";
 import CtaBand from "@/components/page/CtaBand";
 import { receptionistIndustries, getReceptionistIndustry } from "@/lib/receptionist-industries";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 type Props = { params: Promise<{ industry: string }> };
 
@@ -33,6 +34,7 @@ export default async function ReceptionistIndustryPage({ params }: Props) {
 
   return (
     <>
+      <BreadcrumbJsonLd path={`/ai-receptionist/${r.slug}`} />
       <PageHero eyebrow={`Logixyn Voice AI for ${r.name.toLowerCase()}`} title={r.h1}>
         <Link className="text-sm text-accent underline" href="/industries">All industries</Link>
         <p>{r.intro}</p>

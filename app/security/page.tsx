@@ -21,5 +21,5 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <BriefPage content={content} />;
+  return <BriefPage content={content} path="/security" />;
 }

@@ -6,6 +6,7 @@ import Hero from "@/components/sections/Hero";
 import CaseStudies from "@/components/sections/CaseStudies";
 import WhoWeServe from "@/components/sections/home/WhoWeServe";
 import Faq from "@/components/sections/Faq";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
@@ -15,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "WebSite", name: "Logixyn",
         "@id": "https://logixyn.com/#website", url: "https://logixyn.com/",

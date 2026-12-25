@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { Bot, Route, MapPin } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import AuditButton from "@/components/AuditButton";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
@@ -33,6 +34,7 @@ const differences = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/about" />
       {/* Hero + mission */}
       <section className="relative overflow-hidden border-b border-line py-section">
         <div aria-hidden className="absolute inset-0">

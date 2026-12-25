@@ -7,6 +7,7 @@ import PageHero from "@/components/page/PageHero";
 import CheckList from "@/components/page/CheckList";
 import FaqList from "@/components/page/FaqList";
 import ContactCta from "@/components/sections/ContactCta";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/ai-opportunity-audit",
@@ -45,6 +46,7 @@ const faqs = [
 export default function AuditPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/ai-opportunity-audit" />
       <PageHero eyebrow="Free AI Opportunity Audit" title="Find your first practical AI opportunity.">
         <p>
           {siteConfig.auditIntro}

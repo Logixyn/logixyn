@@ -1,12 +1,14 @@
 import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import PageHero from "./PageHero";
 
-export default function BriefPage({ content }: { content: string[] }) {
+export default function BriefPage({ content, path }: { content: string[]; path?: string }) {
   const [category, title, intro, ...items] = content;
   const sections = items.filter(item => !item.includes("|/") && !item.includes("|mailto:"));
   const links = items.filter(item => !sections.includes(item));
   return (
     <>
+      {path ? <BreadcrumbJsonLd path={path} /> : null}
       <PageHero eyebrow={category} title={title}>
         {category === "Capabilities" && <Link href="/services" className="text-sm text-accent underline">All capabilities</Link>}
         {category === "AI products" && <Link href="/solutions" className="text-sm text-accent underline">All solutions</Link>}
