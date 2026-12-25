@@ -1,8 +1,12 @@
+import type { GuideBlock, GuideFaq } from "@/components/guides/GuideBody";
+import { guidePosts } from "@/lib/guides";
+
 /*
  * Blog posts. Add a post by appending to `posts`. `body` is an array of
  * paragraphs (plain text) or { h2 } subheadings. Newest first.
+ * Longer guides live in lib/guides.ts and can use lists, tables and FAQs.
  */
-export type BlogBlock = string | { h2: string };
+export type BlogBlock = GuideBlock;
 
 export type BlogPost = {
   slug: string;
@@ -13,10 +17,14 @@ export type BlogPost = {
   /** ISO date, e.g. "2027-01-15" */
   date: string;
   related: string;
+  about?: string[];
+  /** Questions shown on the page; also emitted as FAQPage data. */
+  faq?: GuideFaq[];
   body: BlogBlock[];
 };
 
 export const posts: BlogPost[] = [
+  ...guidePosts,
 
   {
     "slug": "scope-api-connector",
