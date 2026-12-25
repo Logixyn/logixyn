@@ -117,6 +117,7 @@ export default function Page() {
           { href: "/nonprofits/grant-and-impact-reporting", label: "Grant and impact reporting" },
           { href: "/blog/custom-internal-portal-vs-spreadsheets", label: "When Charlotte Businesses Outgrow Spreadsheets: Custom Operations Portals vs. Off-the-Shelf SaaS" },
           { href: "/blog/workflow-automation-vs-hiring-ops-admin", label: "automation or another ops admin: a cost comparison for Charlotte teams" },
+          { href: "/blog/replacing-legacy-access-and-excel-ops-trackers", label: "replacing legacy Access and Excel ops trackers" },
         ]}
       />
       <FaqList items={faqs} title="Common questions from Charlotte organizations" />

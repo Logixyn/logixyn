@@ -3,6 +3,7 @@ import type { GuideFaq } from "@/components/guides/GuideBody";
 import { GUIDES_PUBLISH_DATE } from "@/lib/resources";
 import { wave2GuidePosts } from "@/lib/wave2-guides";
 import { wave4GuidePosts } from "@/lib/wave4-guides";
+import { wave5GuidePosts } from "@/lib/wave5-guides";
 
 /* Long-form guides, listed with the posts in lib/blog.ts. */
 
@@ -64,6 +65,7 @@ const costFaq: GuideFaq[] = [
 ];
 
 export const guidePosts: BlogPost[] = [
+  ...wave5GuidePosts,
   ...wave4GuidePosts,
   ...wave2GuidePosts,
   {

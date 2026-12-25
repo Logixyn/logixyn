@@ -371,7 +371,9 @@ export const wave4GuidePosts: BlogPost[] = [
       [
         "For the wider operating model, see ",
         { text: "operations and billing systems for Charlotte field service contractors", href: "/industries/field-service-contractors" },
-        ". To compare completed jobs with posted invoices by hand first, use the ",
+        ". For ",
+        { text: "intake and scheduling before the accounting handoff", href: "/blog/charlotte-service-business-intake-and-scheduling-automation" },
+        ", keep dispatcher approval on the schedule before a completed job reaches billing. To compare completed jobs with posted invoices by hand first, use the ",
         { text: "job-to-invoice reconciliation worksheet guide", href: "/resources/job-to-invoice-reconciliation" },
         ". For connecting the systems themselves, see ",
         { text: "software integration", href: "/services/software-integration" },

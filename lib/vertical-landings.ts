@@ -101,6 +101,29 @@ const volunteerIntakeFaqs: GuideFaq[] = [
   },
 ];
 
+const grantComplianceFaqs: GuideFaq[] = [
+  {
+    q: "How should a Charlotte nonprofit track grant compliance across several programs?",
+    a: "Keep one compliance calendar for every active grant, with the funder, award period, next due date, required deliverable, and staff owner on each row. Track restricted funds separately from unrestricted operating activity, and require a named staff sign-off before a deliverable is marked ready for submission.",
+  },
+  {
+    q: "What belongs on a multi-funder compliance calendar?",
+    a: "Each row should name the funder and award, the reporting frequency, the next due date stated by the funder, the required deliverable, the staff owner, and the sign-off status. An approved extension should be recorded with the person who approved it.",
+  },
+  {
+    q: "How should restricted funds be tracked for funder reporting?",
+    a: "Record the award, the restriction, each expense charged to it, and the remaining balance. Hold an expense when the purpose, award period, supporting document, or remaining balance does not pass review, and keep that expense out of the funder packet until a named staff member resolves it.",
+  },
+  {
+    q: "What is a deliverable sign-off gate?",
+    a: "A deliverable sign-off gate is the review step that moves a report from draft to ready for submission. A named staff member checks the figures, the supporting documents, and the funder's required format, then records approval, the date, and their name.",
+  },
+  {
+    q: "What should an audit-ready funder packet include?",
+    a: "It should include the approved report, the restricted-fund ledger for that award and period, the deliverable checklist, sign-off names and dates, open questions listed as unresolved, and the staff member who approved the packet.",
+  },
+];
+
 const nonprofitFaqs: GuideFaq[] = [
   {
     q: "How can a Charlotte nonprofit count unique participants without double-counting?",
@@ -186,6 +209,8 @@ export const verticalLandings: VerticalLanding[] = [
             { strong: "Idempotent sync." },
             " Each job ID plus billing period is processed once. If a sync retries after a timeout, it updates the existing review record instead of creating a duplicate. For the accounting side of that handoff, see ",
             { text: "connecting dispatch to QuickBooks without double entry", href: "/blog/quickbooks-field-service-integration-charlotte" },
+            ". For the earlier step, see ",
+            { text: "intake and scheduling automation that keeps dispatcher approval", href: "/blog/charlotte-service-business-intake-and-scheduling-automation" },
             ".",
           ],
           [
@@ -722,6 +747,7 @@ export const verticalLandings: VerticalLanding[] = [
       { href: "/charlotte", label: "Charlotte" },
       { href: "/blog/nonprofit-grant-reporting-unique-participants", label: "Unique Participants vs. Total Attendance: Clean Nonprofit Grant & Board Reporting Without Double-Counting" },
       { href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", label: "Volunteer intake and donor reporting" },
+      { href: "/nonprofits/multi-program-grant-compliance-tracking-charlotte", label: "multi-funder compliance calendars and restricted-fund tracking" },
     ],
     ctaTitle: "Discuss Your Project",
     ctaText:
@@ -891,6 +917,8 @@ export const verticalLandings: VerticalLanding[] = [
         { text: "Charlotte", href: "/charlotte" },
         " for local delivery. Related pages also cover ",
         { text: "volunteer intake, verified hours, and donor reporting", href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte" },
+        " and ",
+        { text: "multi-funder compliance calendars and restricted-fund tracking", href: "/nonprofits/multi-program-grant-compliance-tracking-charlotte" },
         ".",
       ],
       [
@@ -918,6 +946,7 @@ export const verticalLandings: VerticalLanding[] = [
       { href: "/nonprofits/grant-and-impact-reporting", label: "Charlotte nonprofit grant and impact reporting" },
       { href: "/blog/nonprofit-intake", label: "Nonprofit intake and reporting checklist" },
       { href: "/blog/nonprofit-grant-reporting-unique-participants", label: "Unique participants vs. total attendance" },
+      { href: "/nonprofits/multi-program-grant-compliance-tracking-charlotte", label: "grant compliance calendars and audit-ready funder packets" },
       { href: "/charlotte", label: "Charlotte" },
     ],
     ctaTitle: "Discuss Your Project",
@@ -1011,6 +1040,8 @@ export const verticalLandings: VerticalLanding[] = [
         { text: "Charlotte nonprofit grant and impact reporting", href: "/nonprofits/grant-and-impact-reporting" },
         " and ",
         { text: "how Logixyn works with nonprofits", href: "/nonprofits" },
+        ". Related pages also cover ",
+        { text: "grant compliance calendars and audit-ready funder packets", href: "/nonprofits/multi-program-grant-compliance-tracking-charlotte" },
         ".",
       ],
       { h2: "Fictional example: one month of volunteer shifts" },
@@ -1040,6 +1071,131 @@ export const verticalLandings: VerticalLanding[] = [
       { h2: "Discuss Your Project" },
       [
         "If volunteer hours and donor or board figures are rebuilt by hand before each deadline, we can look at the intake and reporting process with you. ",
+        { text: "Discuss Your Project", href: "/contact" },
+        ".",
+      ],
+    ],
+  },
+  {
+    path: "/nonprofits/multi-program-grant-compliance-tracking-charlotte",
+    eyebrow: "Nonprofits",
+    h1: "Multi-Program Grant Compliance and Funder Reporting for Charlotte Nonprofits",
+    title: "Multi-Program Grant Compliance for NC Nonprofits | Logixyn",
+    description:
+      "Track multi-program grant compliance for Charlotte nonprofits with funder calendars, restricted-fund records, sign-off gates, and audit-ready packets.",
+    opening:
+      "Charlotte nonprofits that manage several grants can keep funder reporting on schedule by keeping one compliance calendar, tracking restricted funds separately, and requiring a named staff sign-off before each deliverable leaves the office. An audit-ready funder packet is assembled from those approved records, so program staff spend less time rebuilding the same evidence before each deadline.",
+    serviceType: "Nonprofit multi-program grant compliance and funder reporting systems",
+    audienceType:
+      "Nonprofit executive directors, program managers, and board treasurers",
+    faqs: grantComplianceFaqs,
+    related: [
+      { href: "/nonprofits", label: "Nonprofits" },
+      { href: "/nonprofits/grant-and-impact-reporting", label: "Charlotte nonprofit grant and impact reporting" },
+      { href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", label: "Volunteer intake and donor reporting" },
+      { href: "/blog/nonprofit-grant-reporting-unique-participants", label: "Unique participants vs. total attendance" },
+      { href: "/charlotte", label: "Charlotte" },
+    ],
+    ctaTitle: "Discuss Your Project",
+    ctaText:
+      "If grant calendars, restricted-fund balances, and funder packets are rebuilt by hand before each deadline, we can look at the compliance workflow with you.",
+    body: [
+      { h2: "How should a Charlotte nonprofit track compliance across several grants?" },
+      "Multi-program grant compliance tracking is the practice of keeping each funder's due dates, restricted-fund activity, required deliverables, and approval records in one controlled place. A Charlotte nonprofit uses that record to prepare a funder report from approved evidence, rather than rebuilding the same packet from separate spreadsheets the week it is due.",
+      [
+        "This page covers the multi-funder compliance calendar, restricted-fund tracking, deliverable sign-off gates, and the audit-ready funder packet. Intake and impact denominators are covered in ",
+        { text: "Charlotte nonprofit grant and impact reporting", href: "/nonprofits/grant-and-impact-reporting" },
+        ". Volunteer hours and donor reporting are covered in ",
+        { text: "volunteer intake and donor reporting for Charlotte nonprofits", href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte" },
+        ".",
+      ],
+      { h2: "Keep one compliance calendar for every funder" },
+      "Each active grant gets one calendar row. The row names the funder, the award period, the reporting frequency, the next due date, the required deliverable, and the staff owner. Reminders go to that owner before the due date. A missed owner is visible on the calendar instead of discovered after a deadline.",
+      {
+        table: {
+          headers: ["Calendar field", "What it records", "Who keeps it current"],
+          rows: [
+            ["Funder and award", "The grant name, award period, and restriction summary", "Program or finance owner"],
+            ["Reporting frequency", "Monthly, quarterly, or annual, as the agreement states", "Program or finance owner"],
+            ["Next due date", "The next report or deliverable date", "Staff owner named on the row"],
+            ["Required deliverable", "Narrative, financial report, or supporting schedule", "Staff owner named on the row"],
+            ["Sign-off status", "Draft, in review, approved, or submitted", "The reviewer who signs"],
+          ],
+        },
+      },
+      "Store the funder's own due date, not a guessed internal date. If an agreement allows a short extension, record the approved extension and who approved it. Do not treat an informal conversation as a changed due date.",
+      { h2: "Track restricted funds apart from unrestricted operating funds" },
+      "Restricted funds are award dollars that may be used only for the purposes named in the grant agreement. Record the award, the restriction, each expense charged to it, and the remaining balance. Keep unrestricted operating activity in a separate view so a board treasurer can see what is still restricted.",
+      {
+        table: {
+          headers: ["Restricted-fund check", "Pass condition", "Hold condition"],
+          rows: [
+            ["Expense purpose", "The purpose matches the award restriction", "The purpose is unclear or belongs to another award"],
+            ["Award period", "The expense date falls inside the award period", "The date is outside the award period"],
+            ["Supporting document", "An invoice, receipt, or allocation note is attached", "The document is missing"],
+            ["Remaining balance", "The charge does not exceed the remaining restricted balance", "The charge would exceed the remaining balance"],
+          ],
+        },
+      },
+      "A held expense stays out of the funder packet until a named staff member resolves it. The resolution records the decision, the person, and the date. Logixyn LLC (logixyn.com) designs this review step so finance and program staff can explain a balance later without reconstructing it from email.",
+      { h2: "Hold each deliverable at a sign-off gate" },
+      "A deliverable moves from draft to ready for submission only after a named staff member checks three things: the figures, the supporting documents, and the funder's required format. The gate is a status on the calendar row, not a separate side conversation.",
+      {
+        ol: [
+          "The preparer marks the deliverable as draft and attaches the supporting schedules.",
+          "The reviewer compares the draft with the restricted-fund ledger and the compliance calendar.",
+          "If a figure cannot be traced, the deliverable returns to draft with a written note.",
+          "If the figures trace, the reviewer records approval, the date, and their name.",
+          "Only an approved deliverable is marked ready for submission. Submission itself stays with the staff member who owns the funder relationship.",
+        ],
+      },
+      "Staff capacity is the point of the gate. A clear review step keeps program managers from rebuilding evidence after a packet has already gone out, and it gives the board treasurer a record of who approved each figure.",
+      { h2: "Assemble an audit-ready funder packet" },
+      "An audit-ready funder packet is a set of approved records for one award and one reporting period. It is assembled from the calendar, the restricted-fund ledger, and the sign-off log. It is not a new workbook created the week the report is due.",
+      "A packet for a stated period can include:",
+      {
+        ul: [
+          "The approved narrative or financial report.",
+          "The restricted-fund ledger for that award and period.",
+          "The deliverable checklist, with each item marked complete or still open.",
+          "Sign-off names and dates.",
+          "Open questions, listed as unresolved rather than omitted.",
+          "The staff member who approved the packet.",
+        ],
+      },
+      [
+        "For unique participants versus total attendance, which belongs in impact reporting rather than in the compliance ledger, see ",
+        { text: "unique participants vs. total attendance", href: "/blog/nonprofit-grant-reporting-unique-participants" },
+        ". For the broader nonprofit practice, see ",
+        { text: "how Logixyn works with nonprofits", href: "/nonprofits" },
+        ".",
+      ],
+      { h2: "Fictional example: one quarter across four grants" },
+      [
+        { strong: "Fictional example:" },
+        " A Charlotte nonprofit has 4 active grants. Across one quarter, the compliance calendar lists 7 deliverables. Staff prepare all 7. A reviewer returns 2 because a restricted expense was charged to the wrong award. After correction, 5 packets are approved on the first review and 2 on the second review. If rebuilding each packet from separate files took 3 hours, and preparing it from the shared calendar and ledger took 1 hour, the fictional preparation time is 7 hours instead of 21 hours. The 14 hours stay available for program work. These figures are illustrative only. They are not a result from any organization, and they are not a quote.",
+      ],
+      { h2: "Staff capacity and stewardship checklist" },
+      {
+        ol: [
+          "List every active grant with its funder, award period, and staff owner.",
+          "Put every reporting due date on one compliance calendar.",
+          "Record restricted-fund expenses separately from unrestricted operating activity.",
+          "Hold an expense that fails a purpose, period, document, or balance check.",
+          "Require a named sign-off before a deliverable is marked ready for submission.",
+          "Assemble the funder packet from approved records, and list open questions as unresolved.",
+          "Keep intake counts and unique-participant definitions on the impact reporting pages, not mixed into the restricted-fund ledger.",
+          "Have the board treasurer or executive director review the approval log before the packet is shared.",
+        ],
+      },
+      [
+        "To estimate the staff time spent rebuilding funder packets by hand, from your own figures, use the ",
+        estimatorLink,
+        ". Its result is an illustration from the numbers entered, not a measured result.",
+      ],
+      { h2: "Discuss Your Project" },
+      [
+        "If grant calendars, restricted-fund balances, and funder packets are rebuilt by hand before each deadline, we can look at the compliance workflow with you. ",
         { text: "Discuss Your Project", href: "/contact" },
         ".",
       ],

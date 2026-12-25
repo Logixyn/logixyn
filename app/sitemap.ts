@@ -21,6 +21,10 @@ const WAVE3_PATHS = new Set([
 const WAVE4_PATHS = new Set([
   "/nonprofits/volunteer-intake-and-donor-reporting-charlotte",
 ]);
+const WAVE5_LASTMOD = "2026-12-25";
+const WAVE5_PATHS = new Set([
+  "/nonprofits/multi-program-grant-compliance-tracking-charlotte",
+]);
 
 /** Post-import substantive commits on main, all dated 2026-12-25. */
 const SUBSTANTIVE_LASTMOD: Record<string, string> = {
@@ -63,6 +67,7 @@ function lastmodFor(path: string): string | undefined {
   if (path === "/how-we-run-on-ai") return HOW_WE_RUN_LASTMOD;
   if (WAVE3_PATHS.has(path)) return WAVE3_LASTMOD;
   if (WAVE4_PATHS.has(path)) return WAVE4_LASTMOD;
+  if (WAVE5_PATHS.has(path)) return WAVE5_LASTMOD;
   const dated =
     posts.find((p) => path === `/blog/${p.slug}`)?.date ??
     resources.find((r) => path === `/resources/${r.slug}`)?.date;
@@ -96,6 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/nonprofits", priority: 0.8, changeFrequency: "monthly" },
     { path: "/nonprofits/grant-and-impact-reporting", priority: 0.7, changeFrequency: "monthly" },
     { path: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/nonprofits/multi-program-grant-compliance-tracking-charlotte", priority: 0.7, changeFrequency: "monthly" },
     { path: "/ai-partnership", priority: 0.7, changeFrequency: "monthly" },
     { path: "/how-we-run-on-ai", priority: 0.6, changeFrequency: "monthly" },
     { path: "/charlotte", priority: 0.7, changeFrequency: "monthly" },

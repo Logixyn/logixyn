@@ -289,7 +289,9 @@ export const posts: BlogPost[] = [
       [
         "For ",
         { "text": "volunteer hours and donor reporting for Charlotte nonprofits", "href": "/nonprofits/volunteer-intake-and-donor-reporting-charlotte" },
-        ", keep verified attendance, held duplicates, and staff approval on the same records before a board packet or donor report goes out."
+        ", keep verified attendance, held duplicates, and staff approval on the same records before a board packet or donor report goes out. For ",
+        { "text": "deliverable sign-off gates and funder packets", "href": "/nonprofits/multi-program-grant-compliance-tracking-charlotte" },
+        ", hold each grant deliverable for a named staff review before the packet is marked ready."
       ]
     ]
   }

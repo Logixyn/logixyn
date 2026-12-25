@@ -15,6 +15,8 @@ const content = [
   "Choose your first workflow|/blog/first-workflow",
   "How Field Service Contractors Catch Unbilled Work Between Dispatch and Accounting|/blog/field-service-dispatch-to-invoice-gaps",
   "when automation pays off versus adding an ops admin|/blog/workflow-automation-vs-hiring-ops-admin",
+  "parallel-run cutover from a spreadsheet or Access tracker|/blog/replacing-legacy-access-and-excel-ops-trackers",
+  "Charlotte service business intake and scheduling automation|/blog/charlotte-service-business-intake-and-scheduling-automation",
   "Business process automation|/solutions/workflow",
   "Who owns an integration after launch|/blog/integration-handoff",
   "Unbilled Work and Admin Time Estimator|/tools/ops-leak-estimator",
