@@ -101,7 +101,7 @@ export default function Hero() {
           </h1>
 
           <motion.p {...enter(0.15)} className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-            Logixyn is a U.S.-based technology company. We build AI agents, automate workflows and connect custom software to the systems your team already uses.
+            Spend less time on manual work. Logixyn is a U.S.-based technology company that builds custom software, connects the systems your team already uses and automates workflows, with voice, chat and AI agents where they fit.
           </motion.p>
 
           <motion.div {...enter(0.25)} className="mt-10 flex flex-wrap gap-4">

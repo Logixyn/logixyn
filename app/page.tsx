@@ -9,8 +9,8 @@ import Faq from "@/components/sections/Faq";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "Logixyn | AI Automation & Custom Software",
-  description: "Logixyn builds AI agents, custom software and connected systems for businesses, nonprofits and technology partners. Explore remote projects worldwide.",
+  title: "Logixyn | Technology Solutions & Custom Software",
+  description: "U.S.-based technology company building custom software, system integrations and workflow automation for businesses, nonprofits and technology partners.",
 });
 export default function HomePage() {
   return (
@@ -22,7 +22,7 @@ export default function HomePage() {
       }) }} />
       <Hero />
       <WhoWeServe />
-      <Capabilities />
+      <Capabilities home />
       <CaseStudies />
       <section className="mx-auto max-w-5xl px-5 py-section">
         <h2 className="text-3xl font-bold">From one task to a working system</h2>
