@@ -15,6 +15,7 @@ const serviceLinks = [
 ];
 
 const companyLinks = [
+  { label: "Free 30-minute audit", href: "/ai-opportunity-audit" },
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "Nonprofits", href: "/nonprofits" },

@@ -13,10 +13,11 @@ export const siteConfig = {
   /** Logixyn Voice AI's public line. Empty = Logixyn Voice AI call buttons stay hidden. */
   voicePhone: "" as string,
   auditCtaLabel: "Request My Free AI Opportunity Audit",
+  auditHref: "/ai-opportunity-audit#audit",
   auditIntro: "Bring one repetitive task to a complimentary 30-minute conversation. We'll discuss whether automation is a good fit and what a sensible next step could be.",
   /** Main call to action in the shared header, footer and command palette. */
   ctaLabel: "Discuss Your Project",
-  ctaHref: "/ai-opportunity-audit",
+  ctaHref: "/contact",
 
   // ---- Founder ----
   founder: {
