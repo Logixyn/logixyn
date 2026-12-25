@@ -1,0 +1,90 @@
+# Logixyn LLC
+
+> Logixyn LLC is a Charlotte, North Carolina technology company that builds custom software, connects the systems organizations already use, and automates workflows for businesses, nonprofits, and technology partners. To start a conversation, use Discuss Your Project at https://logixyn.com/contact.
+
+## Company
+
+- [Logixyn](https://logixyn.com/): U.S.-based technology company building custom software, system integrations, and workflow automation for businesses, nonprofits, and technology partners.
+- [About Logixyn](https://logixyn.com/about): Why Logixyn started and how the company approaches practical technology work.
+- [Contact Logixyn](https://logixyn.com/contact): Discuss Your Project, a partnership, or a teaming opportunity.
+- [Security, privacy and responsible AI](https://logixyn.com/security): Questions that define safeguards before connecting a system. Specific controls depend on the project.
+- [How Logixyn uses AI in daily operations](https://logixyn.com/how-we-run-on-ai): Two ways the website illustrates handling routine inquiries while keeping decisions with people.
+- [Selected technology work](https://logixyn.com/portfolio): Selected automation, software, and digital work.
+
+## Services
+
+- [Services](https://logixyn.com/services): Custom software, workflow automation, systems integration, websites, and search visibility.
+- [Workflow automation](https://logixyn.com/services/workflow-automation): Map how one request moves from the inbox to the person responsible for completing it.
+- [Custom software, APIs and systems integration](https://logixyn.com/services/software-integration): Connect business tools or design a focused application when staff are copying records by hand.
+- [Websites, portals and digital experiences](https://logixyn.com/services/websites): Help visitors find the right service, complete a task, and reach the right person.
+- [AI agents and voice automation](https://logixyn.com/services/ai-agents): Choose a narrow job for an agent, such as collecting callback details or drafting answers to routine requests.
+- [Search visibility and local SEO](https://logixyn.com/services/marketing-seo): Help prospective customers recognize the business and find a service page that answers their question.
+- [Managed AI and automation support](https://logixyn.com/ai-partnership): Start with a review of the existing system, its owners, and the problems that interrupt daily work.
+
+## Solutions
+
+- [Solutions](https://logixyn.com/solutions): Ways to handle calls, manage messages, automate work, connect systems, and support software.
+- [Logixyn Voice AI](https://logixyn.com/solutions/voice-ai): Give callers a way to request an appointment when staff are busy.
+- [Logixyn Communications](https://logixyn.com/solutions/communications): Keep incoming messages organized while the team controls replies.
+- [Logixyn Workflow](https://logixyn.com/solutions/workflow): Move routine requests between teams without losing track of approval.
+- [Logixyn Connect](https://logixyn.com/solutions/connect): Connect customer records across a CRM, an ERP, or a custom application.
+- [Logixyn Intelligence](https://logixyn.com/solutions/intelligence): Turn scattered records into reports that teams can interpret consistently.
+- [Logixyn Digital](https://logixyn.com/solutions/digital): Design a website, portal, or custom application around a task visitors need to finish.
+- [Logixyn Managed AI](https://logixyn.com/solutions/managed-ai): Plan ongoing support for automation as tools and team responsibilities change.
+
+## Charlotte and North Carolina
+
+- [Custom software and automation in Charlotte](https://logixyn.com/charlotte): Logixyn is based in Charlotte and helps organizations plan custom software, system integration, and workflow automation.
+- [Technology for North Carolina nonprofits and schools](https://logixyn.com/north-carolina): From the Charlotte base, Logixyn helps mission-driven teams plan improvements to volunteer intake, reporting, and public websites.
+
+## Industries
+
+- [Industries](https://logixyn.com/industries): How businesses, nonprofits, and technology partners can use automation for intake, scheduling, and reporting.
+- [Operations and billing systems for Charlotte field service contractors](https://logixyn.com/industries/field-service-contractors): Connect dispatch, field notes, and accounting so contractors bill completed work, parts, and approved changes without re-keying.
+- [Work-order, subcontractor and approval systems for Charlotte property and restoration teams](https://logixyn.com/industries/property-and-restoration): Track work orders, subcontractor completion, owner approvals, and billing in one record.
+- [Dispatch-to-POD and billing verification for NC freight and logistics operators](https://logixyn.com/industries/freight-and-logistics): Match dispatched loads to signed proof of delivery and invoices so operators bill verified work.
+- [AI receptionist for HVAC and plumbing](https://logixyn.com/ai-receptionist/hvac-plumbing): Collect a callback number and preferred day when a caller needs a visit and the technician is on a job.
+- [AI receptionist for property management](https://logixyn.com/ai-receptionist/property-management): Collect the property reference and a brief description of a routine repair, then route it to the staff queue.
+- [AI receptionist for salons and barbershops](https://logixyn.com/ai-receptionist/salons-barbershops): Use the approved service menu and ask for the preferred stylist and time.
+- [AI receptionist for professional offices](https://logixyn.com/ai-receptionist/professional-offices): Collect basic information and help people request appointments. Staff handle advice and urgent claims.
+
+## Nonprofits
+
+- [Nonprofit technology and workflow automation](https://logixyn.com/nonprofits): Technology and workflow automation for nonprofits and schools, including intake, scheduling, and reporting.
+- [Charlotte nonprofit intake, grant and board impact reporting](https://logixyn.com/nonprofits/grant-and-impact-reporting): Help Charlotte nonprofits collect intake once, count unique participants accurately, and prepare grant and board reports with less manual work.
+
+## Partners and public-sector teaming
+
+- [Technology partnerships](https://logixyn.com/partners): Defined technical projects with software teams, agencies, and consultants.
+- [Technology for U.S. public-sector teaming](https://logixyn.com/government): Scoped subcontracting discussions with prime contractors and public organizations.
+
+## Resources and tools
+
+- [Resources](https://logixyn.com/resources): Practical worksheets and planning guides for reviewing completed work, invoices, and workflow decisions.
+- [Unbilled Work and Admin Time Estimator](https://logixyn.com/tools/ops-leak-estimator): Estimate work that may be unbilled and time spent reconciling jobs and invoices, using your own numbers. Nothing is sent or stored.
+- [Job-to-invoice reconciliation worksheet](https://logixyn.com/resources/job-to-invoice-reconciliation): How to review completed jobs against posted invoices, including status rules and a labeled fictional example.
+
+## Guides
+
+- [Blog](https://logixyn.com/blog): Practical guides to automation, integration, nonprofit intake, and project handoff.
+- [How field service contractors catch unbilled work between dispatch and accounting](https://logixyn.com/blog/field-service-dispatch-to-invoice-gaps): Match completed dispatch jobs to posted invoices and hold exceptions for billing review.
+- [Unique participants vs. total attendance for nonprofit grant and board reporting](https://logixyn.com/blog/nonprofit-grant-reporting-unique-participants): How Charlotte and NC nonprofits separate unique participants from attendance and prepare board and grant reports.
+- [How to connect CRM, scheduling, and accounting without ripping out existing software](https://logixyn.com/blog/connecting-crm-scheduling-accounting-without-reentry): Shared keys, idempotent syncs, and a human approval gate.
+- [When Charlotte businesses outgrow spreadsheets](https://logixyn.com/blog/custom-internal-portal-vs-spreadsheets): When to keep spreadsheets, buy off-the-shelf SaaS, or build a custom operations portal.
+- [Inspection-to-estimate workflow](https://logixyn.com/blog/inspection-to-estimate-workflow): Close inspection-to-estimate handoff delays with structured field capture, validation, and human review.
+- [Customer intake and case ownership](https://logixyn.com/blog/customer-intake-case-ownership): Route web, email, and phone requests to a clear owner, with human-reviewed queues.
+- [Workflow automation cost](https://logixyn.com/blog/workflow-automation-cost): What drives workflow automation cost, and how to scope a small fixed-scope pilot.
+- [How to scope an API connector](https://logixyn.com/blog/scope-api-connector): Start with one change that should travel between two systems, including what happens when it arrives twice.
+- [How to test an AI agent before it acts](https://logixyn.com/blog/agent-review): Separate the answer an assistant suggests from the action it is allowed to take.
+- [Who owns an integration after launch?](https://logixyn.com/blog/integration-handoff): A handoff should let the receiving team diagnose a failed sync without sharing a developer account.
+- [How a prime can define an automation work package](https://logixyn.com/blog/technical-work-package): Describe an independently testable deliverable before sharing project data with a potential partner.
+- [Which workflow should you automate first?](https://logixyn.com/blog/first-workflow): Compare frequency, staff time, and the cost of errors before choosing a small first project.
+- [AI receptionist or answering service?](https://logixyn.com/blog/receptionist-options): Use the call mix to decide where a scripted assistant, a person, or a combination makes sense.
+- [Nonprofit intake and reporting checklist](https://logixyn.com/blog/nonprofit-intake): Plan a volunteer intake pilot with consent checks, staff review, and a reliable count for the board.
+
+## Portfolio
+
+- [Intelligent voice and customer intake platform](https://logixyn.com/portfolio/ai-receptionist): A voice platform for separate business accounts with configurable intake, scheduling requests, and human handoff.
+- [Communications and workflow automation](https://logixyn.com/portfolio/email-automation): A property services inbox workflow that checks routine questions against a schedule and flags exceptions for staff.
+- [Digital experience for a field services business](https://logixyn.com/portfolio/service-brand-site): A brand identity and marketing website with clear service descriptions and a way to request a quote.
+- [Digital experience for an educational organization](https://logixyn.com/portfolio/charter-school-website): A charter school website designed to help families find program information and contact the school.

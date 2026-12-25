@@ -115,6 +115,7 @@ export const verticalLandings: VerticalLanding[] = [
       { href: "/services/software-integration", label: "Software integration" },
       { href: "/services", label: "Services" },
       { href: "/charlotte", label: "Charlotte" },
+      { href: "/blog/field-service-dispatch-to-invoice-gaps", label: "How Field Service Contractors Catch Unbilled Work Between Dispatch and Accounting" },
     ],
     ctaTitle: "Discuss Your Project",
     ctaText:
@@ -304,6 +305,7 @@ export const verticalLandings: VerticalLanding[] = [
       { href: "/services/software-integration", label: "Software integration" },
       { href: "/services", label: "Services" },
       { href: "/charlotte", label: "Charlotte" },
+      { href: "/blog/inspection-to-estimate-workflow", label: "Closing the inspection-to-estimate handoff for commercial service contractors" },
     ],
     ctaTitle: "Discuss Your Project",
     ctaText:
@@ -693,6 +695,7 @@ export const verticalLandings: VerticalLanding[] = [
       { href: "/services/workflow-automation", label: "Workflow automation" },
       { href: "/services/software-integration", label: "Software integration" },
       { href: "/charlotte", label: "Charlotte" },
+      { href: "/blog/nonprofit-grant-reporting-unique-participants", label: "Unique Participants vs. Total Attendance: Clean Nonprofit Grant & Board Reporting Without Double-Counting" },
     ],
     ctaTitle: "Discuss Your Project",
     ctaText:

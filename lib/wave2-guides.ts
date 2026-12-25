@@ -89,6 +89,9 @@ export const wave2GuidePosts: BlogPost[] = [
       "How field service contractors match completed dispatch jobs to posted invoices, hold exceptions for billing review, and stop unbilled work.",
     related: "/services/workflow-automation",
     date: GUIDES_PUBLISH_DATE,
+    links: [
+      { href: "/industries/field-service-contractors", label: "Operations & Billing Systems for Charlotte Field Service Contractors" },
+    ],
     about: [
       "Field service dispatch-to-invoice reconciliation",
       "Unbilled work",
@@ -203,6 +206,9 @@ export const wave2GuidePosts: BlogPost[] = [
       "How Charlotte and NC nonprofits separate unique participants from attendance, hold ambiguous matches for review, and prepare board and grant reports.",
     related: "/nonprofits",
     date: GUIDES_PUBLISH_DATE,
+    links: [
+      { href: "/nonprofits/grant-and-impact-reporting", label: "Charlotte Nonprofit Intake, Grant & Board Impact Reporting Systems" },
+    ],
     about: ["Nonprofit grant reporting", "Unique participants", "Program attendance"],
     faq: uniqueParticipantsFaq,
     body: [

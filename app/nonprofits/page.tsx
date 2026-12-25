@@ -152,7 +152,10 @@ export default function NonprofitsPage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-3xl font-bold">Start with a small pilot</h2>
         <p className="my-4 text-muted">Example with fictional data: volunteer request &rarr; staff review &rarr; approved reminder &rarr; verified program count. Scope a pilot, staff training and a budget review before expanding. Agree on privacy requirements before handling student or minor records. A practical starting point is the{" "}
-          <Link href="/blog/nonprofit-intake" className="text-accent underline">nonprofit intake and reporting checklist</Link>.
+          <Link href="/blog/nonprofit-intake" className="text-accent underline">nonprofit intake and reporting checklist</Link>
+          {". "}
+          <Link href="/blog/nonprofit-grant-reporting-unique-participants" className="text-accent underline">Unique Participants vs. Total Attendance: Clean Nonprofit Grant &amp; Board Reporting Without Double-Counting</Link>
+          {" "}covers unique-participant counts for grant and board reports.
         </p>
         <div className="flex flex-wrap gap-6 text-accent">
           <Link href="/portfolio/charter-school-website">School website example</Link>

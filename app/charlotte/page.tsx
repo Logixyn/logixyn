@@ -108,9 +108,14 @@ export default function Page() {
         links={[
           { href: "/services", label: "Software, automation and integration capabilities" },
           { href: "/services/software-integration", label: "Custom software, APIs and systems integration" },
+          { href: "/industries/field-service-contractors", label: "Field service operations and billing" },
+          { href: "/industries/property-and-restoration", label: "Property and restoration work orders" },
+          { href: "/industries/freight-and-logistics", label: "Freight dispatch-to-POD billing verification" },
           { href: "/ai-receptionist/hvac-plumbing", label: "Logixyn Voice AI for field services" },
           { href: "/north-carolina", label: "North Carolina nonprofit and school projects" },
           { href: "/nonprofits", label: "Technology support for nonprofits and schools" },
+          { href: "/nonprofits/grant-and-impact-reporting", label: "Grant and impact reporting" },
+          { href: "/blog/custom-internal-portal-vs-spreadsheets", label: "When Charlotte Businesses Outgrow Spreadsheets: Custom Operations Portals vs. Off-the-Shelf SaaS" },
         ]}
       />
       <FaqList items={faqs} title="Common questions from Charlotte organizations" />

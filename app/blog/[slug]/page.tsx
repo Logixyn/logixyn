@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  return pageMetadata({ path: `/blog/${p.slug}`, title: p.metaTitle ?? `${p.title} | Logixyn`, description: p.description });
+  return pageMetadata({ path: `/blog/${p.slug}`, title: p.metaTitle ?? `${p.title} | Logixyn`, description: p.description, publishedTime: p.date });
 }
 
 export default async function BlogPostPage({ params }: Props) {

@@ -24,7 +24,7 @@ export default function BlogIndex() {
       <JsonLd data={itemListJsonLd(posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })))} />
       <PageHero eyebrow="Insights" title="Practical guides to automation and software integration">
         <p>Logixyn Insights publishes practical guides for scoping, testing and handing off software and automation projects. Topics include API connectors, AI agent testing, choosing a first workflow, automation cost, customer intake and nonprofit reporting.</p>
-        <p className="pt-2 text-base"><Link href="/resources" className="text-accent underline underline-offset-4">Worksheets and planning guides</Link> <span aria-hidden>&middot;</span> <Link href="/services" className="text-accent underline underline-offset-4">Technology capabilities</Link></p>
+        <p className="pt-2 text-base"><Link href="/resources" className="text-accent underline underline-offset-4">Worksheets and planning guides</Link> <span aria-hidden>&middot;</span> <Link href="/tools/ops-leak-estimator" className="text-accent underline underline-offset-4">Unbilled Work and Admin Time Estimator</Link> <span aria-hidden>&middot;</span> <Link href="/services" className="text-accent underline underline-offset-4">Technology capabilities</Link></p>
       </PageHero>
       <section className="py-section">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
