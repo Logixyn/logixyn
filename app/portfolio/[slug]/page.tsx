@@ -111,7 +111,15 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <div className="mt-12 flex flex-wrap gap-5 text-accent underline">
         {cs.slug === "ai-receptionist" && <Link href="/solutions/voice-ai">Explore Logixyn Voice AI</Link>}
-        {cs.slug === "email-automation" && <Link href="/solutions/communications">Explore Email Agent</Link>}
+        {cs.slug === "email-automation" && (
+          <>
+            <Link href="/solutions/communications">Explore Email Agent</Link>
+            <Link href="/portfolio">All case studies</Link>
+            <Link href="/blog/integration-handoff">Who owns an integration after launch?</Link>
+            <Link href="/solutions/workflow">Logixyn Workflow</Link>
+            <Link href="/contact">Discuss Your Project</Link>
+          </>
+        )}
         {cs.slug === "service-brand-site" && <Link href="/contact?topic=website">Discuss your website project</Link>}
         {cs.slug === "charter-school-website" && <Link href="/contact?intent=nonprofit">Discuss a nonprofit or education project</Link>}
       </div>

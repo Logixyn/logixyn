@@ -9,8 +9,11 @@ const content = [
   "Agree on coverage|Specify support hours, channels, monitoring intervals and response targets in the agreement. Choose who can pause a workflow, notify affected staff and restore the prior version.",
   "Separate maintenance from new work|Define which fixes, training and changes are included. Quote new integrations, additional workflows and third-party usage separately.",
   "Example review|A fictional report shows 40 requests, four exceptions and two duplicate records. The next step is to test duplicate detection before extending the pilot. Agree on a reporting schedule and data handoff at exit.",
-  "Discuss ongoing support|/contact?topic=support",
-  "Responsible AI|/security"
+  "Discuss Your Project|/contact",
+  "Responsible AI|/security",
+  "Insights|/blog",
+  "How to test an AI agent before it acts|/blog/agent-review",
+  "Managed AI support|/solutions/managed-ai"
 ];
 
 export const metadata = pageMetadata({

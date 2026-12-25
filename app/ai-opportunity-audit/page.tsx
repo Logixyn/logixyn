@@ -8,6 +8,7 @@ import CheckList from "@/components/page/CheckList";
 import FaqList from "@/components/page/FaqList";
 import ContactCta from "@/components/sections/ContactCta";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
   path: "/ai-opportunity-audit",
@@ -95,7 +96,7 @@ export default function AuditPage() {
         </div>
       </section>
 
-      <p className="mx-auto max-w-4xl px-5 pb-10 text-muted">Example paid assessment for a fictional team: map the inbox workflow, compare review time and error risk, identify access needs and estimate implementation effort and cost. Prioritize a draft-only pilot before proposing a wider rollout.</p>
+      <p className="mx-auto max-w-4xl px-5 pb-10 text-muted">Example paid assessment for a fictional team: map the inbox workflow, compare review time and error risk, identify access needs and estimate implementation effort and cost. Prioritize a draft-only pilot before proposing a wider rollout. Related reading includes <Link className="text-accent underline" href="/blog/first-workflow">which workflow to automate first</Link> and the <Link className="text-accent underline" href="/blog">Insights guides</Link>. You can also <Link className="text-accent underline" href="/contact">Discuss Your Project</Link>.</p>
       <ContactCta />
       <FaqList items={faqs} />
     </>

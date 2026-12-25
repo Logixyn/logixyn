@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { ArrowRight, Phone, Calendar, Clock } from "lucide-react";
@@ -34,7 +35,7 @@ export default function ContactPage() {
               Let&apos;s discuss your project or partnership.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              Based in Charlotte, North Carolina, USA. We can work remotely worldwide, subject to project requirements. Tell us about your goals, time zone and any delivery constraints. For U.S. government teaming, use only public project details.
+              Based in Charlotte, North Carolina, USA. We can work remotely worldwide, subject to project requirements. Tell us about your goals, time zone and any delivery constraints. For U.S. government teaming, use only public project details. You can also review <Link href="/charlotte" className="text-accent underline">Charlotte services</Link>, <Link href="/services" className="text-accent underline">capabilities</Link> and <Link href="/blog" className="text-accent underline">practical guides</Link> before you write.
             </p>
           </Reveal>
         </div>

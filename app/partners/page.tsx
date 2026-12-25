@@ -11,10 +11,14 @@ const content = [
   "Post-launch support|Set the coverage window and escalation contacts. Identify who can authorize fixes, change integrations or roll back a release. Ongoing support requires an agreement.",
   "Plan a handoff|Agree on responsibilities, source ownership, technical documentation, maintenance and the time windows when teams can work together.",
   "Private review|Begin with a public scope summary. Before sharing examples, agree on permitted recipients, confidentiality terms and a secure channel. References require prior permission.",
-  "Discuss a Technology Partnership|/contact?intent=partner",
+  "Discuss Your Project|/contact",
   "Request relevant examples|/contact?intent=partner&topic=references",
   "Integration handoff guide|/blog/integration-handoff",
+  "How to scope an API connector|/blog/scope-api-connector",
   "Explore integration services|/services/software-integration",
+  "Search visibility and local SEO|/services/marketing-seo",
+  "Logixyn Digital|/solutions/digital",
+  "Case studies|/portfolio",
   "Review project safeguards|/security"
 ];
 

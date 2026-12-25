@@ -57,6 +57,7 @@ export default function AboutPage() {
               <Link className="ml-3 text-accent" href="/security">Security &amp; responsible AI</Link>
               <Link className="ml-3 text-accent" href="/partners">Technology partners</Link>
               <Link className="ml-3 text-accent" href="/government">Government &amp; teaming</Link>
+              <Link className="ml-3 text-accent" href="/charlotte">Charlotte services</Link>
             </div>
           </Reveal>
         </div>
@@ -95,11 +96,18 @@ export default function AboutPage() {
               </div>
               <div className="border-l-2 border-accent pl-6 text-lg leading-relaxed text-muted">
                 <p>Andrew brings experience in computer information systems, enterprise software implementation, database management, systems integration and business process automation.</p>
-                <p className="mt-4">He founded Logixyn to help organizations connect the tools they already use, reduce repetitive work and build systems that can grow with them.</p>
+                <p className="mt-4">He founded Logixyn to help organizations connect the tools they already use, reduce repetitive work and build systems that can grow with them. Local delivery starts from <Link className="text-accent underline" href="/charlotte">Charlotte</Link>. Related technical notes include <Link className="text-accent underline" href="/blog/agent-review">how to test an AI agent before it acts</Link> and <Link className="text-accent underline" href="/blog/technical-work-package">how a prime can define an automation work package</Link>.</p>
               </div>
             </div>
           </Reveal>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 pb-16">
+        <h2 className="text-2xl font-bold">Services, solutions and local pages</h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          Review <Link className="text-accent underline" href="/services/software-integration">custom software and systems integration</Link>, <Link className="text-accent underline" href="/services/marketing-seo">search visibility and local SEO</Link>, <Link className="text-accent underline" href="/solutions/digital">Logixyn Digital</Link>, <Link className="text-accent underline" href="/portfolio">case studies</Link> and <Link className="text-accent underline" href="/charlotte">Charlotte technology services</Link> before you <Link className="text-accent underline" href="/contact">Discuss Your Project</Link>.
+        </p>
       </section>
 
       {/* CTA */}

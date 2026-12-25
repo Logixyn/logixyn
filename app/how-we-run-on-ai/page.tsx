@@ -10,7 +10,10 @@ const content = [
   "Before automating a handoff|Choose the information an agent may use, a person to review uncertain requests and a manual fallback. Test with fictional messages first.",
   "Explore Logixyn Voice AI|/solutions/voice-ai",
   "Project safeguards|/security",
-  "Contact the team|/contact"
+  "Insights and practical guides|/blog",
+  "How to test an AI agent before it acts|/blog/agent-review",
+  "How a prime can define an automation work package|/blog/technical-work-package",
+  "Discuss Your Project|/contact"
 ];
 
 export const metadata = pageMetadata({

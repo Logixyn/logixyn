@@ -9,9 +9,11 @@ const content = [
   "Who can take action?|Identify the account owner, minimum permissions and approval steps. Reserve eligibility, financial actions, professional advice and sensitive decisions for authorized people.",
   "How will the system fail safely?|Test ambiguous messages, unavailable services and conflicting instructions. Specify when to pause, contact a person, reverse a change or switch to manual processing.",
   "Who reviews the work?|Agree on test cases, permitted logs, access reviews, incident contacts, notification timelines and handoff. Review regulated or restricted work separately before sharing data.",
-  "Discuss project requirements|/contact",
+  "Discuss Your Project|/contact",
   "Website privacy|/privacy",
-  "Managed support|/ai-partnership"
+  "Managed support|/ai-partnership",
+  "Who owns an integration after launch?|/blog/integration-handoff",
+  "Government teaming|/government"
 ];
 
 export const metadata = pageMetadata({

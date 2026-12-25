@@ -2,11 +2,15 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { HeartHandshake, CalendarClock, AlarmClock, FileBarChart, PhoneCall } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
+import { serviceJsonLd } from "@/lib/json-ld";
 import Reveal from "@/components/Reveal";
 import AuditButton from "@/components/AuditButton";
 import PageHero from "@/components/page/PageHero";
 import CtaBand from "@/components/page/CtaBand";
+import FaqList from "@/components/page/FaqList";
+import RelatedLinks from "@/components/page/RelatedLinks";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/nonprofits",
@@ -43,10 +47,39 @@ const useCases = [
   },
 ];
 
+const faqs = [
+  {
+    q: "Does Logixyn provide general IT help-desk or managed desktop support for Charlotte nonprofits?",
+    a: "No. Logixyn helps with technology projects such as system integration, workflow support, websites and reporting. Day-to-day device support and help-desk coverage are outside this work.",
+  },
+  {
+    q: "Can you work with the donor database, email and spreadsheets we already use?",
+    a: "Often yes, when those tools allow the access a project needs. We review permissions and field ownership before connecting systems, and we start with fictional or sample records.",
+  },
+  {
+    q: "How should a Charlotte nonprofit start a technology project?",
+    a: "Pick one recurring task, name the staff member who will review the result, and share the tools involved. We then discuss a small pilot, training and a budget that fits the organization.",
+  },
+  {
+    q: "Do you work with schools as well as nonprofits in North Carolina?",
+    a: "Yes. School and nonprofit projects can include public websites, intake workflows and reporting. Student or minor records need a privacy review before any system is connected.",
+  },
+];
+
 export default function NonprofitsPage() {
   return (
     <>
       <BreadcrumbJsonLd path="/nonprofits" />
+      <JsonLd
+        data={serviceJsonLd({
+          name: "Nonprofit technology, integration and workflow support",
+          description:
+            "Technology, system integration and workflow support for nonprofits and schools in Charlotte and North Carolina.",
+          serviceType: "Nonprofit technology services",
+          path: "/nonprofits",
+          areaServed: ["Charlotte, NC", "North Carolina"],
+        })}
+      />
       <PageHero eyebrow="Nonprofits and education" title="Technology and AI automation for nonprofits and schools.">
         <p>
           Small nonprofit teams do big work. We help nonprofits and
@@ -54,9 +87,25 @@ export default function NonprofitsPage() {
           on the people you serve.
         </p>
         <div className="pt-4">
-          <AuditButton href="/contact?intent=nonprofit" label="Discuss Your Organization&apos;s Needs" />
+          <AuditButton href="/contact" label="Discuss Your Project" />
         </div>
       </PageHero>
+
+      <section className="py-section">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Reveal>
+            <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">
+              Nonprofit technology, system integration and workflow support in Charlotte and North Carolina
+            </h2>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted">
+              Charlotte and North Carolina nonprofits often need volunteer intake, donor follow-up and board reporting to move cleanly between the tools they already use. Logixyn helps with that technology work: mapping the current process, connecting systems where access allows, and automating a repeatable step with staff review. This is project-based technology, integration and workflow support. It is not a general IT help desk or managed desktop service. Teams in Charlotte can also review our{" "}
+              <Link href="/charlotte" className="text-accent underline">Charlotte technology services</Link>
+              {" "}and the broader{" "}
+              <Link href="/services" className="text-accent underline">capabilities list</Link>.
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
       <section className="py-section">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -97,12 +146,34 @@ export default function NonprofitsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 pb-16">
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <h2 className="text-3xl font-bold">Start with a small pilot</h2>
-        <p className="my-4 text-muted">Example with fictional data: volunteer request &rarr; staff review &rarr; approved reminder &rarr; verified program count. Scope a pilot, staff training and a budget review before expanding. Agree on privacy requirements before handling student or minor records.</p>
-        <div className="flex flex-wrap gap-6 text-accent"><Link href="/portfolio/charter-school-website">School website example</Link><Link href="/contact?intent=nonprofit">Request a nonprofit consultation</Link><Link href="/contact?intent=nonprofit&topic=rfp">Discuss an RFP</Link><Link href="/blog/nonprofit-intake">Intake checklist</Link></div>
+        <p className="my-4 text-muted">Example with fictional data: volunteer request &rarr; staff review &rarr; approved reminder &rarr; verified program count. Scope a pilot, staff training and a budget review before expanding. Agree on privacy requirements before handling student or minor records. A practical starting point is the{" "}
+          <Link href="/blog/nonprofit-intake" className="text-accent underline">nonprofit intake and reporting checklist</Link>.
+        </p>
+        <div className="flex flex-wrap gap-6 text-accent">
+          <Link href="/portfolio/charter-school-website">School website example</Link>
+          <Link href="/charlotte">Charlotte technology services</Link>
+          <Link href="/services">All capabilities</Link>
+          <Link href="/blog/nonprofit-intake">Intake checklist</Link>
+          <Link href="/contact">Discuss Your Project</Link>
+        </div>
       </section>
-      <CtaBand auditHref="/contact?intent=nonprofit" title="Discuss your organization&apos;s needs." />
+      <RelatedLinks
+        title="Plan the next nonprofit technology step"
+        intro="Review local delivery, service options and a practical intake checklist before you contact the team."
+        links={[
+          { href: "/charlotte", label: "Charlotte and Mecklenburg County services" },
+          { href: "/services", label: "Software, automation and integration capabilities" },
+          { href: "/blog/nonprofit-intake", label: "Nonprofit intake and reporting checklist" },
+          { href: "/contact", label: "Discuss Your Project" },
+        ]}
+      />
+      <FaqList items={faqs} title="Questions Charlotte nonprofits ask" />
+      <CtaBand
+        title="Discuss your organization&apos;s technology project."
+        text="Share one recurring task, the tools involved and any timing constraints."
+      />
     </>
   );
 }

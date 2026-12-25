@@ -33,7 +33,7 @@ export default function IndustriesPage() {
               Who we serve
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              Explore practical workflows for businesses, nonprofits and schools.
+              Explore practical workflows for businesses, nonprofits and schools. Appointment-based teams can compare an <Link href="/blog/receptionist-options" className="text-accent underline">AI receptionist or answering service</Link> and review <Link href="/ai-receptionist/salons-barbershops" className="text-accent underline">salon and barbershop intake</Link>.
             </p>
           </Reveal>
 
