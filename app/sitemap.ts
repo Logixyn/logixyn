@@ -11,20 +11,63 @@ const BASE = `https://${siteConfig.domain}`;
 /** Real content dates only. Routes without one leave lastModified out. */
 const HOW_WE_RUN_LASTMOD = "2026-12-22";
 const WAVE3_LASTMOD = "2026-12-25";
+const WAVE4_LASTMOD = "2026-12-25";
 const WAVE3_PATHS = new Set([
   "/industries/field-service-contractors",
   "/industries/property-and-restoration",
   "/industries/freight-and-logistics",
   "/nonprofits/grant-and-impact-reporting",
 ]);
+const WAVE4_PATHS = new Set([
+  "/nonprofits/volunteer-intake-and-donor-reporting-charlotte",
+]);
+
+/** Post-import substantive commits on main, all dated 2026-12-25. */
+const SUBSTANTIVE_LASTMOD: Record<string, string> = {
+  "/": "2026-12-25",
+  "/services": "2026-12-25",
+  "/solutions": "2026-12-25",
+  "/portfolio": "2026-12-25",
+  "/industries": "2026-12-25",
+  "/about": "2026-12-25",
+  "/nonprofits": "2026-12-25",
+  "/ai-partnership": "2026-12-25",
+  "/charlotte": "2026-12-25",
+  "/north-carolina": "2026-12-25",
+  "/government": "2026-12-25",
+  "/partners": "2026-12-25",
+  "/security": "2026-12-25",
+  "/services/ai-agents": "2026-12-25",
+  "/services/workflow-automation": "2026-12-25",
+  "/services/software-integration": "2026-12-25",
+  "/services/websites": "2026-12-25",
+  "/services/marketing-seo": "2026-12-25",
+  "/solutions/voice-ai": "2026-12-25",
+  "/solutions/communications": "2026-12-25",
+  "/solutions/workflow": "2026-12-25",
+  "/solutions/connect": "2026-12-25",
+  "/solutions/intelligence": "2026-12-25",
+  "/solutions/digital": "2026-12-25",
+  "/solutions/managed-ai": "2026-12-25",
+  "/ai-receptionist/hvac-plumbing": "2026-12-25",
+  "/ai-receptionist/property-management": "2026-12-25",
+  "/ai-receptionist/salons-barbershops": "2026-12-25",
+  "/ai-receptionist/professional-offices": "2026-12-25",
+  "/blog": "2026-12-25",
+  "/resources": "2026-12-25",
+  "/tools/ops-leak-estimator": "2026-12-25",
+  "/portfolio/email-automation": "2026-12-25",
+};
 
 function lastmodFor(path: string): string | undefined {
   if (path === "/how-we-run-on-ai") return HOW_WE_RUN_LASTMOD;
   if (WAVE3_PATHS.has(path)) return WAVE3_LASTMOD;
-  return (
+  if (WAVE4_PATHS.has(path)) return WAVE4_LASTMOD;
+  const dated =
     posts.find((p) => path === `/blog/${p.slug}`)?.date ??
-    resources.find((r) => path === `/resources/${r.slug}`)?.date
-  );
+    resources.find((r) => path === `/resources/${r.slug}`)?.date;
+  if (dated) return dated;
+  return SUBSTANTIVE_LASTMOD[path];
 }
 
 /**
@@ -52,6 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/ai-opportunity-audit", priority: 0.9, changeFrequency: "monthly" },
     { path: "/nonprofits", priority: 0.8, changeFrequency: "monthly" },
     { path: "/nonprofits/grant-and-impact-reporting", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", priority: 0.7, changeFrequency: "monthly" },
     { path: "/ai-partnership", priority: 0.7, changeFrequency: "monthly" },
     { path: "/how-we-run-on-ai", priority: 0.6, changeFrequency: "monthly" },
     { path: "/charlotte", priority: 0.7, changeFrequency: "monthly" },
@@ -88,6 +132,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...caseStudies.map((cs) => ({
       url: `${BASE}/portfolio/${cs.slug}`,
+      lastModified: lastmodFor(`/portfolio/${cs.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

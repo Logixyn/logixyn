@@ -2,6 +2,7 @@ import type { BlogPost } from "@/lib/blog";
 import type { GuideFaq } from "@/components/guides/GuideBody";
 import { GUIDES_PUBLISH_DATE } from "@/lib/resources";
 import { wave2GuidePosts } from "@/lib/wave2-guides";
+import { wave4GuidePosts } from "@/lib/wave4-guides";
 
 /* Long-form guides, listed with the posts in lib/blog.ts. */
 
@@ -63,6 +64,7 @@ const costFaq: GuideFaq[] = [
 ];
 
 export const guidePosts: BlogPost[] = [
+  ...wave4GuidePosts,
   ...wave2GuidePosts,
   {
     slug: "inspection-to-estimate-workflow",
@@ -641,6 +643,14 @@ export const guidePosts: BlogPost[] = [
         "h2": "Capacity freed is not the same as cash saved"
       },
       "Capacity freed is the staff time a workflow no longer requires for handling items. It is measured in hours. Those hours have value if staff use them for other work, but they do not reduce spending unless payroll, overtime or contractor costs actually change.",
+      [
+        "When the same admin steps keep repeating, it also helps to ",
+        {
+          "text": "compare automation with hiring another operations admin",
+          "href": "/blog/workflow-automation-vs-hiring-ops-admin"
+        },
+        " before treating freed hours as a hiring decision."
+      ],
       "Direct cash impact is the change in money spent. It includes new software fees, paid support and any real change in payroll. A workflow can free meaningful staff time while increasing monthly cash spending, if staff remain paid the same and new subscriptions are added.",
       "Treating freed hours as cash savings can make a project look better than it is. Reporting both figures separately keeps the decision honest.",
       {

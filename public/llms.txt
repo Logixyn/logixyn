@@ -52,6 +52,7 @@
 
 - [Nonprofit technology and workflow automation](https://logixyn.com/nonprofits): Technology and workflow automation for nonprofits and schools, including intake, scheduling, and reporting.
 - [Charlotte nonprofit intake, grant and board impact reporting](https://logixyn.com/nonprofits/grant-and-impact-reporting): Help Charlotte nonprofits collect intake once, count unique participants accurately, and prepare grant and board reports with less manual work.
+- [Volunteer intake, program attendance, and board-ready reporting for Charlotte nonprofits](https://logixyn.com/nonprofits/volunteer-intake-and-donor-reporting-charlotte): How Charlotte nonprofits unify volunteer intake, verify hours, hold duplicate records for staff review, and prepare board-ready and donor reports.
 
 ## Partners and public-sector teaming
 
@@ -67,6 +68,8 @@
 ## Guides
 
 - [Blog](https://logixyn.com/blog): Practical guides to automation, integration, nonprofit intake, and project handoff.
+- [Workflow automation vs. hiring another ops admin](https://logixyn.com/blog/workflow-automation-vs-hiring-ops-admin): Compare workflow automation with hiring another ops admin: break-even math, repeatable versus exception work, and what should stay with a person.
+- [Connecting field service dispatch to QuickBooks](https://logixyn.com/blog/quickbooks-field-service-integration-charlotte): Connect field service dispatch to QuickBooks without double entry or broken invoices: job ID mapping, tax code checks, and billing review queues.
 - [How field service contractors catch unbilled work between dispatch and accounting](https://logixyn.com/blog/field-service-dispatch-to-invoice-gaps): Match completed dispatch jobs to posted invoices and hold exceptions for billing review.
 - [Unique participants vs. total attendance for nonprofit grant and board reporting](https://logixyn.com/blog/nonprofit-grant-reporting-unique-participants): How Charlotte and NC nonprofits separate unique participants from attendance and prepare board and grant reports.
 - [How to connect CRM, scheduling, and accounting without ripping out existing software](https://logixyn.com/blog/connecting-crm-scheduling-accounting-without-reentry): Shared keys, idempotent syncs, and a human approval gate.

@@ -36,6 +36,7 @@ export default async function BlogPostPage({ params }: Props) {
     headline: p.title,
     description: p.description,
     datePublished: p.date,
+    dateModified: p.date,
     author: { "@id": "https://logixyn.com/#organization" },
     publisher: { "@id": "https://logixyn.com/#organization" },
     mainEntityOfPage: `https://${siteConfig.domain}/blog/${p.slug}`,

@@ -485,6 +485,11 @@ export const resources: ResourceGuide[] = [
           "text": "inspection-to-estimate workflow guide",
           "href": "/blog/inspection-to-estimate-workflow"
         },
+        ". Related guides also cover ",
+        {
+          "text": "QuickBooks and field service dispatch integration",
+          "href": "/blog/quickbooks-field-service-integration-charlotte"
+        },
         ". Logixyn's ",
         {
           "text": "services",

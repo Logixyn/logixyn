@@ -78,6 +78,29 @@ const freightFaqs: GuideFaq[] = [
   },
 ];
 
+const volunteerIntakeFaqs: GuideFaq[] = [
+  {
+    q: "How should a Charlotte nonprofit track volunteer intake and attendance without double-counting?",
+    a: "Give each volunteer a stable internal ID at first contact, and link every sign-up and attendance record to that ID. Count verified attendance, not sign-ups, and send uncertain matches to a staff review queue before totals are reported.",
+  },
+  {
+    q: "Should volunteer sign-ups count as volunteer hours?",
+    a: "No. A sign-up is a request. Volunteer hours should come from verified attendance, including partial attendance recorded separately, after a coordinator reconciles cancellations and no-shows.",
+  },
+  {
+    q: "How are possible duplicate volunteer or donor records handled?",
+    a: "Records that match on a stable internal ID are linked. Records that look similar but are uncertain, such as the same name with different contact details, go to a duplicate hold queue. A staff member confirms or separates them, and held records stay out of totals until then.",
+  },
+  {
+    q: "What should a board-ready volunteer and donor report include?",
+    a: "It should show verified volunteer hours, volunteers with verified attendance, participant attendance and unique participants in separate columns, unresolved held records, and the staff member who approved the figures with the approval date.",
+  },
+  {
+    q: "How does a shared intake record help a lean nonprofit staff?",
+    a: "Collecting each person once and preparing draft rollups from verified records reduces repeated data entry and manual matching before board and donor deadlines, so staff can spend that time on program work. Staff still review duplicates and approve every figure.",
+  },
+];
+
 const nonprofitFaqs: GuideFaq[] = [
   {
     q: "How can a Charlotte nonprofit count unique participants without double-counting?",
@@ -161,7 +184,9 @@ export const verticalLandings: VerticalLanding[] = [
           ],
           [
             { strong: "Idempotent sync." },
-            " Each job ID plus billing period is processed once. If a sync retries after a timeout, it updates the existing review record instead of creating a duplicate.",
+            " Each job ID plus billing period is processed once. If a sync retries after a timeout, it updates the existing review record instead of creating a duplicate. For the accounting side of that handoff, see ",
+            { text: "connecting dispatch to QuickBooks without double entry", href: "/blog/quickbooks-field-service-integration-charlotte" },
+            ".",
           ],
           [
             { strong: "Posted versus draft." },
@@ -696,6 +721,7 @@ export const verticalLandings: VerticalLanding[] = [
       { href: "/services/software-integration", label: "Software integration" },
       { href: "/charlotte", label: "Charlotte" },
       { href: "/blog/nonprofit-grant-reporting-unique-participants", label: "Unique Participants vs. Total Attendance: Clean Nonprofit Grant & Board Reporting Without Double-Counting" },
+      { href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", label: "Volunteer intake and donor reporting" },
     ],
     ctaTitle: "Discuss Your Project",
     ctaText:
@@ -863,10 +889,157 @@ export const verticalLandings: VerticalLanding[] = [
         { text: "software integration", href: "/services/software-integration" },
         " for connecting forms and databases, and ",
         { text: "Charlotte", href: "/charlotte" },
-        " for local delivery.",
+        " for local delivery. Related pages also cover ",
+        { text: "volunteer intake, verified hours, and donor reporting", href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte" },
+        ".",
       ],
       [
         "If grant and board reporting takes staff away from program work before each deadline, we can look at the reporting process with you. ",
+        { text: "Discuss Your Project", href: "/contact" },
+        ".",
+      ],
+    ],
+  },
+  {
+    path: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte",
+    eyebrow: "Nonprofits",
+    h1: "Volunteer Intake, Program Attendance, and Board-Ready Reporting for Charlotte Nonprofits",
+    title: "Nonprofit Volunteer Intake and Donor Reporting | Logixyn",
+    description:
+      "How Charlotte nonprofits unify volunteer intake, verify hours, hold duplicate records for staff review, and prepare board-ready and donor reports.",
+    opening:
+      "Charlotte nonprofits can keep volunteer intake, program attendance, and donor records consistent by collecting each person once, giving them a stable internal ID, and verifying volunteer hours against attendance before any total reaches a board packet or donor report. Possible duplicate records wait in a staff review queue, and staff approve every figure before it is shared.",
+    serviceType: "Nonprofit volunteer intake, attendance verification, and board and donor reporting systems",
+    audienceType:
+      "Nonprofit executive directors, volunteer coordinators, program managers, and board treasurers",
+    faqs: volunteerIntakeFaqs,
+    related: [
+      { href: "/nonprofits", label: "Nonprofits" },
+      { href: "/nonprofits/grant-and-impact-reporting", label: "Charlotte nonprofit grant and impact reporting" },
+      { href: "/blog/nonprofit-intake", label: "Nonprofit intake and reporting checklist" },
+      { href: "/blog/nonprofit-grant-reporting-unique-participants", label: "Unique participants vs. total attendance" },
+      { href: "/charlotte", label: "Charlotte" },
+    ],
+    ctaTitle: "Discuss Your Project",
+    ctaText:
+      "If volunteer hours and donor or board figures are rebuilt by hand before each deadline, we can look at the intake and reporting process with you.",
+    body: [
+      { h2: "Why do volunteer, attendance, and donor records drift apart?" },
+      "Volunteer, attendance, and donor records drift apart when each program collects the same person in its own spreadsheet. A volunteer signs up through one form, attends a program recorded on a paper sheet, and later gives through a donor list kept by someone else. Before a board meeting or a donor report, staff spend hours matching names, checking hours, and deciding whether two similar records are the same person.",
+      "For a lean Charlotte nonprofit, that matching time comes out of program work in the week a packet is due. A shared intake record protects that staff capacity and gives the board and donors figures that can be traced back to verified attendance.",
+      { h2: "Collect each person once, with a stable ID" },
+      "Give every volunteer and participant a stable internal ID at first contact. Later sign-ups, attendance, and giving records link to that ID. Do not match on name alone. Names are shared, spelled differently, and changed.",
+      "Keep these fields separate:",
+      {
+        ul: [
+          [
+            { strong: "Identity." },
+            " Internal ID, name, and a contact method the person agreed to share.",
+          ],
+          [
+            { strong: "Role." },
+            " Volunteer, participant, or both. A person can be a volunteer in one program and a participant in another.",
+          ],
+          [
+            { strong: "Status." },
+            " Requested, confirmed, attended, canceled, for volunteer shifts. The ",
+            { text: "nonprofit intake and reporting checklist", href: "/blog/nonprofit-intake" },
+            " explains why a sign-up is not the same as attendance.",
+          ],
+          [
+            { strong: "Hours." },
+            " Scheduled hours and verified hours, stored separately.",
+          ],
+          [
+            { strong: "Communication choices." },
+            " A shift reminder preference is not permission for fundraising email.",
+          ],
+          [
+            { strong: "Giving." },
+            " Donor records link to the same internal ID when the person is also a volunteer or participant, without exposing program details in donor communications.",
+          ],
+        ],
+      },
+      { h2: "Verify hours before they reach a report" },
+      "Verified volunteer hours come from attendance, not from sign-ups. A coordinator confirms who attended and for how long, and records partial attendance separately from a full shift.",
+      {
+        table: {
+          headers: ["Recorded status", "Counts toward volunteer hours?", "Report treatment"],
+          rows: [
+            ["Requested", "No", "Interest only"],
+            ["Confirmed, not yet attended", "No", "Upcoming shift"],
+            ["Attended in full", "Yes, verified hours", "Include after coordinator review"],
+            ["Attended in part", "Yes, verified partial hours", "Include the verified partial hours"],
+            ["Canceled or no-show", "No", "Exclude from hours"],
+          ],
+        },
+      },
+      [
+        "Program attendance for participants is a different count from volunteer hours. Keep participant attendance, unique participants, and volunteer hours in separate columns so a board packet does not mix them. For unique participants versus total attendance, see ",
+        { text: "unique participants vs. total attendance", href: "/blog/nonprofit-grant-reporting-unique-participants" },
+        ".",
+      ],
+      { h2: "Hold possible duplicates for staff review" },
+      "Automatic matching should not merge records on its own when the match is uncertain.",
+      {
+        table: {
+          headers: ["Match result", "What the system does", "Who decides"],
+          rows: [
+            ["Same internal ID", "Link the new record to that person", "No review needed"],
+            ["Same email or phone, different name spelling", "Place in the duplicate hold queue", "Staff member confirms or separates"],
+            ["Same name, different contact details", "Place in the duplicate hold queue", "Staff member confirms or separates"],
+            ["No match", "Create a new internal ID", "Staff can review later if a near match appears"],
+          ],
+        },
+      },
+      "A held record stays out of board and donor totals until a staff member resolves it. The decision, the person, and the date are recorded, so the figure can be explained later.",
+      { h2: "Prepare board and donor rollups from the same records" },
+      "Board and donor reports should be draft rollups from the verified records, not a new spreadsheet built the week of the meeting.",
+      "A board-ready rollup can show, for a stated period:",
+      {
+        ul: [
+          "Verified volunteer hours.",
+          "Number of volunteers with verified attendance.",
+          "Participant attendance and unique participants, counted separately.",
+          "Records still in the duplicate hold queue, shown as unresolved rather than counted.",
+          "The date the figures were approved and the staff member who approved them.",
+        ],
+      },
+      "Donor reporting can use the same verified totals, with donor communication preferences respected. Staff approve every figure before it is shared with the board or with donors. The reporting system prepares the draft. It does not send it.",
+      [
+        "For the broader reporting model, see ",
+        { text: "Charlotte nonprofit grant and impact reporting", href: "/nonprofits/grant-and-impact-reporting" },
+        " and ",
+        { text: "how Logixyn works with nonprofits", href: "/nonprofits" },
+        ".",
+      ],
+      { h2: "Fictional example: one month of volunteer shifts" },
+      [
+        { strong: "Fictional example:" },
+        " A Charlotte nonprofit runs volunteer shifts across two programs in one month. The sign-up forms show 60 shift requests. After coordinator review, 48 shifts were attended in full, 6 were attended in part, and 6 were canceled or missed. If each full shift is 3 hours and each partial shift is verified at 1.5 hours, verified hours are 48 times 3, plus 6 times 1.5, which is 144 plus 9, or 153 verified volunteer hours. Counting all 60 requests as full shifts would report 180 hours, which overstates the verified total by 27 hours. Separately, 5 records sit in the duplicate hold queue and are left out of the volunteer count until staff resolve them. These figures are illustrative only and are not a result from any organization.",
+      ],
+      { h2: "Staff capacity and stewardship checklist" },
+      {
+        ol: [
+          "Choose one intake point for volunteers and participants, or agree how existing forms share one internal ID.",
+          "Separate requested, confirmed, attended, and canceled statuses.",
+          "Record scheduled hours and verified hours separately.",
+          "Keep communication choices separate from scheduling.",
+          "Send uncertain matches to a duplicate hold queue for staff review.",
+          "Keep volunteer hours, participant attendance, and unique participants in separate columns.",
+          "Show unresolved held records on the draft rollup instead of counting them.",
+          "Have a named staff member approve the figures before the board packet or donor report goes out.",
+          "Compare the first draft rollup with the original attendance sheets before extending the process.",
+        ],
+      },
+      [
+        "To estimate the staff time spent reconciling records by hand, from your own figures, use the ",
+        estimatorLink,
+        ". Its result is an illustration from the numbers entered, not a measured result.",
+      ],
+      { h2: "Discuss Your Project" },
+      [
+        "If volunteer hours and donor or board figures are rebuilt by hand before each deadline, we can look at the intake and reporting process with you. ",
         { text: "Discuss Your Project", href: "/contact" },
         ".",
       ],
