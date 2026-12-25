@@ -1,6 +1,7 @@
 import BriefPage from "@/components/page/BriefPage";
+import CapabilityTable from "@/components/page/CapabilityTable";
 import JsonLd from "@/components/seo/JsonLd";
-import { servicePageJsonLd } from "@/lib/json-ld";
+import { workflowAutomationPageGraphJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 const content = [
@@ -24,7 +25,7 @@ const content = [
 ];
 
 const opening =
-  "Workflow automation at Logixyn starts by tracing how one request moves from the inbox to the person who completes it. We identify the steps that still need staff approval, test exceptions such as duplicates and schedule changes, and measure a pilot by handling time, corrections and missed handoffs before deciding whether to expand.";
+  "Workflow automation at Logixyn starts by tracing how one request moves from the inbox to the person who completes it. The team identifies steps that still need staff approval, tests exceptions such as duplicates and schedule changes, and measures a pilot by handling time, corrections, and missed handoffs before deciding whether to expand.";
 
 const faqs = [
   {
@@ -48,11 +49,42 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  const service = servicePageJsonLd("/services/workflow-automation");
   return (
     <>
-      {service ? <JsonLd data={service} /> : null}
-      <BriefPage content={content} path="/services/workflow-automation" opening={opening} faqs={faqs} faqTitle="Common questions about workflow automation" />
+      <JsonLd data={workflowAutomationPageGraphJsonLd(faqs)} />
+      <BriefPage
+        content={content}
+        path="/services/workflow-automation"
+        opening={opening}
+        openingClassName="answer-first"
+        includeJsonLd={false}
+        faqs={faqs}
+        faqTitle="Common questions about workflow automation"
+        afterBody={
+          <CapabilityTable
+            embedded
+            label="Workflow automation stages"
+            headers={["Stage", "What happens", "What stays with a person"]}
+            rows={[
+              [
+                "Trace a request",
+                "Follow one request from the inbox to the person who completes it",
+                "Decide which steps still need approval",
+              ],
+              [
+                "Define exceptions",
+                "Test duplicates, missing contact permission, and schedule changes",
+                "Reconcile anything left open",
+              ],
+              [
+                "Measure the pilot",
+                "Compare handling time, corrections, and missed handoffs with a similar earlier week",
+                "Decide whether to expand, including software fees",
+              ],
+            ]}
+          />
+        }
+      />
     </>
   );
 }

@@ -1,11 +1,11 @@
 import { pageMetadata } from "@/lib/seo";
-import { serviceJsonLd } from "@/lib/json-ld";
+import { charlottePageGraphJsonLd } from "@/lib/json-ld";
 import PageHero from "@/components/page/PageHero";
 import FaqList from "@/components/page/FaqList";
 import RelatedLinks from "@/components/page/RelatedLinks";
 import CtaBand from "@/components/page/CtaBand";
 import AuditButton from "@/components/AuditButton";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import CapabilityTable from "@/components/page/CapabilityTable";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata = pageMetadata({
@@ -37,20 +37,13 @@ const faqs = [
 export default function Page() {
   return (
     <>
-      <BreadcrumbJsonLd path="/charlotte" />
-      <JsonLd
-        data={serviceJsonLd({
-          name: "Custom software, integration and workflow automation in Charlotte",
-          description:
-            "Charlotte and Mecklenburg County technology services covering custom software, system integration and workflow automation.",
-          serviceType: "Technology services",
-          path: "/charlotte",
-          areaServed: ["Charlotte, NC", "Mecklenburg County, NC"],
-        })}
-      />
+      <JsonLd data={charlottePageGraphJsonLd(faqs)} />
       <PageHero eyebrow="Charlotte, North Carolina" title="Custom software and workflow automation in Charlotte">
         <p>
           Logixyn is based in Charlotte. We help service businesses, nonprofits and partners assess where a software integration, a workflow change or a small custom application could improve daily work.
+        </p>
+        <p className="answer-first">
+          Logixyn LLC is based in Charlotte and works with organizations in Charlotte and Mecklenburg County on custom software, systems integration, and workflow automation. A first project is usually one missed inquiry, one copied record, or one report that takes too long to assemble, tested with fictional records and reviewed by staff.
         </p>
         <div className="pt-4">
           <AuditButton href="/contact?topic=charlotte" />
@@ -63,6 +56,28 @@ export default function Page() {
           From our Charlotte base, Logixyn works with organizations in Charlotte and Mecklenburg County on custom software, systems integration and workflow automation. Remote delivery is available worldwide, subject to project requirements. A good first project is often small: one missed inquiry, one copied record or one report that takes too long to assemble.
         </p>
       </section>
+
+      <CapabilityTable
+        label="Charlotte project starting points"
+        headers={["Situation", "What to check first", "Likely starting point"]}
+        rows={[
+          [
+            "A customer calls while the crew is finishing a job",
+            "Whether a preferred time can be recorded for staff to confirm",
+            "Missed-inquiry intake, with staff confirmation",
+          ],
+          [
+            "Staff copy each request from an inbox into scheduling software",
+            "Secure access and matching customer identifiers, plus a duplicate-request test",
+            "A connector, if both systems support it",
+          ],
+          [
+            "Several locations need different approval rules and no shared view",
+            "Whether one intake screen can be tested with fictional jobs",
+            "A small custom screen before a full portal",
+          ],
+        ]}
+      />
 
       <section className="border-y border-band-line bg-band-bg py-section">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-2">
@@ -120,7 +135,7 @@ export default function Page() {
           { href: "/blog/replacing-legacy-access-and-excel-ops-trackers", label: "replacing legacy Access and Excel ops trackers" },
         ]}
       />
-      <FaqList items={faqs} title="Common questions from Charlotte organizations" />
+      <FaqList items={faqs} title="Common questions from Charlotte organizations" includeJsonLd={false} />
       <CtaBand
         auditHref="/contact?topic=charlotte"
         title="Discuss a Charlotte technology project."

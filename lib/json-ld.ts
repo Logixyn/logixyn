@@ -7,13 +7,131 @@ import { solutions } from "@/lib/solutions";
 
 const ORIGIN = `https://${siteConfig.domain}`;
 const ORGANIZATION_ID = `${ORIGIN}/#organization`;
+const WEBSITE_ID = `${ORIGIN}/#website`;
 
 export type JsonLd = Record<string, unknown>;
+
+export type FaqEntry = { q: string; a: string };
 
 export type BreadcrumbItem = {
   name: string;
   path: string;
 };
+
+const SPEAKABLE = {
+  "@type": "SpeakableSpecification",
+  cssSelector: [".answer-first"],
+};
+
+/** Canonical Organization / ProfessionalService node. Referenced sitewide by `@id`. */
+export function organizationNode(): JsonLd {
+  return {
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": ORGANIZATION_ID,
+    name: siteConfig.name,
+    legalName: "Logixyn LLC",
+    url: `${ORIGIN}/`,
+    logo: `${ORIGIN}/apple-icon.png`,
+    description: siteConfig.description,
+    foundingDate: "2026-08-28",
+    founder: {
+      "@type": "Person",
+      name: siteConfig.founder.name,
+    },
+    email: siteConfig.contactEmail,
+    telephone: "+1-704-781-7039",
+    location: {
+      "@type": "Place",
+      name: "Charlotte, North Carolina, USA",
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Charlotte",
+      addressRegion: "NC",
+      addressCountry: "US",
+    },
+    areaServed: [
+      { "@type": "City", name: "Charlotte" },
+      { "@type": "AdministrativeArea", name: "Mecklenburg County" },
+      { "@type": "State", name: "North Carolina" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    knowsAbout: [
+      "Operations software",
+      "Workflow automation",
+      "Systems integration",
+      "Nonprofit grant and impact reporting",
+      "Custom internal portals",
+      "Field service dispatch-to-invoice reconciliation",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+1-704-781-7039",
+      email: siteConfig.contactEmail,
+      contactType: "customer service",
+      areaServed: "US",
+      availableLanguage: "English",
+    },
+    sameAs: [...Object.values(siteConfig.socials), "https://github.com/Logixyn"],
+  };
+}
+
+export function organizationJsonLd(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    ...organizationNode(),
+  };
+}
+
+function websiteNode(): JsonLd {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: siteConfig.name,
+    url: `${ORIGIN}/`,
+    publisher: { "@id": ORGANIZATION_ID },
+  };
+}
+
+function pageId(path: string, fragment: string): string {
+  return path === "/" ? `${ORIGIN}/#${fragment}` : `${canonicalUrl(path)}#${fragment}`;
+}
+
+function faqNode(items: FaqEntry[], path: string): JsonLd {
+  return {
+    "@type": "FAQPage",
+    "@id": pageId(path, "faq"),
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+function breadcrumbNode(path: string): JsonLd {
+  const items = breadcrumbsForPath(path);
+  if (!items) {
+    throw new Error(`Missing breadcrumbs for ${path}`);
+  }
+  return {
+    "@type": "BreadcrumbList",
+    "@id": pageId(path, "breadcrumb"),
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: canonicalUrl(item.path),
+    })),
+  };
+}
+
+function graphJsonLd(nodes: JsonLd[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@graph": nodes,
+  };
+}
 
 const servicePages: Record<string, { name: string; description: string }> = {
   "/services/ai-agents": {
@@ -292,18 +410,7 @@ export function verticalServiceJsonLd({
     description,
     serviceType,
     url: canonicalUrl(path),
-    provider: {
-      "@type": "Organization",
-      "@id": ORGANIZATION_ID,
-      name: "Logixyn LLC",
-      url: ORIGIN,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Charlotte",
-        addressRegion: "NC",
-        addressCountry: "US",
-      },
-    },
+    provider: { "@id": ORGANIZATION_ID },
     areaServed: [
       { "@type": "City", name: "Charlotte, North Carolina" },
       { "@type": "State", name: "North Carolina" },
@@ -367,4 +474,230 @@ export function articleJsonLd({
     publisher: { "@id": ORGANIZATION_ID },
     ...(about ? { about } : {}),
   };
+}
+
+export function homePageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    websiteNode(),
+    {
+      "@type": "WebPage",
+      "@id": `${ORIGIN}/#webpage`,
+      url: `${ORIGIN}/`,
+      name: "Logixyn | Technology Solutions & Custom Software",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORGANIZATION_ID },
+      speakable: SPEAKABLE,
+    },
+    breadcrumbNode("/"),
+    faqNode(faqs, "/"),
+  ]);
+}
+
+export function charlottePageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "WebPage",
+      "@id": pageId("/charlotte", "webpage"),
+      url: canonicalUrl("/charlotte"),
+      name: "Custom Software & Automation in Charlotte | Logixyn",
+      isPartOf: { "@id": WEBSITE_ID },
+      speakable: SPEAKABLE,
+    },
+    {
+      "@type": "Service",
+      "@id": pageId("/charlotte", "service"),
+      provider: { "@id": ORGANIZATION_ID },
+      name: "Custom software, integration and workflow automation in Charlotte",
+      description:
+        "Charlotte and Mecklenburg County technology services covering custom software, system integration and workflow automation.",
+      serviceType: "Technology services",
+      url: canonicalUrl("/charlotte"),
+      areaServed: [
+        { "@type": "City", name: "Charlotte" },
+        { "@type": "AdministrativeArea", name: "Mecklenburg County" },
+      ],
+    },
+    breadcrumbNode("/charlotte"),
+    faqNode(faqs, "/charlotte"),
+  ]);
+}
+
+export function northCarolinaPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "WebPage",
+      "@id": pageId("/north-carolina", "webpage"),
+      url: canonicalUrl("/north-carolina"),
+      name: "Technology for North Carolina nonprofits & schools | Logixyn",
+      isPartOf: { "@id": WEBSITE_ID },
+      speakable: SPEAKABLE,
+    },
+    {
+      "@type": "Service",
+      "@id": pageId("/north-carolina", "service"),
+      provider: { "@id": ORGANIZATION_ID },
+      name: "Technology services for North Carolina nonprofits, schools and growing organizations",
+      description:
+        "Volunteer intake, reporting, websites and workflow support for North Carolina nonprofits, schools and growing organizations.",
+      serviceType: "Technology services",
+      url: canonicalUrl("/north-carolina"),
+      areaServed: [{ "@type": "State", name: "North Carolina" }],
+    },
+    breadcrumbNode("/north-carolina"),
+    faqNode(faqs, "/north-carolina"),
+  ]);
+}
+
+export function nonprofitsPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "WebPage",
+      "@id": pageId("/nonprofits", "webpage"),
+      url: canonicalUrl("/nonprofits"),
+      name: "Nonprofit Technology & Workflow Automation | Logixyn",
+      isPartOf: { "@id": WEBSITE_ID },
+      speakable: SPEAKABLE,
+    },
+    {
+      "@type": "Service",
+      "@id": pageId("/nonprofits", "service"),
+      provider: { "@id": ORGANIZATION_ID },
+      name: "Nonprofit technology, integration and workflow support",
+      description:
+        "Technology, system integration and workflow support for nonprofits and schools in Charlotte and North Carolina.",
+      serviceType: "Nonprofit technology services",
+      url: canonicalUrl("/nonprofits"),
+      areaServed: [
+        { "@type": "City", name: "Charlotte" },
+        { "@type": "State", name: "North Carolina" },
+      ],
+    },
+    breadcrumbNode("/nonprofits"),
+    faqNode(faqs, "/nonprofits"),
+  ]);
+}
+
+export function workflowAutomationPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "WebPage",
+      "@id": pageId("/services/workflow-automation", "webpage"),
+      url: canonicalUrl("/services/workflow-automation"),
+      name: "Workflow automation for everyday operations | Logixyn",
+      isPartOf: { "@id": WEBSITE_ID },
+      speakable: SPEAKABLE,
+    },
+    {
+      "@type": "Service",
+      "@id": pageId("/services/workflow-automation", "service"),
+      provider: { "@id": ORGANIZATION_ID },
+      name: "Workflow automation for everyday operations",
+      description:
+        "Map how one request moves from the inbox to the person responsible for completing it.",
+      serviceType: "Workflow automation for everyday operations",
+      url: canonicalUrl("/services/workflow-automation"),
+      areaServed: [
+        { "@type": "City", name: "Charlotte" },
+        { "@type": "AdministrativeArea", name: "Mecklenburg County" },
+        { "@type": "State", name: "North Carolina" },
+      ],
+    },
+    breadcrumbNode("/services/workflow-automation"),
+    faqNode(faqs, "/services/workflow-automation"),
+  ]);
+}
+
+export function softwareIntegrationPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "WebPage",
+      "@id": pageId("/services/software-integration", "webpage"),
+      url: canonicalUrl("/services/software-integration"),
+      name: "Custom software, APIs and systems integration | Logixyn",
+      isPartOf: { "@id": WEBSITE_ID },
+      speakable: SPEAKABLE,
+    },
+    {
+      "@type": "Service",
+      "@id": pageId("/services/software-integration", "service"),
+      provider: { "@id": ORGANIZATION_ID },
+      name: "Custom software, APIs and systems integration",
+      description:
+        "Connect business tools or design a focused application when existing screens leave staff copying records by hand.",
+      serviceType: "Custom software, APIs and systems integration",
+      url: canonicalUrl("/services/software-integration"),
+      areaServed: [
+        { "@type": "City", name: "Charlotte" },
+        { "@type": "AdministrativeArea", name: "Mecklenburg County" },
+        { "@type": "State", name: "North Carolina" },
+      ],
+    },
+    breadcrumbNode("/services/software-integration"),
+    faqNode(faqs, "/services/software-integration"),
+  ]);
+}
+
+export function servicesHubGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "CollectionPage",
+      "@id": pageId("/services", "webpage"),
+      url: canonicalUrl("/services"),
+      name: "Custom Software, Automation & Integration | Logixyn",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": pageId("/services", "services") },
+    },
+    {
+      "@type": "ItemList",
+      "@id": pageId("/services", "services"),
+      name: "Logixyn capabilities",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "AI agents and voice automation",
+          url: canonicalUrl("/services/ai-agents"),
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Workflow automation for everyday operations",
+          url: canonicalUrl("/services/workflow-automation"),
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Custom software, APIs and systems integration",
+          url: canonicalUrl("/services/software-integration"),
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: "Websites, portals and digital experiences",
+          url: canonicalUrl("/services/websites"),
+        },
+        {
+          "@type": "ListItem",
+          position: 5,
+          name: "Search visibility and local SEO",
+          url: canonicalUrl("/services/marketing-seo"),
+        },
+        {
+          "@type": "ListItem",
+          position: 6,
+          name: "Managed support and training",
+          url: canonicalUrl("/ai-partnership"),
+        },
+      ],
+    },
+    breadcrumbNode("/services"),
+    faqNode(faqs, "/services"),
+  ]);
 }

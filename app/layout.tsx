@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import CommandPalette from "@/components/CommandPalette";
 import Cursor from "@/components/Cursor";
 import ChatWidget from "@/components/ChatWidget";
+import { organizationJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import "./globals.css";
 
 const syne = Syne({
@@ -47,22 +48,6 @@ export const metadata: Metadata = {
   },
 };
 
-const businessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `https://${siteConfig.domain}/#organization`,
-  sameAs: [...Object.values(siteConfig.socials), "https://github.com/Logixyn"],
-  email: siteConfig.contactEmail,
-  logo: `https://${siteConfig.domain}/apple-icon.png`,
-  name: siteConfig.name,
-  url: `https://${siteConfig.domain}/`,
-  telephone: "+1-704-781-7039",
-  description: siteConfig.description,
-  founder: { "@type": "Person", name: siteConfig.founder.name },
-  location: { "@type": "Place", name: "Charlotte, North Carolina, USA" },
-  areaServed: "Worldwide",
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -79,7 +64,7 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}
         />
         <noscript><style>{`main [style*="opacity:0"], main [style*="opacity: 0"] { opacity: 1 !important; } main [style*="translateY"] { transform: none !important; }`}</style></noscript>
         <SmoothScroll />

@@ -1,12 +1,12 @@
 import JsonLd from "@/components/seo/JsonLd";
-import { servicePageJsonLd } from "@/lib/json-ld";
+import { softwareIntegrationPageGraphJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/page/PageHero";
 import FaqList from "@/components/page/FaqList";
 import RelatedLinks from "@/components/page/RelatedLinks";
 import CtaBand from "@/components/page/CtaBand";
 import AuditButton from "@/components/AuditButton";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import CapabilityTable from "@/components/page/CapabilityTable";
 
 const faqs = [
   {
@@ -35,14 +35,15 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  const service = servicePageJsonLd("/services/software-integration");
   return (
     <>
-      {service ? <JsonLd data={service} /> : null}
-      <BreadcrumbJsonLd path="/services/software-integration" />
+      <JsonLd data={softwareIntegrationPageGraphJsonLd(faqs)} />
       <PageHero eyebrow="Capabilities" title="Custom software, APIs and systems integration">
         <p>
           Connect business tools or design a focused application when existing screens leave staff copying records by hand.
+        </p>
+        <p className="answer-first">
+          Logixyn connects business tools, or designs a focused application, when existing screens leave staff copying records by hand. Integration starts with one change that should travel between two systems: map the records, agree on field ownership, and build one complete path that staff can test, including duplicates and timeouts.
         </p>
         <div className="pt-4">
           <AuditButton href="/contact?topic=software-integration" />
@@ -55,6 +56,37 @@ export default function Page() {
           Software integration starts with one change that should travel between two systems. Logixyn maps the records, agrees on field ownership and builds a complete path that staff can test. Custom software is used when a connector cannot support the screens or approval rules the work requires.
         </p>
       </section>
+
+      <CapabilityTable
+        label="Connector or focused application"
+        headers={[
+          "Question",
+          "Connector is the likely fit",
+          "Focused application is the likely fit",
+        ]}
+        rows={[
+          [
+            "Where does the record live?",
+            "Both tools already store the needed fields",
+            "Existing screens cannot support the approval path",
+          ],
+          [
+            "What is copied by hand?",
+            "The same fields move between two systems",
+            "Staff rebuild the process outside the current screens",
+          ],
+          [
+            "What must be specified?",
+            "Source of truth, permissions, API limits, and duplicate handling",
+            "The approval path, plus the same field and error rules",
+          ],
+          [
+            "What does handoff include?",
+            "Field map, test records, error queue, and operator guide",
+            "The same handoff, plus the screens staff will use",
+          ],
+        ]}
+      />
 
       <section className="mx-auto max-w-5xl px-5 pb-16">
         <div className="grid gap-6 sm:grid-cols-2">
@@ -87,7 +119,7 @@ export default function Page() {
           { href: "/portfolio/ai-receptionist", label: "Voice platform case study" },
         ]}
       />
-      <FaqList items={faqs} title="Questions about software integration" />
+      <FaqList items={faqs} title="Questions about software integration" includeJsonLd={false} />
       <CtaBand
         auditHref="/contact?topic=software-integration"
         title="Discuss a software integration project."
