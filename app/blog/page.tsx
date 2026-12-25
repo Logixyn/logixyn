@@ -5,6 +5,8 @@ import PageHero from "@/components/page/PageHero";
 import CtaBand from "@/components/page/CtaBand";
 import { posts, formatDate } from "@/lib/blog";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import { itemListJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/blog",
@@ -19,9 +21,10 @@ export default function BlogIndex() {
   return (
     <>
       <BreadcrumbJsonLd path="/blog" />
+      <JsonLd data={itemListJsonLd(posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })))} />
       <PageHero eyebrow="Insights" title="Practical guides to automation and software integration">
-        <p>Learn how to scope a project, test an AI agent and plan a handoff with your technical team.</p>
-        <p className="pt-2 text-base"><Link href="/resources" className="text-accent underline underline-offset-4">Worksheets and planning guides</Link></p>
+        <p>Logixyn Insights publishes practical guides for scoping, testing and handing off software and automation projects. Topics include API connectors, AI agent testing, choosing a first workflow, automation cost, customer intake and nonprofit reporting.</p>
+        <p className="pt-2 text-base"><Link href="/resources" className="text-accent underline underline-offset-4">Worksheets and planning guides</Link> <span aria-hidden>&middot;</span> <Link href="/services" className="text-accent underline underline-offset-4">Technology capabilities</Link></p>
       </PageHero>
       <section className="py-section">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -46,7 +49,7 @@ export default function BlogIndex() {
           )}
         </div>
       </section>
-      <CtaBand />
+      <CtaBand title="Discuss a workflow project." />
     </>
   );
 }

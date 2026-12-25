@@ -6,6 +6,10 @@ import AuditButton from "@/components/AuditButton";
 import Reveal from "@/components/Reveal";
 import { industries } from "@/lib/industries";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import FaqList from "@/components/page/FaqList";
+import RelatedLinks from "@/components/page/RelatedLinks";
+import { itemListJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/industries",
@@ -14,10 +18,26 @@ export const metadata: Metadata = pageMetadata({
     "Explore how businesses, nonprofits and technology partners can use automation for intake, scheduling and reporting.",
 });
 
+const faqs = [
+  {
+    q: "Which industries are Logixyn's services designed for?",
+    a: "Our services are designed for home and field services, property management, professional offices, salons and personal services, nonprofits and schools, and technology partners.",
+  },
+  {
+    q: "What kinds of work can Logixyn take on for an industry team?",
+    a: "Common starting points are intake for routine requests, scheduling and reminders, follow-ups, reporting, workflow automation, and custom software or integrations.",
+  },
+  {
+    q: "What if our industry is not listed?",
+    a: "If your team spends hours on calls, email, scheduling or follow-ups, describe the task and we can discuss where software or automation might help.",
+  },
+];
+
 export default function IndustriesPage() {
   return (
     <>
       <BreadcrumbJsonLd path="/industries" />
+      <JsonLd data={itemListJsonLd(industries.map((ind) => ({ name: ind.name, path: `/industries#${ind.id}` })))} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line py-section">
         <div aria-hidden className="absolute inset-0">
@@ -33,7 +53,10 @@ export default function IndustriesPage() {
               Who we serve
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              Explore practical workflows for businesses, nonprofits and schools. Appointment-based teams can compare an <Link href="/blog/receptionist-options" className="text-accent underline">AI receptionist or answering service</Link> and review <Link href="/ai-receptionist/salons-barbershops" className="text-accent underline">salon and barbershop intake</Link>.
+              Logixyn is a Charlotte, NC technology solutions company that helps businesses, nonprofits, schools and technology partners with intake, scheduling, follow-up and reporting. The work can include voice and chat intake, workflow automation, custom software and integrations, shaped around how each team already handles requests.
+            </p>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+              Appointment-based teams can compare an <Link href="/blog/receptionist-options" className="text-accent underline">AI receptionist or answering service</Link> and review <Link href="/ai-receptionist/salons-barbershops" className="text-accent underline">salon and barbershop intake</Link>.
             </p>
           </Reveal>
 
@@ -106,6 +129,17 @@ export default function IndustriesPage() {
           ))}
         </div>
       </section>
+
+      <RelatedLinks
+        title="Related pages and guides"
+        links={[
+          { href: "/services/workflow-automation", label: "Workflow automation for everyday operations" },
+          { href: "/blog/nonprofit-intake", label: "Nonprofit intake and reporting checklist" },
+          { href: "/blog/technical-work-package", label: "Scoping checklist for primes" },
+          { href: "/charlotte", label: "Technology solutions in Charlotte" },
+        ]}
+      />
+      <FaqList items={faqs} title="Common questions about who we serve" />
 
       {/* CTA */}
       <section className="border-t border-line py-section">

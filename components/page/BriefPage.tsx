@@ -1,8 +1,22 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import FaqList, { type FaqItem } from "./FaqList";
 import PageHero from "./PageHero";
 
-export default function BriefPage({ content, path }: { content: string[]; path?: string }) {
+export default function BriefPage({
+  content,
+  path,
+  opening,
+  faqs,
+  faqTitle,
+}: {
+  content: string[];
+  path?: string;
+  /** Replaces the short intro on the page; the intro still serves as the meta description. */
+  opening?: string;
+  faqs?: FaqItem[];
+  faqTitle?: string;
+}) {
   const [category, title, intro, ...items] = content;
   const sections = items.filter(item => !item.includes("|/") && !item.includes("|mailto:"));
   const links = items.filter(item => !sections.includes(item));
@@ -12,7 +26,7 @@ export default function BriefPage({ content, path }: { content: string[]; path?:
       <PageHero eyebrow={category} title={title}>
         {category === "Capabilities" && <Link href="/services" className="text-sm text-accent underline">All capabilities</Link>}
         {category === "AI products" && <Link href="/solutions" className="text-sm text-accent underline">All solutions</Link>}
-        <p>{intro}</p>
+        <p>{opening ?? intro}</p>
         {category === "Inside Logixyn" && <p className="text-sm text-muted">Updated December 22, 2026</p>}
         <Link className="mt-4 inline-block rounded-pill bg-accent px-6 py-3 text-base font-semibold text-surface" href={links[0].split("|")[1]}>{links[0].split("|")[0]}</Link>
       </PageHero>
@@ -33,6 +47,7 @@ export default function BriefPage({ content, path }: { content: string[]; path?:
           })}
         </nav>
       </div>
+      {faqs ? <FaqList items={faqs} title={faqTitle} /> : null}
     </>
   );
 }
