@@ -11,9 +11,9 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/portfolio",
-  title: "Our Work: AI Agents & Websites | Logixyn",
+  title: "Selected Technology Work | Logixyn",
   description:
-    "Selected work: AI receptionist, AI email agent, and websites built by Logixyn.",
+    "Selected technology work by Logixyn, including AI receptionist and email automation projects and websites.",
 });
 
 export default function PortfolioPage() {
@@ -26,7 +26,7 @@ export default function PortfolioPage() {
           Case Studies
         </p>
         <h1 className="mt-3 max-w-3xl text-4xl font-bold sm:text-6xl">
-          Selected work: AI agents, automation &amp; digital solutions.
+          Selected technology work: automation, software &amp; digital solutions.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           We protect client and partner confidentiality. With permission, relevant documentation, demonstrations and references may be shared privately during qualified discussions. <Link href="/contact?topic=references" className="text-accent underline">Request relevant project examples</Link> or <Link className="text-accent underline" href="/contact?intent=partner">discuss a technology partnership</Link>. <Link href="/contact?intent=teaming" className="text-accent underline">Discuss teaming</Link> or <Link className="text-accent underline" href="/contact?intent=teaming&topic=capabilities">request a capability statement</Link>.

@@ -4,7 +4,7 @@ import Link from "next/link";
 import PageHero from "@/components/page/PageHero";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
-export const metadata = pageMetadata({path:"/solutions",title:"Logixyn Solutions | AI, Integration & Custom Software",description:"Explore seven ways to handle calls, manage messages, automate work, connect systems and support software."});
+export const metadata = pageMetadata({path:"/solutions",title:"Business Technology Solutions | Logixyn",description:"Explore seven ways to handle calls, manage messages, automate work, connect systems and support software."});
 export default function Solutions(){
  return <>
  <BreadcrumbJsonLd path="/solutions" />
@@ -18,6 +18,10 @@ export default function Solutions(){
  <p className="my-5 text-muted">{item.intro}</p>
  <Link className="font-semibold text-accent underline" href={"/solutions/"+item.slug}>Explore Solution<span className="sr-only"> {item.name}</span></Link>
  </section>)}
- <Link className="self-center p-7 font-semibold text-accent underline" href="/contact?topic=solutions">Request a Demo</Link>
+ <div className="md:col-span-2 rounded-card border border-line p-7">
+ <h2 className="text-2xl font-bold">Guides, websites and related services</h2>
+ <p className="my-4 text-muted">Read <Link className="text-accent underline" href="/blog/scope-api-connector">how to scope an API connector</Link>, <Link className="text-accent underline" href="/blog/integration-handoff">who owns an integration after launch</Link> and <Link className="text-accent underline" href="/blog/receptionist-options">AI receptionist or answering service</Link>. For public websites, review <Link className="text-accent underline" href="/solutions/digital">Logixyn Digital</Link> and <Link className="text-accent underline" href="/services/marketing-seo">search visibility and local SEO</Link>. See also <Link className="text-accent underline" href="/portfolio">case studies</Link> and <Link className="text-accent underline" href="/ai-receptionist/salons-barbershops">salon and barbershop receptionist options</Link>.</p>
+ <Link className="font-semibold text-accent underline" href="/contact?topic=solutions">Discuss Your Project</Link>
+ </div>
  </div></>
 }

@@ -77,11 +77,13 @@ export function serviceJsonLd({
   description,
   serviceType,
   path,
+  areaServed,
 }: {
   name: string;
   description: string;
   serviceType: string;
   path: string;
+  areaServed?: string | string[];
 }): JsonLd {
   return {
     "@context": "https://schema.org",
@@ -91,6 +93,22 @@ export function serviceJsonLd({
     serviceType,
     url: canonicalUrl(path),
     provider: { "@id": ORGANIZATION_ID },
+    ...(areaServed ? { areaServed } : {}),
+  };
+}
+
+export function itemListJsonLd(
+  items: { name: string; path: string }[],
+): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: canonicalUrl(item.path),
+    })),
   };
 }
 

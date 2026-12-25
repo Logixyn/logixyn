@@ -33,7 +33,7 @@ export default function IndustriesPage() {
               Who we serve
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              Explore practical workflows for businesses, nonprofits and schools.
+              Explore practical workflows for businesses, nonprofits and schools. Appointment-based teams can compare an <Link href="/blog/receptionist-options" className="text-accent underline">AI receptionist or answering service</Link> and review <Link href="/ai-receptionist/salons-barbershops" className="text-accent underline">salon and barbershop intake</Link>.
             </p>
           </Reveal>
 
@@ -82,7 +82,7 @@ export default function IndustriesPage() {
                 </div>
                 <div className="rounded-card border border-line bg-surface-muted p-7">
                   <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                    Where AI helps
+                    Where technology helps
                   </p>
                   <ul className="mt-5 space-y-3">
                     {ind.capabilities.map((cap) => (
@@ -117,7 +117,7 @@ export default function IndustriesPage() {
               </h2>
               <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-muted">
                 If your team spends hours on calls, email, scheduling, or follow-ups,
-                Discuss the task with us to see where AI might help.
+                Discuss the task with us to see where technology might help.
               </p>
               <div className="mt-8 flex justify-center">
                 <AuditButton variant="accent" />

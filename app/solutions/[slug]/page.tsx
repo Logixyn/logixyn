@@ -14,7 +14,7 @@ const topics: Record<string,string> = {
 }
 
 type Props = {params:Promise<{slug:string}>};
-export function generateStaticParams(){return solutions.map(({slug})=>({slug}))}
+export function generateStaticParams(){return solutions.filter(({slug})=>slug!=="digital").map(({slug})=>({slug}))}
 async function solution({params}:Props){
  const {slug}=await params;
  return solutions.find(item=>item.slug===slug) ?? notFound()
@@ -39,7 +39,7 @@ export default async function Solution(props:Props){
  "Before rollout|"+item.checks,
  "Project scope|"+(item.slug==="managed-ai"?"Support is optional and contracted separately.":"Configuration and custom development depend on the systems you use and the permissions available."),
  "Request a walkthrough|Tell us which step you want to see. We will confirm the demonstration scope and scheduling by email. Please use fictional examples.",
- "Request a Demo|/contact?topic="+item.slug,
+ "Discuss Your Project|/contact?topic="+item.slug,
  "Related capability|"+item.service,
  ...(item.study?["Related case study|/portfolio/"+item.study]:[]),
  ...(item.slug==="voice-ai"?["Field services|/ai-receptionist/hvac-plumbing","Property management|/ai-receptionist/property-management","Salons|/ai-receptionist/salons-barbershops"]:[]),

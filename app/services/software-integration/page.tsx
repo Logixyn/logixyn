@@ -1,24 +1,37 @@
-import BriefPage from "@/components/page/BriefPage";
 import JsonLd from "@/components/seo/JsonLd";
 import { servicePageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import PageHero from "@/components/page/PageHero";
+import FaqList from "@/components/page/FaqList";
+import RelatedLinks from "@/components/page/RelatedLinks";
+import CtaBand from "@/components/page/CtaBand";
+import AuditButton from "@/components/AuditButton";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
-const content = [
-  "Capabilities",
-  "Custom software, APIs and systems integration",
-  "Connect business tools or design a focused application when existing screens leave staff copying records by hand.",
-  "Map the records|Choose the source of truth for each field. Review system permissions, API limits and data formats before committing to a connector.",
-  "Build one complete path|A service portal might pass an approved request to a CRM and return its reference number. Specify how to detect duplicate requests and recover from timeouts.",
-  "Handoff|Scope a field map, test records, error queue and operator guide. Decide who will maintain credentials and approve later changes.",
-  "Discuss Your Project|/contact?topic=software-integration",
-  "Review project safeguards|/security",
-  "Voice platform case study|/portfolio/ai-receptionist"
+const faqs = [
+  {
+    q: "When is a custom connector a better fit than a new application?",
+    a: "If staff are copying records between tools that already store the needed fields, a connector may be enough. A focused application is considered when existing screens cannot support the approval path.",
+  },
+  {
+    q: "What do you need before building an integration?",
+    a: "Identify the source of truth for each field, the permissions available, API limits and what should happen if the same update arrives twice. Start with fictional test records.",
+  },
+  {
+    q: "How do you handle failed or duplicate updates?",
+    a: "Specify how to detect a duplicate, how to recover from a timeout and who reviews the error queue. A destination should change once for a repeated event whenever the receiving system can recognize it.",
+  },
+  {
+    q: "What does a handoff include?",
+    a: "A typical handoff covers a field map, test records, an error queue and an operator guide. The receiving team should be able to diagnose a failed sync without sharing a developer account.",
+  },
 ];
 
 export const metadata = pageMetadata({
   path: "/services/software-integration",
-  title: content[1] + " | Logixyn",
-  description: content[2],
+  title: "Custom software, APIs and systems integration | Logixyn",
+  description:
+    "Connect business tools or design a focused application when existing screens leave staff copying records by hand.",
 });
 
 export default function Page() {
@@ -26,7 +39,57 @@ export default function Page() {
   return (
     <>
       {service ? <JsonLd data={service} /> : null}
-      <BriefPage content={content} path="/services/software-integration" />
+      <BreadcrumbJsonLd path="/services/software-integration" />
+      <PageHero eyebrow="Capabilities" title="Custom software, APIs and systems integration">
+        <p>
+          Connect business tools or design a focused application when existing screens leave staff copying records by hand.
+        </p>
+        <div className="pt-4">
+          <AuditButton href="/contact?topic=software-integration" />
+        </div>
+      </PageHero>
+
+      <section className="mx-auto max-w-5xl px-5 py-section">
+        <h2 className="text-3xl font-bold">Connect the systems your team already uses</h2>
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted">
+          Software integration starts with one change that should travel between two systems. Logixyn maps the records, agrees on field ownership and builds a complete path that staff can test. Custom software is used when a connector cannot support the screens or approval rules the work requires.
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 pb-16">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <section className="rounded-card border border-line bg-surface-muted p-7">
+            <h2 className="text-xl font-semibold">Map the records</h2>
+            <p className="mt-3 leading-relaxed text-muted">Choose the source of truth for each field. Review system permissions, API limits and data formats before committing to a connector.</p>
+          </section>
+          <section className="rounded-card border border-line bg-surface-muted p-7">
+            <h2 className="text-xl font-semibold">Build one complete path</h2>
+            <p className="mt-3 leading-relaxed text-muted">A service portal might pass an approved request to a CRM and return its reference number. Specify how to detect duplicate requests and recover from timeouts.</p>
+          </section>
+          <section className="rounded-card border border-line bg-surface-muted p-7 sm:col-span-2">
+            <h2 className="text-xl font-semibold">Handoff</h2>
+            <p className="mt-3 leading-relaxed text-muted">Scope a field map, test records, error queue and operator guide. Decide who will maintain credentials and approve later changes.</p>
+          </section>
+        </div>
+      </section>
+
+      <RelatedLinks
+        title="Related integration pages"
+        links={[
+          { href: "/services", label: "All capabilities" },
+          { href: "/solutions/connect", label: "Logixyn Connect" },
+          { href: "/blog/scope-api-connector", label: "How to scope an API connector" },
+          { href: "/blog/integration-handoff", label: "Who owns an integration after launch?" },
+          { href: "/security", label: "Review project safeguards" },
+          { href: "/portfolio/ai-receptionist", label: "Voice platform case study" },
+        ]}
+      />
+      <FaqList items={faqs} title="Questions about software integration" />
+      <CtaBand
+        auditHref="/contact?topic=software-integration"
+        title="Discuss a software integration project."
+        text="Share the two systems involved and the record that should move between them."
+      />
     </>
   );
 }

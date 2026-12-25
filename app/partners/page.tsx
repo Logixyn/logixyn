@@ -14,7 +14,11 @@ const content = [
   "Discuss a Technology Partnership|/contact?intent=partner",
   "Request relevant examples|/contact?intent=partner&topic=references",
   "Integration handoff guide|/blog/integration-handoff",
+  "How to scope an API connector|/blog/scope-api-connector",
   "Explore integration services|/services/software-integration",
+  "Search visibility and local SEO|/services/marketing-seo",
+  "Logixyn Digital|/solutions/digital",
+  "Case studies|/portfolio",
   "Review project safeguards|/security"
 ];
 

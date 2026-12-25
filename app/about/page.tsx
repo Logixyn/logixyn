@@ -102,6 +102,13 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <h2 className="text-2xl font-bold">Services and local work</h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          Explore <Link className="text-accent underline" href="/services/software-integration">custom software and systems integration</Link>, <Link className="text-accent underline" href="/services/marketing-seo">search visibility and local SEO</Link>, <Link className="text-accent underline" href="/portfolio">case studies</Link> and <Link className="text-accent underline" href="/charlotte">Charlotte technology services</Link>.
+        </p>
+      </section>
+
       {/* CTA */}
       <section className="pb-section">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">

@@ -34,10 +34,10 @@ export const serviceCategories: ServiceCategory[] = [
     id: "audit",
     icon: Search,
     title: "Discovery and strategy",
-    card: "Find out where AI saves you the most time, before you spend a dollar on it.",
-    who: "Any business or nonprofit that knows it's busy but isn't sure where AI fits.",
+    card: "Find out where technology and automation save you the most time, before you invest in them.",
+    who: "Any business or nonprofit that knows it's busy but isn't sure where to start.",
     problem:
-      "Everyone says you should be using AI. Nobody tells you where to start, what's worth it, or what to skip.",
+      "Many teams know they want to work more efficiently. Fewer are told where to start, what's worth it, or what to skip.",
     offerings: [
       {
         name: "Complimentary Discovery Consultation",
@@ -60,7 +60,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "implementation",
     icon: Bot,
-    title: "AI Implementation",
+    title: "AI Agents & Workflow Automation",
     card: "AI agents and automations, connected to the tools you already use.",
     who: "Teams buried in calls, email, scheduling, follow-ups, or data entry.",
     problem:
@@ -92,8 +92,8 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "custom",
     icon: Boxes,
-    title: "Custom AI & Software",
-    card: "Custom apps, portals, and AI systems when off-the-shelf won't fit.",
+    title: "Custom Software & Systems",
+    card: "Custom apps, portals, and systems when off-the-shelf won't fit.",
     who: "Businesses with a process no existing tool handles well.",
     problem:
       "You've tried the apps. None of them fit how you actually work, so the work still happens by hand.",
@@ -119,7 +119,7 @@ export const serviceCategories: ServiceCategory[] = [
     id: "websites",
     icon: Globe,
     title: "Websites",
-    card: "AI-ready websites with lead capture, chat or voice agents, and SEO built in.",
+    card: "Modern websites with lead capture, optional chat or voice agents, and SEO built in.",
     who: "Businesses whose website looks dated or doesn't bring in leads.",
     problem:
       "Your site is a brochure. Visitors leave without calling, and you can't tell why.",
@@ -146,7 +146,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "marketing",
     icon: Megaphone,
-    title: "AI Marketing & SEO",
+    title: "Marketing & SEO",
     card: "Local SEO, Google Business Profile, content, and AI-search visibility.",
     who: "Businesses that want more people to find them online.",
     problem:
@@ -175,9 +175,9 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "partnership",
     icon: Handshake,
-    title: "AI Partnership",
+    title: "Ongoing Support & Partnership",
     card: "Monitoring, fixes and training on an agreed schedule.",
-    who: "Businesses that want AI to keep working and keep improving after launch.",
+    who: "Businesses that want their systems to keep working and keep improving after launch.",
     problem:
       "Changes to software or business rules can interrupt an existing workflow.",
     offerings: [

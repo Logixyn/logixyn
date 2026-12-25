@@ -11,7 +11,7 @@ export function pageMetadata({
   description: string;
   noindex?: boolean;
 }): Metadata {
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "Logixyn | AI automation, custom software and integrations" };
+  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "Logixyn | Technology solutions, custom software and integrations" };
   return {
     title: { absolute: title },
     description,

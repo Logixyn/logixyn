@@ -7,13 +7,40 @@ import Reveal from "@/components/Reveal";
 import AuditButton from "@/components/AuditButton";
 import { serviceCategories, clientPath } from "@/lib/services";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import { itemListJsonLd } from "@/lib/json-ld";
+import FaqList from "@/components/page/FaqList";
+import RelatedLinks from "@/components/page/RelatedLinks";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
-  title: "AI Automation Services | Logixyn",
+  title: "Custom Software, Automation & Integration | Logixyn",
   description:
-    "AI audits, AI agents and automations, custom software, websites, AI marketing & SEO, and ongoing AI partnership for small businesses and nonprofits.",
+    "Custom software, workflow automation, systems integration, websites and search visibility for businesses, nonprofits and partners.",
 });
+
+const serviceFaqs = [
+  {
+    q: "Which services does Logixyn offer?",
+    a: "Custom software and systems integration, workflow automation, AI agents and voice intake, websites and portals, and search visibility work. Ongoing support is available under a separate agreement.",
+  },
+  {
+    q: "Do we have to start with automation?",
+    a: "No. Some projects begin with a website, a portal or connecting two existing systems. We recommend a starting point after we understand the task.",
+  },
+  {
+    q: "What happens in the first consultation?",
+    a: "The complimentary discovery consultation is 30 minutes on one objective and project fit, with no obligation. A paid strategy and implementation assessment is optional and separately scoped.",
+  },
+  {
+    q: "How do you scope a first project?",
+    a: "We pick one complete path, such as a request moving from intake to a staff owner. Scope, milestones and pricing are agreed before implementation.",
+  },
+  {
+    q: "Can you work with organizations outside Charlotte?",
+    a: "Yes. Logixyn is based in Charlotte and can deliver remotely, subject to project requirements.",
+  },
+];
 
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -28,6 +55,16 @@ export default function ServicesPage() {
   return (
     <>
       <BreadcrumbJsonLd path="/services" />
+      <JsonLd
+        data={itemListJsonLd([
+          { name: "AI agents and voice automation", path: "/services/ai-agents" },
+          { name: "Workflow automation for everyday operations", path: "/services/workflow-automation" },
+          { name: "Custom software, APIs and systems integration", path: "/services/software-integration" },
+          { name: "Websites, portals and digital experiences", path: "/services/websites" },
+          { name: "Search visibility and local SEO", path: "/services/marketing-seo" },
+          { name: "Managed support and training", path: "/ai-partnership" },
+        ])}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line bg-surface py-section">
         <div aria-hidden className="absolute inset-0">
@@ -40,17 +77,34 @@ export default function ServicesPage() {
               Services
             </p>
             <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-tight sm:text-6xl">
-              AI automation, custom software and systems integration
+              Custom software, workflow automation and systems integration
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              Six ways we help, all on one simple path: we find where AI saves you
-              time, build it, and keep it running.
+              Logixyn helps businesses, nonprofits and partners with custom software,
+              workflow automation, systems integration, websites and search visibility.
+              Start with one task, and we will help you choose the right first step.
             </p>
             <div className="mt-8">
               <AuditButton />
             </div>
           </Reveal>
         </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-section sm:px-6">
+        <Reveal>
+          <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">
+            Software, automation, integration, websites and search visibility
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted">
+            Logixyn is a Charlotte technology company that builds custom software, connects existing systems and automates repeatable work. AI agents are used where they fit. You can start with a website, a connector or a single workflow.
+          </p>
+          <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-6 text-base leading-relaxed text-muted">
+            <li>If staff repeat the same steps between tools, start with workflow automation.</li>
+            <li>If two systems already support a secure connection, a connector may be enough.</li>
+            <li>If no existing tool fits the process, scope a small custom application.</li>
+            <li>If visitors cannot find the service or complete a request, start with the website or portal.</li>
+          </ul>
+        </Reveal>
       </section>
       <Capabilities />
 
@@ -155,6 +209,23 @@ export default function ServicesPage() {
           </ol>
         </div>
       </section>
+
+      <div className="pt-16">
+        <RelatedLinks
+          title="Related pages and guides"
+          links={[
+            { href: "/charlotte", label: "Charlotte technology services" },
+            { href: "/nonprofits", label: "Nonprofit and school technology" },
+            { href: "/solutions", label: "Logixyn solutions" },
+            { href: "/solutions/digital", label: "Logixyn Digital websites and portals" },
+            { href: "/solutions/intelligence", label: "Data and reporting" },
+            { href: "/blog/first-workflow", label: "Which workflow should you automate first?" },
+            { href: "/blog/scope-api-connector", label: "How to scope an API connector" },
+            { href: "/portfolio", label: "Case studies" },
+          ]}
+        />
+      </div>
+      <FaqList items={serviceFaqs} title="Common questions about our services" />
 
       {/* CTA */}
       <section className="py-section">
