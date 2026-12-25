@@ -40,12 +40,12 @@ export default function BriefPage({
             </section>;
           })}
         </div>
-        <nav aria-label="Related information" className="mt-10 flex flex-wrap gap-6 text-accent">
+        <section aria-label="Related information" className="mt-10 flex flex-wrap gap-6 text-accent">
           {links.map(item => {
             const [label, href] = item.split("|");
             return <Link key={href} className="underline underline-offset-4" href={href}>{label}</Link>;
           })}
-        </nav>
+        </section>
       </div>
       {faqs ? <FaqList items={faqs} title={faqTitle} /> : null}
     </>

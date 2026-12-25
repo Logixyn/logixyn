@@ -17,6 +17,7 @@ const content = [
   "Search visibility and local SEO|/services/marketing-seo",
   "Case studies|/portfolio",
   "Practical guides|/blog",
+  "When Charlotte Businesses Outgrow Spreadsheets: Custom Operations Portals vs. Off-the-Shelf SaaS|/blog/custom-internal-portal-vs-spreadsheets",
   "Website and portal development in Charlotte|/charlotte"
 ];
 

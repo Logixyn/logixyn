@@ -221,6 +221,8 @@ export default function ServicesPage() {
             { href: "/solutions/intelligence", label: "Data and reporting" },
             { href: "/blog/first-workflow", label: "Which workflow should you automate first?" },
             { href: "/blog/scope-api-connector", label: "How to scope an API connector" },
+            { href: "/blog/custom-internal-portal-vs-spreadsheets", label: "When Charlotte Businesses Outgrow Spreadsheets: Custom Operations Portals vs. Off-the-Shelf SaaS" },
+            { href: "/tools/ops-leak-estimator", label: "Unbilled Work and Admin Time Estimator" },
             { href: "/portfolio", label: "Case studies" },
           ]}
         />

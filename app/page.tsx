@@ -29,7 +29,10 @@ export default function HomePage() {
       <section className="mx-auto max-w-5xl px-5 py-section">
         <h2 className="text-3xl font-bold">From one task to a working system</h2>
         <p className="my-5 text-lg text-muted">Map a repetitive task, agree on a design and test a pilot with sample data. Before launch, decide which actions need approval, who handles exceptions and what ongoing support should cover.</p>
-        <Link className="text-accent underline" href="/security">Review our responsible AI guidance</Link>
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          <Link className="text-accent underline" href="/security">Review our responsible AI guidance</Link>
+          <Link className="text-accent underline" href="/resources">Worksheets and planning guides</Link>
+        </div>
       </section>
       <Faq />
       <section id="audit" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-section"><h2 className="text-3xl font-bold">Complimentary AI Opportunity Assessment</h2><p className="my-5">Have one repetitive task in mind? Explore it in a 30-minute conversation.</p><Link className="text-accent underline" href="/ai-opportunity-audit#audit">Find an AI Opportunity</Link></section>

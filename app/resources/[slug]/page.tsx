@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/resources/${r.slug}`,
     title: r.metaTitle,
     description: r.description,
+    publishedTime: r.date,
   });
 }
 
