@@ -21,16 +21,14 @@ export default function CapabilityTable({
       tabIndex={0}
       className="overflow-x-auto rounded-card border border-line"
     >
-      <table
-        className={`w-full border-collapse text-left text-base ${headers.length > 2 ? "min-w-[32rem]" : ""}`}
-      >
+      <table className="w-full table-fixed border-collapse text-left text-sm sm:text-base">
         <thead className="bg-surface-muted">
           <tr>
             {headers.map((header) => (
               <th
                 key={header}
                 scope="col"
-                className="border-b border-line px-4 py-3 font-semibold text-ink"
+                className="border-b border-line px-3 py-3 font-semibold break-words text-ink sm:px-4"
               >
                 {header}
               </th>
@@ -41,7 +39,7 @@ export default function CapabilityTable({
           {rows.map((row, rowIndex) => (
             <tr key={rowIndex} className="border-b border-line last:border-b-0">
               {row.map((cell, cellIndex) => (
-                <td key={cellIndex} className="px-4 py-3 align-top text-muted">
+                <td key={cellIndex} className="px-3 py-3 align-top break-words text-muted sm:px-4">
                   {typeof cell === "string" ? (
                     cell
                   ) : (
