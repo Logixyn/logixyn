@@ -8,7 +8,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/blog",
-  title: "AI Automation & Integration Guides | Logixyn Insights",
+  title: "Automation & Integration Guides | Logixyn Insights",
   description:
     "Practical guides to AI agent testing, API integration, nonprofit intake and project handoff for businesses, nonprofits and technology partners.",
   // Keep out of search until there's at least one post.
@@ -19,7 +19,7 @@ export default function BlogIndex() {
   return (
     <>
       <BreadcrumbJsonLd path="/blog" />
-      <PageHero eyebrow="Insights" title="Practical guides to AI and software integration">
+      <PageHero eyebrow="Insights" title="Practical guides to automation and software integration">
         <p>Learn how to scope a project, test an AI agent and plan a handoff with your technical team.</p>
       </PageHero>
       <section className="py-section">

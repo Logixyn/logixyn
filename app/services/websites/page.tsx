@@ -12,7 +12,10 @@ const content = [
   "Plan for upkeep|Agree on who edits content, how forms connect to staff and how redirects, accessibility reviews and future changes will be handled.",
   "Discuss Your Project|/contact?topic=websites",
   "Brand and website case study|/portfolio/service-brand-site",
-  "School site|/portfolio/charter-school-website"
+  "School site|/portfolio/charter-school-website",
+  "Logixyn Digital|/solutions/digital",
+  "Search visibility and local SEO|/services/marketing-seo",
+  "Case studies|/portfolio"
 ];
 
 export const metadata = pageMetadata({

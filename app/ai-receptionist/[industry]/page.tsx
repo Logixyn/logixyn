@@ -129,7 +129,7 @@ export default async function ReceptionistIndustryPage({ params }: Props) {
       <div className="mx-auto flex max-w-6xl flex-wrap gap-6 px-5 text-accent">
         <Link href="/solutions/voice-ai">Explore Logixyn Voice AI</Link>
         <Link href={r.slug === "property-management" ? "/portfolio/email-automation" : "/portfolio/ai-receptionist"}>Related case study</Link>
-        <Link href={"/contact?topic=" + r.slug}>{r.slug === "property-management" ? "Request a property workflow demo" : r.slug === "salons-barbershops" ? "Explore salon booking automation" : r.slug === "professional-offices" ? "Discuss professional intake" : "Discuss service intake"}</Link>
+        <Link href={"/contact?topic=" + r.slug}>{r.slug === "property-management" ? "Discuss a property workflow" : r.slug === "salons-barbershops" ? "Explore salon booking automation" : r.slug === "professional-offices" ? "Discuss professional intake" : "Discuss service intake"}</Link>
       </div>
       <FaqList items={r.faqs} title={`${r.name}: common questions`} />
 

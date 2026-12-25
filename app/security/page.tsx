@@ -11,7 +11,9 @@ const content = [
   "Who reviews the work?|Agree on test cases, permitted logs, access reviews, incident contacts, notification timelines and handoff. Review regulated or restricted work separately before sharing data.",
   "Discuss project requirements|/contact",
   "Website privacy|/privacy",
-  "Managed support|/ai-partnership"
+  "Managed support|/ai-partnership",
+  "Who owns an integration after launch?|/blog/integration-handoff",
+  "Government teaming|/government"
 ];
 
 export const metadata = pageMetadata({
