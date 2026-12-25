@@ -1,4 +1,6 @@
 import BriefPage from "@/components/page/BriefPage";
+import JsonLd from "@/components/seo/JsonLd";
+import { servicePageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 const content = [
@@ -20,5 +22,11 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <BriefPage content={content} />;
+  const service = servicePageJsonLd("/services/software-integration");
+  return (
+    <>
+      {service ? <JsonLd data={service} /> : null}
+      <BriefPage content={content} path="/services/software-integration" />
+    </>
+  );
 }

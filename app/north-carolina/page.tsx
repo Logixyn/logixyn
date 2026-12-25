@@ -16,10 +16,10 @@ const content = [
 
 export const metadata = pageMetadata({
   path: "/north-carolina",
-  title: content[1] + " | Logixyn",
+  title: "Technology for North Carolina nonprofits & schools | Logixyn",
   description: content[2],
 });
 
 export default function Page() {
-  return <BriefPage content={content} />;
+  return <BriefPage content={content} path="/north-carolina" />;
 }

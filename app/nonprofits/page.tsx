@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import AuditButton from "@/components/AuditButton";
 import PageHero from "@/components/page/PageHero";
 import CtaBand from "@/components/page/CtaBand";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/nonprofits",
@@ -45,6 +46,7 @@ const useCases = [
 export default function NonprofitsPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/nonprofits" />
       <PageHero eyebrow="Nonprofits and education" title="Technology and AI automation for nonprofits and schools.">
         <p>
           Small nonprofit teams do big work. We help nonprofits and

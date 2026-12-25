@@ -5,10 +5,11 @@ import { CheckCircle2 } from "lucide-react";
 import AuditButton from "@/components/AuditButton";
 import Reveal from "@/components/Reveal";
 import { industries } from "@/lib/industries";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/industries",
-  title: "AI for Businesses, Nonprofits & Technology Partners | Logixyn",
+  title: "Technology for Businesses, Nonprofits & Partners | Logixyn",
   description:
     "Explore how businesses, nonprofits and technology partners can use automation for intake, scheduling and reporting.",
 });
@@ -16,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default function IndustriesPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/industries" />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line py-section">
         <div aria-hidden className="absolute inset-0">

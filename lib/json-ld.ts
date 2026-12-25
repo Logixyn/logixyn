@@ -1,0 +1,189 @@
+import { posts } from "@/lib/blog";
+import { caseStudies } from "@/lib/case-studies";
+import { receptionistIndustries } from "@/lib/receptionist-industries";
+import { siteConfig } from "@/lib/site-config";
+import { solutions } from "@/lib/solutions";
+
+const ORIGIN = `https://${siteConfig.domain}`;
+const ORGANIZATION_ID = `${ORIGIN}/#organization`;
+
+export type JsonLd = Record<string, unknown>;
+
+export type BreadcrumbItem = {
+  name: string;
+  path: string;
+};
+
+const servicePages: Record<string, { name: string; description: string }> = {
+  "/services/ai-agents": {
+    name: "AI agents and voice automation",
+    description:
+      "Choose a narrow job for an agent, such as collecting callback details or drafting answers to routine requests.",
+  },
+  "/services/workflow-automation": {
+    name: "Workflow automation for everyday operations",
+    description:
+      "Map how one request moves from the inbox to the person responsible for completing it.",
+  },
+  "/services/software-integration": {
+    name: "Custom software, APIs and systems integration",
+    description:
+      "Connect business tools or design a focused application when existing screens leave staff copying records by hand.",
+  },
+  "/services/websites": {
+    name: "Websites, portals and digital experiences",
+    description:
+      "Help visitors find the right service, complete a task and reach the right person.",
+  },
+  "/services/marketing-seo": {
+    name: "Search visibility and local SEO",
+    description:
+      "Help prospective customers recognize your business and find a service page that answers their question.",
+  },
+};
+
+const topLevelPages: Record<string, string> = {
+  "/services": "Capabilities",
+  "/solutions": "Solutions",
+  "/contact": "Contact",
+  "/portfolio": "Case studies",
+  "/industries": "Who we serve",
+  "/about": "About",
+  "/ai-opportunity-audit": "AI Opportunity Audit",
+  "/nonprofits": "Nonprofits",
+  "/ai-partnership": "AI Partnership",
+  "/how-we-run-on-ai": "How we run on AI",
+  "/charlotte": "Charlotte",
+  "/north-carolina": "North Carolina",
+  "/government": "Government teaming",
+  "/partners": "Partners",
+  "/security": "Security",
+  "/blog": "Insights",
+  "/privacy": "Privacy",
+  "/terms": "Terms",
+  "/technologies": "Technologies",
+};
+
+export function canonicalUrl(path: string): string {
+  return path === "/" ? ORIGIN : `${ORIGIN}${path}`;
+}
+
+export function serializeJsonLd(data: JsonLd): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function serviceJsonLd({
+  name,
+  description,
+  serviceType,
+  path,
+}: {
+  name: string;
+  description: string;
+  serviceType: string;
+  path: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    serviceType,
+    url: canonicalUrl(path),
+    provider: { "@id": ORGANIZATION_ID },
+  };
+}
+
+export function servicePageJsonLd(path: string): JsonLd | null {
+  const page = servicePages[path];
+  if (!page) return null;
+  return serviceJsonLd({
+    name: page.name,
+    description: page.description,
+    serviceType: page.name,
+    path,
+  });
+}
+
+function crumbs(...items: BreadcrumbItem[]): BreadcrumbItem[] {
+  return [{ name: "Home", path: "/" }, ...items];
+}
+
+export function breadcrumbsForPath(pathname: string): BreadcrumbItem[] | null {
+  const path = pathname.replace(/\/+$/, "") || "/";
+
+  if (path === "/") {
+    return [{ name: "Home", path: "/" }];
+  }
+
+  if (topLevelPages[path]) {
+    return crumbs({ name: topLevelPages[path], path });
+  }
+
+  if (servicePages[path]) {
+    return crumbs(
+      { name: "Capabilities", path: "/services" },
+      { name: servicePages[path].name, path },
+    );
+  }
+
+  const solutionMatch = path.match(/^\/solutions\/([^/]+)$/);
+  if (solutionMatch) {
+    const item = solutions.find((solution) => solution.slug === solutionMatch[1]);
+    if (!item) return null;
+    return crumbs(
+      { name: "Solutions", path: "/solutions" },
+      { name: item.name, path },
+    );
+  }
+
+  const caseMatch = path.match(/^\/portfolio\/([^/]+)$/);
+  if (caseMatch) {
+    const item = caseStudies.find((study) => study.slug === caseMatch[1]);
+    if (!item) return null;
+    return crumbs(
+      { name: "Case studies", path: "/portfolio" },
+      { name: item.title, path },
+    );
+  }
+
+  const postMatch = path.match(/^\/blog\/([^/]+)$/);
+  if (postMatch) {
+    const item = posts.find((post) => post.slug === postMatch[1]);
+    if (!item) return null;
+    return crumbs(
+      { name: "Insights", path: "/blog" },
+      { name: item.title, path },
+    );
+  }
+
+  const receptionistMatch = path.match(/^\/ai-receptionist\/([^/]+)$/);
+  if (receptionistMatch) {
+    const item = receptionistIndustries.find(
+      (industry) => industry.slug === receptionistMatch[1],
+    );
+    if (!item) return null;
+    return crumbs(
+      { name: "Solutions", path: "/solutions" },
+      { name: "Logixyn Voice AI", path: "/solutions/voice-ai" },
+      { name: item.name, path },
+    );
+  }
+
+  return null;
+}
+
+export function breadcrumbJsonLd(pathname: string): JsonLd | null {
+  const items = breadcrumbsForPath(pathname);
+  if (!items) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: canonicalUrl(item.path),
+    })),
+  };
+}

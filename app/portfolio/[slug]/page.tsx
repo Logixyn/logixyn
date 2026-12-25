@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import CaseIllustration from "@/components/CaseIllustration";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { pageMetadata } from "@/lib/seo";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 
 type Props = { params: Promise<{ slug: string }> };
@@ -39,6 +40,8 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!cs) notFound();
 
   return (
+    <>
+    <BreadcrumbJsonLd path={`/portfolio/${cs.slug}`} />
     <article className="mx-auto max-w-4xl px-4 py-section sm:px-6">
       <Reveal>
         <Link
@@ -130,5 +133,6 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </Reveal>
     </article>
+    </>
   );
 }

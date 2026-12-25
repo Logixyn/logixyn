@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <><BriefPage content={content} /><FaqList items={[
+  return <><BriefPage content={content} path="/ai-partnership" /><FaqList items={[
     { q: "Is ongoing support required?", a: "No. Discuss a handoff or a separate support agreement before launch." },
     { q: "When will an issue get a response?", a: "Coverage hours, escalation contacts and response targets depend on your signed scope." },
   ]} /></>;

@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/page/PageHero";
 import CtaBand from "@/components/page/CtaBand";
 import { posts, formatDate } from "@/lib/blog";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/blog",
@@ -17,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
 export default function BlogIndex() {
   return (
     <>
+      <BreadcrumbJsonLd path="/blog" />
       <PageHero eyebrow="Insights" title="Practical guides to AI and software integration">
         <p>Learn how to scope a project, test an AI agent and plan a handoff with your technical team.</p>
       </PageHero>

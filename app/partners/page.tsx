@@ -21,9 +21,10 @@ const content = [
 export const metadata = pageMetadata({
   path: "/partners",
   title: content[1] + " | Logixyn",
-  description: content[2],
+  description:
+    "Logixyn works with software teams, agencies and consultants on defined technical projects, with remote collaboration available worldwide.",
 });
 
 export default function Page() {
-  return <BriefPage content={content} />;
+  return <BriefPage content={content} path="/partners" />;
 }

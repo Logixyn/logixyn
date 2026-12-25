@@ -7,14 +7,21 @@ import { posts } from "@/lib/blog";
 
 const BASE = `https://${siteConfig.domain}`;
 
+/** Real content dates only. Routes without one leave lastModified out. */
+const HOW_WE_RUN_LASTMOD = "2026-12-22";
+
+function lastmodFor(path: string): string | undefined {
+  if (path === "/how-we-run-on-ai") return HOW_WE_RUN_LASTMOD;
+  return posts.find((p) => path === `/blog/${p.slug}`)?.date;
+}
+
 /**
  * Sitemap for Google Search Console. Static routes are listed explicitly and
  * case-study detail pages are derived from lib/case-studies.ts, so adding a
  * case study picks it up automatically. Add new top-level routes here.
+ * /privacy, /terms and /technologies stay noindex and are omitted.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Omit lastModified until per-page content dates are available.
-
   const routes: Array<{
     path: string;
     priority: number;
@@ -56,6 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...routes.map(({ path, priority, changeFrequency }) => ({
       url: `${BASE}${path}`,
+      lastModified: lastmodFor(path),
       changeFrequency,
       priority,
     })),

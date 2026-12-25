@@ -24,10 +24,10 @@ const content = [
 
 export const metadata = pageMetadata({
   path: "/government",
-  title: content[1] + " | Logixyn",
+  title: "Technology for U.S. public-sector teaming | Logixyn",
   description: content[2],
 });
 
 export default function Page() {
-  return <BriefPage content={content} />;
+  return <BriefPage content={content} path="/government" />;
 }
