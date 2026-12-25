@@ -16,7 +16,7 @@ const content = [
 
 export const metadata = pageMetadata({
   path: "/north-carolina",
-  title: "AI for North Carolina nonprofits & schools | Logixyn",
+  title: "Technology for North Carolina nonprofits & schools | Logixyn",
   description: content[2],
 });
 

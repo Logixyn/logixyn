@@ -9,7 +9,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/industries",
-  title: "AI for Businesses, Nonprofits & Partners | Logixyn",
+  title: "Technology for Businesses, Nonprofits & Partners | Logixyn",
   description:
     "Explore how businesses, nonprofits and technology partners can use automation for intake, scheduling and reporting.",
 });

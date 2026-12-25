@@ -24,7 +24,7 @@ const content = [
 
 export const metadata = pageMetadata({
   path: "/government",
-  title: "AI automation for U.S. public-sector teaming | Logixyn",
+  title: "Technology for U.S. public-sector teaming | Logixyn",
   description: content[2],
 });
 

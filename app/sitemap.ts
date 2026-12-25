@@ -7,15 +7,12 @@ import { posts } from "@/lib/blog";
 
 const BASE = `https://${siteConfig.domain}`;
 
-/** Stable content dates. Blog posts use their published date; other routes use the current site source date. */
-const SITE_LASTMOD = "2026-12-25";
+/** Real content dates only. Routes without one leave lastModified out. */
 const HOW_WE_RUN_LASTMOD = "2026-12-22";
 
-function lastmodFor(path: string): string {
+function lastmodFor(path: string): string | undefined {
   if (path === "/how-we-run-on-ai") return HOW_WE_RUN_LASTMOD;
-  const post = posts.find((p) => path === `/blog/${p.slug}`);
-  if (post) return post.date;
-  return SITE_LASTMOD;
+  return posts.find((p) => path === `/blog/${p.slug}`)?.date;
 }
 
 /**
@@ -72,7 +69,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...caseStudies.map((cs) => ({
       url: `${BASE}/portfolio/${cs.slug}`,
-      lastModified: lastmodFor(`/portfolio/${cs.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
