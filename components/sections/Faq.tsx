@@ -3,69 +3,14 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import Reveal from "@/components/Reveal";
-
-const faqs = [
-  {
-    question: "Do I need to be tech-savvy to work with you?",
-    answer:
-      "No. We handle the setup, the connections, and the upkeep. You tell us what's eating your time, and we take it from there.",
-  },
-  {
-    question: "What does the discovery consultation include?",
-    answer:
-      "Bring one repetitive task to a free 30-minute call. We’ll discuss what’s worth automating first. Schedule a consultation on the contact page.",
-  },
-  {
-    question: "How much of my time does this take?",
-    answer:
-      "The initial consultation takes 30 minutes. Time for a project depends on the task, your tools and the people involved.",
-  },
-  {
-    question: "Will AI work with the tools we already use?",
-    answer:
-      "It depends on access and compatibility. We check the tools involved and discuss alternatives if a connection is unavailable.",
-  },
-  {
-    question: "Do you work with nonprofits?",
-    answer:
-      "Yes. We scope projects to fit nonprofit budgets and focus on work that frees up staff time for your mission.",
-  },
-  {
-    question: "How much does it cost?",
-    answer:
-      "The 30-minute consultation is free. A detailed roadmap and implementation are separate paid services.",
-  },
-  {
-    question: "What happens after launch?",
-    answer:
-      "Ongoing support is optional. Monitoring, fixes, training and review schedules depend on the agreement.",
-  },
-  {
-    question: "Is my data safe?",
-    answer:
-      "Before connecting systems, define access limits, review permissions and agree on retention. Keep sensitive information out of the public forms.",
-  },
-];
+import { homepageFaqs } from "@/lib/homepage-faqs";
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(null);
+  const faqs = homepageFaqs;
 
   return (
     <section id="faq" className="border-t border-line py-section">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: f.answer },
-            })),
-          }),
-        }}
-      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <Reveal>

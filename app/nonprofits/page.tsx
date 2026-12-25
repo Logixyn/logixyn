@@ -2,13 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { HeartHandshake, CalendarClock, AlarmClock, FileBarChart, PhoneCall } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
-import { serviceJsonLd } from "@/lib/json-ld";
+import { nonprofitsPageGraphJsonLd } from "@/lib/json-ld";
 import Reveal from "@/components/Reveal";
 import AuditButton from "@/components/AuditButton";
 import PageHero from "@/components/page/PageHero";
 import CtaBand from "@/components/page/CtaBand";
 import FaqList from "@/components/page/FaqList";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import CapabilityTable from "@/components/page/CapabilityTable";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
@@ -72,22 +72,15 @@ const faqs = [
 export default function NonprofitsPage() {
   return (
     <>
-      <BreadcrumbJsonLd path="/nonprofits" />
-      <JsonLd
-        data={serviceJsonLd({
-          name: "Nonprofit technology, integration and workflow support",
-          description:
-            "Technology, system integration and workflow support for nonprofits and schools in Charlotte and North Carolina.",
-          serviceType: "Nonprofit technology services",
-          path: "/nonprofits",
-          areaServed: ["Charlotte, NC", "North Carolina"],
-        })}
-      />
+      <JsonLd data={nonprofitsPageGraphJsonLd(faqs)} />
       <PageHero eyebrow="Nonprofits and education" title="Technology and workflow automation for nonprofits and schools.">
         <p>
           Small nonprofit teams do big work. We help nonprofits and
           schools streamline routine admin, so staff and volunteers can focus
           on the people you serve.
+        </p>
+        <p className="answer-first">
+          Logixyn helps Charlotte and North Carolina nonprofits and schools keep volunteer intake, donor follow-up, and board reporting consistent across the tools they already use. Staff review stays in the process, projects start with one recurring task, and general help-desk or managed desktop support is outside this work.
         </p>
         <div className="pt-4">
           <AuditButton href="/contact?intent=nonprofit" label="Discuss Your Organization&apos;s Needs" />
@@ -109,6 +102,38 @@ export default function NonprofitsPage() {
           </Reveal>
         </div>
       </section>
+
+      <CapabilityTable
+        label="Nonprofit tasks and staff checks"
+        headers={["Nonprofit task", "What the workflow does", "Human check"]}
+        rows={[
+          [
+            "Donor thank-yous and follow-up",
+            "Prepare acknowledgments using donor communication preferences",
+            "Staff review before sending",
+          ],
+          [
+            "Volunteer scheduling and reminders",
+            "Record sign-ups, reminders, and shift swaps",
+            "Staff handle exceptions",
+          ],
+          [
+            "Grant deadline tracking",
+            "Flag deadlines for the responsible staff member",
+            "That person verifies and submits the report",
+          ],
+          [
+            "Program reporting",
+            "Pull board and funder numbers from tools already in use",
+            "Staff reconcile totals before they go out",
+          ],
+          [
+            "Inbox and phone coverage",
+            "Answer common questions and route sensitive items",
+            "A person handles sensitive requests",
+          ],
+        ]}
+      />
 
       <section className="py-section">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -168,7 +193,7 @@ export default function NonprofitsPage() {
           <Link href="/nonprofits/volunteer-intake-and-donor-reporting-charlotte">Volunteer intake and donor reporting</Link>
         </div>
       </section>
-      <FaqList items={faqs} title="Common questions from nonprofits" />
+      <FaqList items={faqs} title="Common questions from nonprofits" includeJsonLd={false} />
       <CtaBand
         auditHref="/contact?intent=nonprofit"
         title="Discuss your organization&apos;s technology project."

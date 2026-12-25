@@ -1,11 +1,10 @@
 import { pageMetadata } from "@/lib/seo";
-import { serviceJsonLd } from "@/lib/json-ld";
+import { northCarolinaPageGraphJsonLd } from "@/lib/json-ld";
 import PageHero from "@/components/page/PageHero";
 import FaqList from "@/components/page/FaqList";
 import RelatedLinks from "@/components/page/RelatedLinks";
 import CtaBand from "@/components/page/CtaBand";
 import AuditButton from "@/components/AuditButton";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata = pageMetadata({
@@ -37,17 +36,7 @@ const faqs = [
 export default function Page() {
   return (
     <>
-      <BreadcrumbJsonLd path="/north-carolina" />
-      <JsonLd
-        data={serviceJsonLd({
-          name: "Technology services for North Carolina nonprofits, schools and growing organizations",
-          description:
-            "Volunteer intake, reporting, websites and workflow support for North Carolina nonprofits, schools and growing organizations.",
-          serviceType: "Technology services",
-          path: "/north-carolina",
-          areaServed: "North Carolina",
-        })}
-      />
+      <JsonLd data={northCarolinaPageGraphJsonLd(faqs)} />
       <PageHero
         eyebrow="North Carolina"
         title="Technology consulting for North Carolina nonprofits and schools"
@@ -100,7 +89,7 @@ export default function Page() {
           { href: "/charlotte", label: "Charlotte business automation" },
         ]}
       />
-      <FaqList items={faqs} title="Common questions from North Carolina teams" />
+      <FaqList items={faqs} title="Common questions from North Carolina teams" includeJsonLd={false} />
       <CtaBand
         auditHref="/contact?intent=nonprofit"
         title="Discuss a North Carolina technology project."

@@ -1,6 +1,21 @@
 # Logixyn LLC
 
-> Logixyn LLC is a Charlotte, North Carolina technology company that builds custom software, connects the systems organizations already use, and automates workflows for businesses, nonprofits, and technology partners. To start a conversation, use Discuss Your Project at https://logixyn.com/contact.
+> Logixyn LLC is a Charlotte, North Carolina technology company that builds custom software, connects the systems organizations already use, and automates workflows for businesses, nonprofits, and technology partners. The primary local service area is Charlotte, Mecklenburg County, and North Carolina. Remote delivery is available when project requirements allow. To start a conversation, use Discuss Your Project at https://logixyn.com/contact.
+
+## Core Entity Facts
+
+- Legal name: Logixyn LLC
+- Brand name: Logixyn
+- Headquarters: Charlotte, North Carolina
+- Service area: Charlotte, Mecklenburg County, and North Carolina; remote delivery available subject to project requirements
+- Founded: August 28, 2026
+- Phone: +1-704-781-7039
+- Email: andrew@logixyn.com
+- Primary services: custom software, systems integration, workflow automation, websites and portals, AI agents and voice automation, and search visibility
+- Nonprofit focus: volunteer intake, program attendance, grant and board impact reporting, and multi-program grant compliance tracking for Charlotte and North Carolina nonprofits and schools
+- Flagship free tool: Unbilled Work and Admin Time Estimator, listed under Resources and tools
+- Primary CTA: Discuss Your Project, on the contact page listed under Company
+- Official profiles: LinkedIn, Instagram, YouTube, Facebook, X (https://x.com/logixyn), Threads, Google Maps, and GitHub (https://github.com/Logixyn)
 
 ## Company
 

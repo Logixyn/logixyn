@@ -6,9 +6,8 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import AuditButton from "@/components/AuditButton";
 import { serviceCategories, clientPath } from "@/lib/services";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import JsonLd from "@/components/seo/JsonLd";
-import { itemListJsonLd } from "@/lib/json-ld";
+import { servicesHubGraphJsonLd } from "@/lib/json-ld";
 import FaqList from "@/components/page/FaqList";
 import RelatedLinks from "@/components/page/RelatedLinks";
 
@@ -54,17 +53,7 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 export default function ServicesPage() {
   return (
     <>
-      <BreadcrumbJsonLd path="/services" />
-      <JsonLd
-        data={itemListJsonLd([
-          { name: "AI agents and voice automation", path: "/services/ai-agents" },
-          { name: "Workflow automation for everyday operations", path: "/services/workflow-automation" },
-          { name: "Custom software, APIs and systems integration", path: "/services/software-integration" },
-          { name: "Websites, portals and digital experiences", path: "/services/websites" },
-          { name: "Search visibility and local SEO", path: "/services/marketing-seo" },
-          { name: "Managed support and training", path: "/ai-partnership" },
-        ])}
-      />
+      <JsonLd data={servicesHubGraphJsonLd(serviceFaqs)} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line bg-surface py-section">
         <div aria-hidden className="absolute inset-0">
@@ -227,7 +216,7 @@ export default function ServicesPage() {
           ]}
         />
       </div>
-      <FaqList items={serviceFaqs} title="Common questions about our services" />
+      <FaqList items={serviceFaqs} title="Common questions about our services" includeJsonLd={false} />
 
       {/* CTA */}
       <section className="py-section">

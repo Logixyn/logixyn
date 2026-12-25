@@ -105,6 +105,10 @@ export default function Hero() {
             Spend less time on manual work. Logixyn is a U.S.-based technology company that builds custom software, connects the systems your team already uses and automates workflows, with voice, chat and AI agents where they fit.
           </motion.p>
 
+          <motion.p {...enter(0.2)} className="answer-first mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Logixyn LLC is a Charlotte, North Carolina technology company. It builds custom software, connects the systems a team already uses, and automates repeatable workflows for businesses, nonprofits, and technology partners. Voice, chat, and AI agents are used where they fit, while staff keep approval of exceptions.
+          </motion.p>
+
           <motion.div {...enter(0.25)} className="mt-10 flex flex-wrap gap-4">
             <Magnetic>
               <Link href="/solutions" className="inline-flex rounded-pill bg-ink px-7 py-3.5 text-sm font-semibold text-surface hover:bg-accent">Explore Our Solutions</Link>

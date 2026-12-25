@@ -3,7 +3,15 @@ import { ChevronDown } from "lucide-react";
 export type FaqItem = { q: string; a: string };
 
 /** Accessible FAQ accordion (native <details>) with FAQPage structured data. */
-export default function FaqList({ items, title = "Common questions" }: { items: FaqItem[]; title?: string }) {
+export default function FaqList({
+  items,
+  title = "Common questions",
+  includeJsonLd = true,
+}: {
+  items: FaqItem[];
+  title?: string;
+  includeJsonLd?: boolean;
+}) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -29,7 +37,9 @@ export default function FaqList({ items, title = "Common questions" }: { items: 
           ))}
         </div>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {includeJsonLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      ) : null}
     </section>
   );
 }
