@@ -15,11 +15,11 @@ export default function WhoWeServe() {
               <h3 className="mt-5 font-heading text-xl font-semibold">Businesses</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 Field service companies, property managers, professional
-                offices, salons, and other teams where every missed call or slow
-                reply costs money.
+                offices, salons, and other teams that want fewer manual steps
+                and tools that work together.
               </p>
               <Link href="/industries" className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent hover:underline">
-                Explore AI for your industry <ArrowRight size={15} aria-hidden />
+                Explore your industry <ArrowRight size={15} aria-hidden />
               </Link>
             </div>
           </Reveal>
