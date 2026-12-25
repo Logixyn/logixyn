@@ -87,6 +87,10 @@ const verticalPages: Record<
     parent: { name: "Nonprofits", path: "/nonprofits" },
     name: "Grant and impact reporting",
   },
+  "/nonprofits/volunteer-intake-and-donor-reporting-charlotte": {
+    parent: { name: "Nonprofits", path: "/nonprofits" },
+    name: "Volunteer intake and donor reporting",
+  },
 };
 
 export function canonicalUrl(path: string): string {

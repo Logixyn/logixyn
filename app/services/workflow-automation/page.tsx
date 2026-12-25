@@ -14,6 +14,7 @@ const content = [
   "Property inbox case study|/portfolio/email-automation",
   "Choose your first workflow|/blog/first-workflow",
   "How Field Service Contractors Catch Unbilled Work Between Dispatch and Accounting|/blog/field-service-dispatch-to-invoice-gaps",
+  "when automation pays off versus adding an ops admin|/blog/workflow-automation-vs-hiring-ops-admin",
   "Business process automation|/solutions/workflow",
   "Who owns an integration after launch|/blog/integration-handoff",
   "Unbilled Work and Admin Time Estimator|/tools/ops-leak-estimator",

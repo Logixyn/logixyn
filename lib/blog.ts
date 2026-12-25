@@ -201,7 +201,12 @@ export const posts: BlogPost[] = [
       {
         "h2": "What counts as a successful pilot?"
       },
-      "Before the pilot, set a target for time saved and a limit on mistakes. Keep the original process available. At the end of a week, count corrections and missed exceptions with the team. Stop or revise the pilot if people spend more time fixing suggestions than they save."
+      "Before the pilot, set a target for time saved and a limit on mistakes. Keep the original process available. At the end of a week, count corrections and missed exceptions with the team. Stop or revise the pilot if people spend more time fixing suggestions than they save.",
+      [
+        "If the remaining question is ",
+        { "text": "deciding between automating a workflow and hiring", "href": "/blog/workflow-automation-vs-hiring-ops-admin" },
+        ", compare repeatable volume with exception volume before adding capacity."
+      ]
     ]
   },
   {
@@ -277,7 +282,15 @@ export const posts: BlogPost[] = [
       {
         "h2": "What should the board see?"
       },
-      "If twelve people request a two-hour shift, ten confirm and eight attend in full, report sixteen verified volunteer hours. Have the coordinator reconcile changes before sharing totals. Start with a single shift and compare the report against the original attendance sheet before extending the pilot."
+      "If twelve people request a two-hour shift, ten confirm and eight attend in full, report sixteen verified volunteer hours. Have the coordinator reconcile changes before sharing totals. Start with a single shift and compare the report against the original attendance sheet before extending the pilot.",
+      {
+        "h2": "Related reading"
+      },
+      [
+        "For ",
+        { "text": "volunteer hours and donor reporting for Charlotte nonprofits", "href": "/nonprofits/volunteer-intake-and-donor-reporting-charlotte" },
+        ", keep verified attendance, held duplicates, and staff approval on the same records before a board packet or donor report goes out."
+      ]
     ]
   }
 ];

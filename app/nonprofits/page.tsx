@@ -164,6 +164,7 @@ export default function NonprofitsPage() {
           <Link href="/contact?intent=nonprofit">Request a nonprofit consultation</Link>
           <Link href="/contact?intent=nonprofit&topic=rfp">Discuss an RFP</Link>
           <Link href="/nonprofits/grant-and-impact-reporting">Grant and impact reporting</Link>
+          <Link href="/nonprofits/volunteer-intake-and-donor-reporting-charlotte">Volunteer intake and donor reporting</Link>
         </div>
       </section>
       <FaqList items={faqs} title="Common questions from nonprofits" />

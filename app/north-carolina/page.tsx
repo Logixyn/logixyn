@@ -95,6 +95,7 @@ export default function Page() {
         links={[
           { href: "/nonprofits", label: "Technology and workflow support for nonprofits" },
           { href: "/blog/nonprofit-intake", label: "Nonprofit intake and reporting checklist" },
+          { href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", label: "Charlotte nonprofit volunteer intake and reporting" },
           { href: "/portfolio/charter-school-website", label: "Education website example" },
           { href: "/charlotte", label: "Charlotte business automation" },
         ]}
