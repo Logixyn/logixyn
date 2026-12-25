@@ -21,6 +21,7 @@ export default function BlogIndex() {
       <BreadcrumbJsonLd path="/blog" />
       <PageHero eyebrow="Insights" title="Practical guides to automation and software integration">
         <p>Learn how to scope a project, test an AI agent and plan a handoff with your technical team.</p>
+        <p className="pt-2 text-base"><Link href="/resources" className="text-accent underline underline-offset-4">Worksheets and planning guides</Link></p>
       </PageHero>
       <section className="py-section">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

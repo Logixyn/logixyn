@@ -1,6 +1,7 @@
 import { posts } from "@/lib/blog";
 import { caseStudies } from "@/lib/case-studies";
 import { receptionistIndustries } from "@/lib/receptionist-industries";
+import { resources } from "@/lib/resources";
 import { siteConfig } from "@/lib/site-config";
 import { solutions } from "@/lib/solutions";
 
@@ -59,6 +60,7 @@ const topLevelPages: Record<string, string> = {
   "/partners": "Partners",
   "/security": "Security",
   "/blog": "Insights",
+  "/resources": "Resources",
   "/privacy": "Privacy",
   "/terms": "Terms",
   "/technologies": "Technologies",
@@ -188,6 +190,16 @@ export function breadcrumbsForPath(pathname: string): BreadcrumbItem[] | null {
     );
   }
 
+  const resourceMatch = path.match(/^\/resources\/([^/]+)$/);
+  if (resourceMatch) {
+    const item = resources.find((resource) => resource.slug === resourceMatch[1]);
+    if (!item) return null;
+    return crumbs(
+      { name: "Resources", path: "/resources" },
+      { name: item.title, path },
+    );
+  }
+
   return null;
 }
 
@@ -203,5 +215,47 @@ export function breadcrumbJsonLd(pathname: string): JsonLd | null {
       name: item.name,
       item: canonicalUrl(item.path),
     })),
+  };
+}
+
+export function faqJsonLd(items: { q: string; a: string }[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+export function articleJsonLd({
+  path,
+  headline,
+  description,
+  datePublished,
+  dateModified,
+  about,
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+  about?: string[];
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    mainEntityOfPage: canonicalUrl(path),
+    datePublished,
+    ...(dateModified ? { dateModified } : {}),
+    image: `${ORIGIN}/opengraph-image`,
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    ...(about ? { about } : {}),
   };
 }

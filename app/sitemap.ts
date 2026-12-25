@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 import { caseStudies } from "@/lib/case-studies";
 import { receptionistIndustries } from "@/lib/receptionist-industries";
 import { posts } from "@/lib/blog";
+import { resources } from "@/lib/resources";
 
 const BASE = `https://${siteConfig.domain}`;
 
@@ -12,7 +13,10 @@ const HOW_WE_RUN_LASTMOD = "2026-12-22";
 
 function lastmodFor(path: string): string | undefined {
   if (path === "/how-we-run-on-ai") return HOW_WE_RUN_LASTMOD;
-  return posts.find((p) => path === `/blog/${p.slug}`)?.date;
+  return (
+    posts.find((p) => path === `/blog/${p.slug}`)?.date ??
+    resources.find((r) => path === `/resources/${r.slug}`)?.date
+  );
 }
 
 /**
@@ -58,6 +62,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [{ path: "/blog", priority: 0.6, changeFrequency: "weekly" as const }]
       : []),
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.6, changeFrequency: "yearly" as const })),
+    { path: "/resources", priority: 0.6, changeFrequency: "monthly" },
+    ...resources.map((r) => ({ path: `/resources/${r.slug}`, priority: 0.6, changeFrequency: "yearly" as const })),
   ];
 
   return [

@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import GuideBody from "@/components/guides/GuideBody";
+import { faqJsonLd } from "@/lib/json-ld";
 import { siteConfig } from "@/lib/site-config";
 import CtaBand from "@/components/page/CtaBand";
 import { posts, getPost, formatDate } from "@/lib/blog";
@@ -33,6 +36,7 @@ export default async function BlogPostPage({ params }: Props) {
     author: { "@id": "https://logixyn.com/#organization" },
     publisher: { "@id": "https://logixyn.com/#organization" },
     mainEntityOfPage: `https://${siteConfig.domain}/blog/${p.slug}`,
+    ...(p.about ? { about: p.about } : {}),
   };
   return (
     <>
@@ -43,19 +47,12 @@ export default async function BlogPostPage({ params }: Props) {
           Logixyn &middot; <time dateTime={p.date}>{formatDate(p.date)}</time>
         </p>
         <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">{p.title}</h1>
-        <div className="mt-10 space-y-5 text-lg leading-relaxed text-muted">
-          {p.body.map((b, i) =>
-            typeof b === "string" ? (
-              <p key={i}>{b}</p>
-            ) : (
-              <h2 key={i} className="pt-6 font-heading text-2xl font-bold text-ink">{b.h2}</h2>
-            ),
-          )}
-        </div>
+        <GuideBody blocks={p.body} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {p.faq ? <JsonLd data={faqJsonLd(p.faq)} /> : null}
       </article>
       <div className="mx-auto max-w-3xl px-5 pb-12"><Link className="text-accent underline" href={p.related}>Explore the related service</Link></div>
-      <CtaBand />
+      {p.faq ? <CtaBand title="Discuss a workflow project." /> : <CtaBand />}
     </>
   );
 }
