@@ -1,0 +1,876 @@
+import type { GuideBlock, GuideFaq } from "@/components/guides/GuideBody";
+
+export type VerticalLanding = {
+  path: string;
+  eyebrow: string;
+  h1: string;
+  title: string;
+  description: string;
+  opening: string;
+  serviceType: string;
+  audienceType: string;
+  faqs: GuideFaq[];
+  body: GuideBlock[];
+  related: { href: string; label: string }[];
+  ctaTitle: string;
+  ctaText: string;
+};
+
+const estimatorLink = {
+  text: "Unbilled Work and Admin Time Estimator",
+  href: "/tools/ops-leak-estimator",
+};
+
+const fieldServiceFaqs: GuideFaq[] = [
+  {
+    q: "How can a Charlotte field service contractor stop losing billable work between dispatch and invoicing?",
+    a: "Match every completed dispatch job to a posted invoice on the same job ID. Jobs with no posted invoice, missing parts or change-order evidence, or an amount difference go to a billing review queue, and a person decides what is billed.",
+  },
+  {
+    q: "Does a field service billing system replace our dispatch or accounting software?",
+    a: "No. The workflow is built around the dispatch and accounting systems the contractor already uses. It adds the matching, exception queue, and audit trail between them, so staff stop re-keying job details by hand.",
+  },
+  {
+    q: "What happens when the accounting export is incomplete?",
+    a: "The affected jobs go on data hold and are retried. They are not labeled unbilled, because a missing or partial export is a data problem and would fill the review queue with false exceptions.",
+  },
+  {
+    q: "Who approves invoices in an automated billing workflow?",
+    a: "A person does. The workflow compares records and routes exceptions, but creating, changing, or posting an invoice, and writing off a completed job, stays under explicit human approval.",
+  },
+];
+
+const propertyFaqs: GuideFaq[] = [
+  {
+    q: "How can a property management team track work orders and approvals in one place?",
+    a: "Give each work order one ID when the request is logged, and attach vendor assignments, completion evidence, approvals, and invoices to that ID. Status then comes from recorded events, and anything missing goes to a review queue.",
+  },
+  {
+    q: "How do restoration teams keep billing from going out before approval?",
+    a: "Make approval a gate. A work order cannot move to ready-to-bill until the required owner, manager, or carrier approval is recorded against the work-order ID, and a person confirms billing.",
+  },
+  {
+    q: "How are duplicate subcontractor invoices caught?",
+    a: "Each vendor invoice is checked against the vendor, invoice number, work-order ID, and amount. A repeat is flagged for a person to review and is not entered or paid again automatically.",
+  },
+  {
+    q: "Do we need to replace our property management software?",
+    a: "No. The work-order record and review queue are connected to the property management, accounting, and document tools the team already uses, so staff do not have to move to a new platform.",
+  },
+];
+
+const freightFaqs: GuideFaq[] = [
+  {
+    q: "How can a freight operator verify delivery before billing a load?",
+    a: "Attach the signed proof of delivery to the load or shipment ID and confirm its delivery details match the dispatch record. A load without a matching POD stays on hold for documents and is not marked ready to bill.",
+  },
+  {
+    q: "How are missed accessorial charges found?",
+    a: "Recorded accessorials, such as detention or lumper fees, are compared with the invoice lines and their receipts. A recorded charge that is missing from the invoice goes to billing review, where a person decides whether to add it.",
+  },
+  {
+    q: "What does a broker check between carrier and customer invoices?",
+    a: "The broker compares the carrier invoice with the customer invoice and the agreed rates on the same load ID. Differences in rate or accessorials go to settlement review before either side is approved.",
+  },
+  {
+    q: "Does billing verification replace our transportation management system?",
+    a: "No. Verification is connected to the dispatch, document, and accounting systems already in use. It adds load matching, a review queue, and an audit trail between them.",
+  },
+];
+
+const nonprofitFaqs: GuideFaq[] = [
+  {
+    q: "How can a Charlotte nonprofit count unique participants without double-counting?",
+    a: "Give each participant a stable internal ID and link every attendance record to that ID. Unique participants are then counted once per participant ID for the stated period, while total attendance counts each session.",
+  },
+  {
+    q: "Why is adding each program's unique participant count incorrect for an organization-wide total?",
+    a: "People who take part in more than one program appear in each program's unique count. Adding those counts includes them more than once, so the organization-wide total should count each participant ID once across programs.",
+  },
+  {
+    q: "How does better reporting help a lean nonprofit team before grant deadlines?",
+    a: "Collecting intake once, linking attendance to participant IDs, and preparing draft report tables from the same records reduces repeated data entry and manual reconciliation, so program staff spend less time rebuilding figures before deadlines.",
+  },
+  {
+    q: "Who approves the figures in a grant or board report?",
+    a: "Program staff do. Possible duplicate participants are reviewed by a staff member, and every figure is approved by staff before it is submitted to a funder or included in a board packet.",
+  },
+];
+
+export const verticalLandings: VerticalLanding[] = [
+  {
+    path: "/industries/field-service-contractors",
+    eyebrow: "Field service contractors",
+    h1: "Operations & Billing Systems for Charlotte Field Service Contractors",
+    title: "Field Service Operations & Billing Systems | Charlotte",
+    description:
+      "Connect dispatch, field notes, and accounting so Charlotte contractors bill completed work, parts, and approved changes without re-keying.",
+    opening:
+      "Logixyn builds operations and billing systems for Charlotte field service contractors that connect dispatch, technician notes, and accounting. Each completed job is matched to a posted invoice on its job ID, missing paperwork and amount differences go to a review queue, and a person approves every invoice before it is posted.",
+    serviceType: "Field service operations and billing workflow systems",
+    audienceType: "Field service contractors",
+    faqs: fieldServiceFaqs,
+    related: [
+      { href: "/services/workflow-automation", label: "Workflow automation" },
+      { href: "/services/software-integration", label: "Software integration" },
+      { href: "/services", label: "Services" },
+      { href: "/charlotte", label: "Charlotte" },
+    ],
+    ctaTitle: "Discuss Your Project",
+    ctaText:
+      "If completed jobs and posted invoices are reconciled by hand, or not reconciled at all, we can look at the handoff with you.",
+    body: [
+      { h2: "The operational problem" },
+      "Revenue in a field service business usually leaks at the handoffs, not in the pricing. A technician closes a job in the dispatch app, adds parts on a paper ticket or a text message, and mentions an approved change order by phone. The office then rebuilds the invoice from whatever reached it. The gaps show up repeatedly:",
+      {
+        ul: [
+          [
+            { strong: "Completed but unbilled jobs." },
+            " The job is marked complete in dispatch, but no invoice is ever posted in accounting.",
+          ],
+          [
+            { strong: "Unbilled parts and labor." },
+            " Materials used on site and extra time never make it onto the invoice line.",
+          ],
+          [
+            { strong: "Unrecorded change orders." },
+            " Work the customer approved verbally is performed but not documented, so it cannot be billed or defended later.",
+          ],
+          [
+            { strong: "Office re-keying." },
+            " Staff retype the same job details from dispatch into accounting, which consumes admin time and introduces transcription errors.",
+          ],
+        ],
+      },
+      [
+        { strong: "Fictional example:" },
+        " A contractor completes 120 jobs in a month. If 6 of those jobs are never posted and each averages $450, that is $2,700 of completed work that was not billed. These figures are illustrative only, not a measured result.",
+      ],
+      { h2: "Workflow architecture" },
+      "The system keeps the dispatch and accounting tools the contractor already uses and adds a controlled handoff between them.",
+      {
+        ol: [
+          [
+            { strong: "Capture at completion." },
+            " When a job is closed, the dispatch record, technician notes, parts used, photos, and any change-order approval are collected against the job ID.",
+          ],
+          [
+            { strong: "Unique-key matching." },
+            " The job ID is the match key between the dispatch record and the accounting invoice. Customer name alone is never used as a key, because repeat customers create false matches.",
+          ],
+          [
+            { strong: "Idempotent sync." },
+            " Each job ID plus billing period is processed once. If a sync retries after a timeout, it updates the existing review record instead of creating a duplicate.",
+          ],
+          [
+            { strong: "Posted versus draft." },
+            " Only a posted invoice counts as billed. A draft invoice leaves the job open for review.",
+          ],
+          [
+            { strong: "Exception queue." },
+            " Jobs that do not match cleanly are routed to a named reviewer with the reason attached.",
+          ],
+          [
+            { strong: "Audit trail." },
+            " Every clearance, exclusion, and billing decision records the person, the time, and the reason.",
+          ],
+        ],
+      },
+      {
+        table: {
+          headers: ["Match result", "Meaning", "Next step"],
+          rows: [
+            [
+              "Matched",
+              "Posted invoice exists for the job ID and the amount is within tolerance",
+              "Close the review record",
+            ],
+            ["Unbilled", "Job complete, no posted invoice", "Billing review"],
+            [
+              "Amount difference",
+              "Posted invoice differs from the completed-work total beyond tolerance",
+              "Billing review with both amounts shown",
+            ],
+            [
+              "Missing evidence",
+              "Parts, photos, or change-order approval not attached",
+              "Return to the technician or dispatcher for completion",
+            ],
+            [
+              "Non-billable",
+              "Warranty, no-charge, or internal job type",
+              "Exclude under the written rule",
+            ],
+            [
+              "Data hold",
+              "Accounting export failed or is partial",
+              "Retry; do not label jobs unbilled",
+            ],
+          ],
+        },
+      },
+      [
+        "Teams that want to size this gap from their own job volume and ticket values can use the ",
+        estimatorLink,
+        ". Its result is an illustration from the numbers entered, not a measured loss.",
+      ],
+      { h2: "Human-approval guardrails" },
+      "The system compares records and prepares work for review. It does not make billing decisions on its own.",
+      [{ strong: "Automated:" }],
+      {
+        ul: [
+          "Collecting completion records and attachments against the job ID.",
+          "Matching jobs to posted invoices and classifying each result.",
+          "Suppressing duplicate review records on retries.",
+          "Routing exceptions to the assigned reviewer and writing the audit trail.",
+        ],
+      },
+      [{ strong: "Requires explicit human sign-off:" }],
+      {
+        ul: [
+          "Creating, changing, or posting any invoice.",
+          "Writing off a completed job as non-billable outside the written exclusion rules.",
+          "Accepting an amount difference beyond the agreed tolerance.",
+          "Billing a change order when the approval evidence is incomplete.",
+          "Changing match rules, tolerances, or exclusion lists.",
+        ],
+      },
+      { h2: "Scope and deliverables" },
+      [{ strong: "Deliverables" }],
+      {
+        ul: [
+          "A current-state map of how a job moves from dispatch to posted invoice, including every manual re-entry point.",
+          "A written field agreement: job ID format, required completion evidence, billable versus non-billable job types, and amount tolerance.",
+          "The matching and exception-queue workflow between the dispatch and accounting systems in use.",
+          "An audit trail of review decisions.",
+          "Operating documentation and a named internal owner for the queue.",
+        ],
+      },
+      [{ strong: "Milestones" }],
+      {
+        ol: [
+          [
+            { strong: "Discovery." },
+            " Review a recent billing period with the owner and office manager, and identify where completed work, parts, and change orders drop out.",
+          ],
+          [
+            { strong: "Design." },
+            " Agree the field agreement, exception reasons, reviewers, and approval rules.",
+          ],
+          [
+            { strong: "Build and parallel run." },
+            " Run the matching workflow alongside the current process for an agreed period and compare results.",
+          ],
+          [
+            { strong: "Production handoff." },
+            " Move the reviewed workflow into daily use, train the reviewers, and hand over documentation.",
+          ],
+        ],
+      },
+      "Scope and fees are set after discovery. No fixed price is stated here.",
+      { h2: "Next step" },
+      [
+        "Related: ",
+        { text: "workflow automation", href: "/services/workflow-automation" },
+        " for the matching and review steps, ",
+        { text: "software integration", href: "/services/software-integration" },
+        " for connecting dispatch and accounting, the full list of ",
+        { text: "services", href: "/services" },
+        ", and ",
+        { text: "Charlotte", href: "/charlotte" },
+        " for local delivery.",
+      ],
+      [
+        "If completed jobs and posted invoices are reconciled by hand, or not reconciled at all, we can look at the handoff with you. ",
+        { text: "Discuss Your Project", href: "/contact" },
+        ".",
+      ],
+    ],
+  },
+  {
+    path: "/industries/property-and-restoration",
+    eyebrow: "Property and restoration",
+    h1: "Work-Order, Subcontractor & Approval Systems for Charlotte Property & Restoration Teams",
+    title: "Property & Restoration Work-Order Systems | Charlotte",
+    description:
+      "Track work orders, subcontractor completion, owner approvals, and billing in one record for Charlotte property and restoration teams.",
+    opening:
+      "Logixyn builds work-order, subcontractor, and approval systems for Charlotte property and restoration teams. Each work order carries one ID from request through vendor completion, owner or carrier approval, and billing. Missing approvals, scope differences, and duplicate vendor invoices go to a review queue, and a person approves billing.",
+    serviceType: "Work-order, subcontractor, and approval workflow systems",
+    audienceType: "Property management and restoration teams",
+    faqs: propertyFaqs,
+    related: [
+      { href: "/services/workflow-automation", label: "Workflow automation" },
+      { href: "/services/software-integration", label: "Software integration" },
+      { href: "/services", label: "Services" },
+      { href: "/charlotte", label: "Charlotte" },
+    ],
+    ctaTitle: "Discuss Your Project",
+    ctaText:
+      "If work orders, approvals, and vendor invoices are tracked in separate places today, we can review the handoffs with you.",
+    body: [
+      { h2: "The operational problem" },
+      "Property and restoration work passes through several parties: the tenant or property owner, the manager, one or more subcontractors, and sometimes an insurance carrier. Each party keeps its own record. The request arrives by email or portal, the vendor confirms by text, completion photos land in a shared folder, and the approval sits in someone's inbox. The gaps that follow are operational and financial:",
+      {
+        ul: [
+          [
+            { strong: "Work orders with no clear status." },
+            " Nobody can say quickly whether a job is scheduled, complete, awaiting approval, or ready to bill.",
+          ],
+          [
+            { strong: "Billing before approval." },
+            " An invoice goes out before the owner or carrier has approved the scope or the amount.",
+          ],
+          [
+            { strong: "Approved work not billed." },
+            " A change in scope is approved, but the vendor invoice or the client invoice still reflects the original scope.",
+          ],
+          [
+            { strong: "Duplicate vendor invoices." },
+            " The same subcontractor invoice is entered twice because it arrived by two channels.",
+          ],
+          [
+            { strong: "Weak documentation for restoration claims." },
+            " Photos, moisture readings, or sign-offs are stored apart from the work order, which slows review.",
+          ],
+        ],
+      },
+      [
+        { strong: "Fictional example:" },
+        " A property manager handles 80 work orders in a month. If 5 vendor invoices arrive twice and 3 are paid twice at an average of $600, that is $1,800 paid in duplicate. These figures are illustrative only, not a measured result.",
+      ],
+      { h2: "Workflow architecture" },
+      "The system gives every work order a single record that follows it from request to payment, while the team keeps its existing property management, accounting, and document tools.",
+      {
+        ol: [
+          [
+            { strong: "One work-order ID." },
+            " The ID is created when the request is logged and is carried on vendor assignments, completion evidence, approvals, and both vendor and client invoices.",
+          ],
+          [
+            { strong: "Status from evidence." },
+            " Status changes are driven by recorded events: vendor assigned, completion evidence received, approval recorded, invoice received, invoice approved.",
+          ],
+          [
+            { strong: "Approval as a gate." },
+            " A work order cannot move to ready-to-bill until the required owner, manager, or carrier approval is recorded against the work-order ID.",
+          ],
+          [
+            { strong: "Duplicate detection." },
+            " A vendor invoice is checked against vendor, invoice number, work-order ID, and amount. A repeat is flagged, not entered again.",
+          ],
+          [
+            { strong: "Idempotent updates." },
+            " Re-sending the same completion notice or invoice updates the existing record rather than creating a second one.",
+          ],
+          [
+            { strong: "Audit trail." },
+            " Each status change, approval, and billing decision records who acted, when, and on what evidence.",
+          ],
+        ],
+      },
+      {
+        table: {
+          headers: ["Check", "Pass condition", "If it fails"],
+          rows: [
+            [
+              "Completion evidence",
+              "Photos, sign-off, or report attached to the work-order ID",
+              "Return to vendor or coordinator",
+            ],
+            [
+              "Approval",
+              "Required approver recorded with date and scope",
+              "Hold as awaiting approval",
+            ],
+            [
+              "Scope match",
+              "Vendor invoice matches approved scope and amount within tolerance",
+              "Review with both versions shown",
+            ],
+            [
+              "Duplicate vendor invoice",
+              "No earlier invoice with the same vendor and invoice number",
+              "Flag as possible duplicate",
+            ],
+            [
+              "Client billing",
+              "Approved client amount matches what is invoiced",
+              "Billing review",
+            ],
+          ],
+        },
+      },
+      [
+        "For teams that want to estimate the admin time spent chasing these handoffs, the ",
+        estimatorLink,
+        " turns entered volumes into an illustration, not a measured loss.",
+      ],
+      { h2: "Human-approval guardrails" },
+      "Automation keeps the record complete and consistent. People keep authority over approvals and money.",
+      [{ strong: "Automated:" }],
+      {
+        ul: [
+          "Creating and linking the work-order record across requests, vendor updates, and invoices.",
+          "Updating status from recorded events.",
+          "Detecting missing evidence, missing approvals, scope differences, and possible duplicate vendor invoices.",
+          "Routing exceptions and writing the audit trail.",
+        ],
+      },
+      [{ strong: "Requires explicit human sign-off:" }],
+      {
+        ul: [
+          "Recording or overriding an owner, manager, or carrier approval.",
+          "Approving a vendor invoice for payment.",
+          "Issuing or changing a client invoice.",
+          "Resolving a flagged duplicate, including confirming it is not a duplicate.",
+          "Closing a work order with missing evidence.",
+        ],
+      },
+      { h2: "Scope and deliverables" },
+      [{ strong: "Deliverables" }],
+      {
+        ul: [
+          "A map of the current work-order path across tenants, owners, vendors, carriers, and accounting.",
+          "A written status model and approval rules for each work-order type.",
+          "The work-order record, exception queue, and duplicate check connected to the systems in use.",
+          "An audit trail of approvals and billing decisions.",
+          "Documentation and a named owner for the review queue.",
+        ],
+      },
+      [{ strong: "Milestones" }],
+      {
+        ol: [
+          [
+            { strong: "Discovery." },
+            " Trace a sample of recent work orders from request to payment and list where status, approvals, and invoices diverge.",
+          ],
+          [
+            { strong: "Design." },
+            " Agree statuses, required evidence, approvers, tolerances, and exception owners.",
+          ],
+          [
+            { strong: "Build and parallel run." },
+            " Run the new record alongside the current process for an agreed period.",
+          ],
+          [
+            { strong: "Production handoff." },
+            " Train coordinators and accounting staff, and hand over documentation.",
+          ],
+        ],
+      },
+      "Scope and fees are set after discovery. No fixed price is stated here.",
+      { h2: "Next step" },
+      [
+        "Related: ",
+        { text: "workflow automation", href: "/services/workflow-automation" },
+        " for status, approval, and exception routing, ",
+        { text: "software integration", href: "/services/software-integration" },
+        " for connecting property management and accounting tools, all ",
+        { text: "services", href: "/services" },
+        ", and ",
+        { text: "Charlotte", href: "/charlotte" },
+        " for local delivery.",
+      ],
+      [
+        "If work orders, approvals, and vendor invoices are tracked in separate places today, we can review the handoffs with you. ",
+        { text: "Discuss Your Project", href: "/contact" },
+        ".",
+      ],
+    ],
+  },
+  {
+    path: "/industries/freight-and-logistics",
+    eyebrow: "Freight and logistics",
+    h1: "Dispatch-to-POD & Billing Verification Systems for NC Freight & Logistics Operators",
+    title: "Freight Dispatch-to-POD & Billing Verification | NC",
+    description:
+      "Match dispatched loads to signed proof of delivery and invoices so North Carolina freight and logistics operators bill verified work.",
+    opening:
+      "Logixyn builds dispatch-to-POD and billing verification systems for North Carolina freight and logistics operators. Each load is matched on its load or shipment ID from dispatch through signed proof of delivery to the invoice. Missing documents, accessorial differences, and amount mismatches go to a billing review queue, and a person approves every invoice.",
+    serviceType: "Dispatch-to-proof-of-delivery and billing verification systems",
+    audienceType: "Freight and logistics operators",
+    faqs: freightFaqs,
+    related: [
+      { href: "/services/workflow-automation", label: "Workflow automation" },
+      { href: "/services/software-integration", label: "Software integration" },
+      { href: "/services", label: "Services" },
+      { href: "/charlotte", label: "Charlotte" },
+    ],
+    ctaTitle: "Discuss Your Project",
+    ctaText:
+      "If delivered loads and invoices are matched by hand today, we can review that process with you.",
+    body: [
+      { h2: "The operational problem" },
+      "A load is only ready to bill when delivery is proven and the charges match what was agreed and what actually happened. In many operations, dispatch lives in a transportation management system or a spreadsheet, proof of delivery (POD) arrives as a photo from a driver or a scan from a receiver, and billing is assembled later. The gaps:",
+      {
+        ul: [
+          [
+            { strong: "Delivered loads without a POD on file." },
+            " Billing waits while staff chase drivers or receivers for the document.",
+          ],
+          [
+            { strong: "Loads billed without verification." },
+            " An invoice goes out without a matching POD, which invites disputes and delayed payment.",
+          ],
+          [
+            { strong: "Missed accessorials." },
+            " Detention, layover, lumper fees, or extra stops are incurred but never added to the invoice.",
+          ],
+          [
+            { strong: "Carrier and customer mismatches." },
+            " For brokers, the carrier invoice and the customer invoice disagree on rate or accessorials.",
+          ],
+          [
+            { strong: "Manual document matching." },
+            " Billing staff open documents one by one to confirm that the load, the POD, and the invoice belong together.",
+          ],
+        ],
+      },
+      [
+        { strong: "Fictional example:" },
+        " An operator delivers 200 loads in a month. If detention is missed on 10 loads at $75 each, that is $750 of incurred charges not billed. These figures are illustrative only, not a measured result.",
+      ],
+      { h2: "Workflow architecture" },
+      "The system connects dispatch, document intake, and billing records around one load identifier, without requiring the operator to replace its transportation or accounting software.",
+      {
+        ol: [
+          [
+            { strong: "Load or shipment ID as the key." },
+            " The ID from dispatch is carried on the rate confirmation, the POD, accessorial receipts, and the invoice.",
+          ],
+          [
+            { strong: "Document intake tied to the load." },
+            " PODs and receipts are attached to the load ID when received. A document that cannot be tied to a load goes to review instead of being filed loose.",
+          ],
+          [
+            { strong: "Delivery verification." },
+            " A load is marked delivered-and-verified only when a POD is attached and the delivery details match the dispatch record.",
+          ],
+          [
+            { strong: "Charge comparison." },
+            " The invoice is compared with the agreed rate and recorded accessorials within an agreed tolerance.",
+          ],
+          [
+            { strong: "Idempotent sync." },
+            " Status updates and document receipts are applied once per load ID and event, so a resent POD or a retried sync does not create duplicate records.",
+          ],
+          [
+            { strong: "Audit trail." },
+            " Verification, exception clearance, and billing approval record the person, the time, and the document relied on.",
+          ],
+        ],
+      },
+      {
+        table: {
+          headers: ["Check", "Pass condition", "If it fails"],
+          rows: [
+            [
+              "POD present",
+              "Signed POD attached to the load ID",
+              "Hold for document; route to dispatch",
+            ],
+            [
+              "Delivery match",
+              "POD delivery date and location consistent with dispatch",
+              "Billing review",
+            ],
+            [
+              "Rate match",
+              "Invoice linehaul matches agreed rate within tolerance",
+              "Billing review with both amounts",
+            ],
+            [
+              "Accessorials",
+              "Recorded accessorials appear on the invoice with receipts",
+              "Billing review for missing charges",
+            ],
+            [
+              "Broker check",
+              "Carrier invoice consistent with customer invoice and margin record",
+              "Settlement review",
+            ],
+            [
+              "Data hold",
+              "Dispatch or accounting feed incomplete",
+              "Retry; do not mark loads unbilled",
+            ],
+          ],
+        },
+      },
+      [
+        "Operators can estimate the admin time spent matching documents with the ",
+        estimatorLink,
+        ". The result illustrates the numbers entered; it is not a measured loss.",
+      ],
+      { h2: "Human-approval guardrails" },
+      "The system verifies and routes. People decide what is billed, paid, and disputed.",
+      [{ strong: "Automated:" }],
+      {
+        ul: [
+          "Attaching received documents to the load ID.",
+          "Checking for POD presence and consistency with dispatch.",
+          "Comparing invoice charges with agreed rates and recorded accessorials.",
+          "Suppressing duplicate records on retries and writing the audit trail.",
+        ],
+      },
+      [{ strong: "Requires explicit human sign-off:" }],
+      {
+        ul: [
+          "Issuing, changing, or posting a customer invoice.",
+          "Approving a carrier invoice for settlement.",
+          "Adding or waiving an accessorial charge.",
+          "Accepting a POD that is illegible, unsigned, or inconsistent with dispatch.",
+          "Resolving a customer or carrier dispute.",
+        ],
+      },
+      { h2: "Scope and deliverables" },
+      [{ strong: "Deliverables" }],
+      {
+        ul: [
+          "A map of the current path from dispatch to POD to invoice, including document sources and manual matching steps.",
+          "A written verification rule set: required documents, match fields, tolerances, and accessorial evidence.",
+          "The load-matching workflow, document intake, exception queue, and audit trail connected to the systems in use.",
+          "Documentation and a named owner for billing review.",
+        ],
+      },
+      [{ strong: "Milestones" }],
+      {
+        ol: [
+          [
+            { strong: "Discovery." },
+            " Review a recent billing cycle with dispatch and billing staff and identify where documents and charges drop out.",
+          ],
+          [
+            { strong: "Design." },
+            " Agree keys, verification rules, exception reasons, and approvers.",
+          ],
+          [
+            { strong: "Build and parallel run." },
+            " Run verification alongside the current billing process for an agreed period.",
+          ],
+          [
+            { strong: "Production handoff." },
+            " Train billing reviewers and hand over documentation.",
+          ],
+        ],
+      },
+      "Scope and fees are set after discovery. No fixed price is stated here.",
+      { h2: "Next step" },
+      [
+        "Related: ",
+        { text: "workflow automation", href: "/services/workflow-automation" },
+        " for verification and exception routing, ",
+        { text: "software integration", href: "/services/software-integration" },
+        " for connecting dispatch, document, and accounting systems, all ",
+        { text: "services", href: "/services" },
+        ", and ",
+        { text: "Charlotte", href: "/charlotte" },
+        " for local delivery.",
+      ],
+      [
+        "If delivered loads and invoices are matched by hand today, we can review that process with you. ",
+        { text: "Discuss Your Project", href: "/contact" },
+        ".",
+      ],
+    ],
+  },
+  {
+    path: "/nonprofits/grant-and-impact-reporting",
+    eyebrow: "Nonprofits",
+    h1: "Charlotte Nonprofit Intake, Grant & Board Impact Reporting Systems",
+    title: "Nonprofit Grant & Board Impact Reporting | Charlotte",
+    description:
+      "Help Charlotte nonprofits collect intake once, count unique participants accurately, and prepare grant and board reports with less manual work.",
+    opening:
+      "Logixyn builds intake, grant, and board impact reporting systems for Charlotte nonprofits. Participant information is collected once, matched on a stable participant key, and counted as unique people or total attendance according to each funder's definition. Ambiguous matches go to staff review, and program staff approve every figure before it reaches a grant or board report.",
+    serviceType: "Nonprofit intake, grant reporting, and board impact reporting systems",
+    audienceType:
+      "Nonprofit executive directors, program managers, and board treasurers",
+    faqs: nonprofitFaqs,
+    related: [
+      { href: "/nonprofits", label: "Nonprofits" },
+      { href: "/services/workflow-automation", label: "Workflow automation" },
+      { href: "/services/software-integration", label: "Software integration" },
+      { href: "/charlotte", label: "Charlotte" },
+    ],
+    ctaTitle: "Discuss Your Project",
+    ctaText:
+      "If grant and board reporting takes staff away from program work before each deadline, we can look at the reporting process with you.",
+    body: [
+      { h2: "The operational problem" },
+      "Many Charlotte nonprofits run programs with lean teams, and the same staff who deliver services also prepare the reports that funders and boards rely on. When intake lives in sign-in sheets, forms, and separate spreadsheets, reporting becomes a recurring crunch in the weeks before a grant deadline or board meeting.",
+      {
+        ul: [
+          [
+            { strong: "Repeated data entry." },
+            " Participant details are typed again for each program, form, or reporting period.",
+          ],
+          [
+            { strong: "Double-counted participants." },
+            " A person who attends several sessions, or takes part in more than one program, is counted more than once when totals are added across sheets.",
+          ],
+          [
+            { strong: "Mixed definitions." },
+            " One funder asks for unique participants, another asks for total attendance or service units, and the board asks for both. Without a written definition, the same report can answer the wrong question.",
+          ],
+          [
+            { strong: "Deadline pressure on program staff." },
+            " Hours that could go to participants go to reconciling spreadsheets.",
+          ],
+          [
+            { strong: "Hard-to-trace figures." },
+            " A board treasurer or funder asks where a number came from, and staff must rebuild it by hand.",
+          ],
+        ],
+      },
+      "Accurate, traceable reporting is part of stewardship: it shows donors and funders that the figures they receive were counted carefully and can be explained. The aim is to give staff time back for program work, not to change who does that work.",
+      { h2: "Workflow architecture" },
+      "The system keeps the forms, databases, and spreadsheets the organization already uses where they work, and adds a consistent path from intake to report.",
+      {
+        ol: [
+          [
+            { strong: "Collect once." },
+            " Intake captures the participant details the organization needs, with consent handled according to the organization's own privacy practices.",
+          ],
+          [
+            { strong: "Stable participant key." },
+            " Each participant receives an internal ID. Matching uses agreed fields, such as name plus date of birth or email, rather than name alone.",
+          ],
+          [
+            { strong: "Attendance linked to the participant." },
+            " Each session or service is recorded against the participant ID, so total attendance and unique participants can both be calculated from the same records.",
+          ],
+          [
+            { strong: "Written counting rules." },
+            " Each report states its definition: unique participants within a program, unique participants across programs, or total attendance, and the reporting period.",
+          ],
+          [
+            { strong: "Review queue for ambiguous matches." },
+            " Records that might be the same person, but do not match cleanly, are held for a staff member to confirm or separate.",
+          ],
+          [
+            { strong: "Idempotent imports." },
+            " Re-importing the same sign-in sheet or form export does not create duplicate attendance records.",
+          ],
+          [
+            { strong: "Audit trail." },
+            " Merges, separations, exclusions, and approved report figures record who decided, when, and why.",
+          ],
+        ],
+      },
+      {
+        table: {
+          headers: ["Report question", "Count used", "Rule"],
+          rows: [
+            [
+              "How many people did we serve?",
+              "Unique participants",
+              "Count each participant ID once in the period",
+            ],
+            [
+              "How much service did we deliver?",
+              "Total attendance or service units",
+              "Count each recorded session or service",
+            ],
+            [
+              "How many people took part across programs?",
+              "Organization-wide unique participants",
+              "Count each participant ID once across programs, not the sum of program uniques",
+            ],
+            [
+              "Where did this figure come from?",
+              "Source records",
+              "Trace the figure to participant IDs and attendance records",
+            ],
+          ],
+        },
+      },
+      [
+        { strong: "Fictional example:" },
+        " Two programs each report 50 unique participants, and 15 people took part in both. Adding the program totals gives 100, but the organization-wide unique count is 85. These figures are illustrative only, not a measured result.",
+      ],
+      [
+        "For organizations that want to estimate staff time spent on manual reporting, the ",
+        estimatorLink,
+        " illustrates the hours from the numbers entered. It is not a measured result.",
+      ],
+      { h2: "Human-approval guardrails" },
+      "The system organizes records and prepares counts. Staff remain responsible for participant decisions and for every figure reported to funders and the board.",
+      [{ strong: "Automated:" }],
+      {
+        ul: [
+          "Linking intake and attendance records to participant IDs.",
+          "Calculating unique participants and total attendance under the written rules.",
+          "Flagging possible duplicate participants for review.",
+          "Preventing duplicate attendance records on repeated imports.",
+          "Preparing draft report tables with source traceability.",
+        ],
+      },
+      [{ strong: "Requires explicit staff review or approval:" }],
+      {
+        ul: [
+          "Confirming or separating records flagged as possible duplicates.",
+          "Choosing which counting definition applies to a specific funder or board report.",
+          "Approving any figure before it is submitted to a funder or included in a board packet.",
+          "Changing counting rules, matching fields, or reporting periods.",
+          "Any decision about participant consent or data sharing.",
+        ],
+      },
+      { h2: "Scope and deliverables" },
+      [{ strong: "Deliverables" }],
+      {
+        ul: [
+          "A map of current intake sources, spreadsheets, and reporting steps, and where staff time goes before deadlines.",
+          "Written counting definitions for each funder and board report.",
+          "The participant key, attendance linkage, duplicate review queue, and audit trail connected to the tools in use.",
+          "Draft report templates for grant and board reporting, with source traceability.",
+          "Documentation and a named staff owner for the review queue.",
+        ],
+      },
+      [{ strong: "Milestones" }],
+      {
+        ol: [
+          [
+            { strong: "Discovery." },
+            " Review a recent reporting cycle with the executive director and program staff, and identify repeated entry, double-counting, and deadline pressure.",
+          ],
+          [
+            { strong: "Design." },
+            " Agree participant keys, counting definitions, review responsibilities, and privacy practices.",
+          ],
+          [
+            { strong: "Build and parallel run." },
+            " Produce draft reports alongside the current process for an agreed reporting period and compare figures.",
+          ],
+          [
+            { strong: "Production handoff." },
+            " Train staff, and hand over documentation so the organization can maintain the process.",
+          ],
+        ],
+      },
+      "Scope and fees are set after discovery. No fixed price is stated here.",
+      { h2: "Next step" },
+      [
+        "Related: ",
+        { text: "nonprofits", href: "/nonprofits" },
+        " for how Logixyn works with nonprofit organizations, ",
+        { text: "workflow automation", href: "/services/workflow-automation" },
+        " for intake and reporting steps, ",
+        { text: "software integration", href: "/services/software-integration" },
+        " for connecting forms and databases, and ",
+        { text: "Charlotte", href: "/charlotte" },
+        " for local delivery.",
+      ],
+      [
+        "If grant and board reporting takes staff away from program work before each deadline, we can look at the reporting process with you. ",
+        { text: "Discuss Your Project", href: "/contact" },
+        ".",
+      ],
+    ],
+  },
+];
+
+export function getVerticalLanding(path: string) {
+  return verticalLandings.find((page) => page.path === path);
+}

@@ -137,6 +137,9 @@ export default function IndustriesPage() {
           { href: "/blog/nonprofit-intake", label: "Nonprofit intake and reporting checklist" },
           { href: "/blog/technical-work-package", label: "Scoping checklist for primes" },
           { href: "/charlotte", label: "Technology solutions in Charlotte" },
+          { href: "/industries/field-service-contractors", label: "Field service operations and billing" },
+          { href: "/industries/property-and-restoration", label: "Property and restoration work orders" },
+          { href: "/industries/freight-and-logistics", label: "Freight dispatch-to-POD billing verification" },
         ]}
       />
       <FaqList items={faqs} title="Common questions about who we serve" />
