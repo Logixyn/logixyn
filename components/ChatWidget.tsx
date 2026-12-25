@@ -8,7 +8,7 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const INITIAL_MESSAGE: Message = {
   role: "assistant",
-  content: "Hey! I'm Logi, Logixyn's AI assistant. Ask me anything about our services, products, or how we work.",
+  content: "Hey! I'm Logi, Logixyn's AI assistant. Ask me about custom software, integrations, workflow automation, voice and chat agents, or how we work.",
 };
 
 /* Inline robot SVG — no external dependency */

@@ -9,11 +9,11 @@ import {
   FolderKanban,
   User,
   Mail,
-  PhoneCall,
+  MessagesSquare,
   Search,
   CornerDownLeft,
 } from "lucide-react";
-
+import { siteConfig } from "@/lib/site-config";
 
 type Action = {
   label: string;
@@ -29,10 +29,10 @@ const actions: Action[] = [
   { label: "About", hint: "Go to page", icon: User, run: (r) => r.push("/about") },
   { label: "Contact", hint: "Go to page", icon: Mail, run: (r) => r.push("/contact") },
   {
-    label: "Schedule a Consultation",
-    hint: "Open scheduler",
-    icon: PhoneCall,
-    run: (r) => r.push("/contact"),
+    label: siteConfig.ctaLabel,
+    hint: "Go to page",
+    icon: MessagesSquare,
+    run: (r) => r.push(siteConfig.ctaHref),
   },
   {
     label: "Contact us",

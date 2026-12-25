@@ -5,13 +5,14 @@ import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, useScroll } from "framer-motion";
 import LogoMark from "@/components/LogoMark";
+import { siteConfig } from "@/lib/site-config";
 import { solutions } from "@/lib/solutions";
 
 const groups:Record<string,string[][]>={
- Capabilities:[["All capabilities","/services"],["AI agents and voice","/services/ai-agents"],["Workflow automation","/services/workflow-automation"],["Software and integration","/services/software-integration"],["Data and reporting","/solutions/intelligence"],["Websites","/services/websites"],["Managed support","/ai-partnership"],["Marketing and SEO","/services/marketing-seo"]],
+ Capabilities:[["All capabilities","/services"],["Custom software and integration","/services/software-integration"],["Workflow automation","/services/workflow-automation"],["Voice, chat and AI agents","/services/ai-agents"],["Data and reporting","/solutions/intelligence"],["Websites","/services/websites"],["Managed support","/ai-partnership"],["Marketing and SEO","/services/marketing-seo"]],
  Solutions:[["All solutions","/solutions"],...solutions.map(s=>[s.name,"/solutions/"+s.slug])],
  "Who We Serve":[["Businesses","/industries"],["Nonprofits and education","/nonprofits"],["Government and teaming","/government"],["Technology partners","/partners"]],
- Company:[["About","/about"],["Security and responsible AI","/security"],["How we use AI","/how-we-run-on-ai"],["Contact","/contact"]]
+ Company:[["About","/about"],["Security","/security"],["How we use AI","/how-we-run-on-ai"],["Contact","/contact"]]
 };
 export default function Header(){
  const [mobile,toggle]=useState(false)
@@ -40,6 +41,6 @@ export default function Header(){
  {open===label&&<div className="max-h-[65dvh] overflow-auto rounded-card border border-line bg-surface p-2 shadow-xl xl:absolute xl:top-full xl:w-64">
  {groups[label].map(([name,url])=><Link className="block rounded-lg p-3 hover:bg-surface-muted hover:text-accent" href={url} key={url}>{name}</Link>)}</div>}
  </div>:<Link className="p-3 hover:text-accent" key={label} href={label==="Insights"?"/blog":"/portfolio"}>{label}</Link>)}
- <Link className="rounded-pill bg-accent px-5 py-3 text-center text-surface" href="/contact">Schedule a Consultation</Link>
+ <Link className="rounded-pill bg-accent px-5 py-3 text-center text-surface" href={siteConfig.ctaHref}>{siteConfig.ctaLabel}</Link>
  </nav></div></header>
 }
