@@ -649,6 +649,8 @@ export const wave2GuidePosts: BlogPost[] = [
       [
         "Logixyn capabilities, including custom software, are described on ",
         { text: "services", href: "/services" },
+        ". For public pages and authenticated access, see ",
+        { text: "Websites, portals and digital experiences", href: "/services/websites" },
         ". Local context for Charlotte businesses is on ",
         { text: "Charlotte", href: "/charlotte" },
         ". If the issue is connecting systems you already use, rather than replacing the spreadsheet with a new portal, see ",

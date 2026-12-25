@@ -1,6 +1,7 @@
 import BriefPage from "@/components/page/BriefPage";
+import CapabilityTable from "@/components/page/CapabilityTable";
 import JsonLd from "@/components/seo/JsonLd";
-import { servicePageJsonLd } from "@/lib/json-ld";
+import { websitesPageGraphJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 const content = [
@@ -18,7 +19,9 @@ const content = [
   "Case studies|/portfolio",
   "Practical guides|/blog",
   "When Charlotte Businesses Outgrow Spreadsheets: Custom Operations Portals vs. Off-the-Shelf SaaS|/blog/custom-internal-portal-vs-spreadsheets",
-  "Website and portal development in Charlotte|/charlotte"
+  "Website and portal development in Charlotte|/charlotte",
+  "Replacing legacy Access and Excel ops trackers|/blog/replacing-legacy-access-and-excel-ops-trackers",
+  "Nonprofit and school technology|/nonprofits",
 ];
 
 const opening =
@@ -46,11 +49,47 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  const service = servicePageJsonLd("/services/websites");
   return (
     <>
-      {service ? <JsonLd data={service} /> : null}
-      <BriefPage content={content} path="/services/websites" opening={opening} faqs={faqs} faqTitle="Common questions about websites and portals" />
+      <JsonLd data={websitesPageGraphJsonLd(faqs)} />
+      <BriefPage
+        content={content}
+        path="/services/websites"
+        opening={opening}
+        openingClassName="answer-first"
+        includeJsonLd={false}
+        faqs={faqs}
+        faqTitle="Common questions about websites and portals"
+        beforeBody={
+          <CapabilityTable
+            embedded
+            label="Public website and portal needs"
+            headers={["Need", "Public website", "Portal"]}
+            rows={[
+              [
+                "Find a service and reach the right person",
+                "Yes",
+                "Optional",
+              ],
+              [
+                "Content or tasks that should not be public",
+                "No",
+                "Authenticated access",
+              ],
+              [
+                "Keyboard navigation, labels, and phone layouts",
+                "Include in acceptance criteria",
+                "Include in acceptance criteria",
+              ],
+              [
+                "After launch",
+                "Agree who edits content, how forms reach staff, and how redirects are handled",
+                "Agree who manages access, content, and later changes",
+              ],
+            ]}
+          />
+        }
+      />
     </>
   );
 }

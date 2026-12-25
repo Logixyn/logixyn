@@ -14,7 +14,7 @@ const topics: Record<string,string> = {
 }
 
 type Props = {params:Promise<{slug:string}>};
-export function generateStaticParams(){return solutions.filter(({slug})=>slug!=="digital").map(({slug})=>({slug}))}
+export function generateStaticParams(){return solutions.filter(({slug})=>slug!=="digital" && slug!=="voice-ai").map(({slug})=>({slug}))}
 async function solution({params}:Props){
  const {slug}=await params;
  return solutions.find(item=>item.slug===slug) ?? notFound()

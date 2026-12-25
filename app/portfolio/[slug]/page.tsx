@@ -110,7 +110,12 @@ export default async function CaseStudyPage({ params }: Props) {
       </div>
 
       <div className="mt-12 flex flex-wrap gap-5 text-accent underline">
-        {cs.slug === "ai-receptionist" && <Link href="/solutions/voice-ai">Explore Logixyn Voice AI</Link>}
+        {cs.slug === "ai-receptionist" && (
+          <>
+            <Link href="/solutions/voice-ai">Explore Logixyn Voice AI</Link>
+            <Link href="/services/ai-agents">AI agents and voice automation</Link>
+          </>
+        )}
         {cs.slug === "email-automation" && (
           <>
             <Link href="/solutions/communications">Explore Email Agent</Link>

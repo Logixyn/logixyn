@@ -1,17 +1,17 @@
 import JsonLd from "@/components/seo/JsonLd";
-import { servicePageJsonLd } from "@/lib/json-ld";
+import { marketingSeoPageGraphJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/page/PageHero";
 import FaqList from "@/components/page/FaqList";
 import RelatedLinks from "@/components/page/RelatedLinks";
 import CtaBand from "@/components/page/CtaBand";
 import AuditButton from "@/components/AuditButton";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import CapabilityTable from "@/components/page/CapabilityTable";
 
 const faqs = [
   {
     q: "What does search visibility work include?",
-    a: "We review how people find the business, whether service pages answer the question they searched, and whether public profiles match the site. Rankings and mentions in AI answers cannot be guaranteed.",
+    a: "We review how people find the business, whether service pages answer the question they searched, and whether public profiles match the site. Rankings and mentions in AI answers are measured separately and are not promised.",
   },
   {
     q: "Do you start with technical fixes or new content?",
@@ -35,24 +35,49 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  const service = servicePageJsonLd("/services/marketing-seo");
   return (
     <>
-      {service ? <JsonLd data={service} /> : null}
-      <BreadcrumbJsonLd path="/services/marketing-seo" />
+      <JsonLd data={marketingSeoPageGraphJsonLd(faqs)} />
       <PageHero eyebrow="Capabilities" title="Search visibility and local SEO">
-        <p>
-          Help prospective customers recognize your business and find a service page that answers their question.
+        <p className="answer-first">
+          Logixyn helps Charlotte and North Carolina organizations make the right service page easy to find. Search visibility work reviews how people discover the business, whether public profiles match the site, and whether each service page answers the question a prospective customer asked. Progress is reviewed through impressions, clicks and qualified inquiries.
         </p>
         <div className="pt-4">
           <AuditButton href="/contact?topic=marketing-seo" />
         </div>
       </PageHero>
 
-      <section className="mx-auto max-w-5xl px-5 py-section">
+      <CapabilityTable
+        label="Search visibility checks"
+        headers={["Check", "What to compare", "What to record"]}
+        rows={[
+          [
+            "Discovery",
+            "Submitted URLs, indexed pages, redirects, and canonical addresses",
+            "Pages a prospective customer cannot reach",
+          ],
+          [
+            "Public identity",
+            "Site name, public profiles, and service descriptions",
+            "Mismatches between the site and profiles",
+          ],
+          [
+            "Service page",
+            "The words customers use and the answer on the page",
+            "Questions the page does not yet answer",
+          ],
+          [
+            "Progress",
+            "Relevant impressions, clicks, and qualified inquiries",
+            "Review each measure separately",
+          ],
+        ]}
+      />
+
+      <section className="mx-auto max-w-5xl px-5 pb-16">
         <h2 className="text-3xl font-bold">Make the right service page easy to find</h2>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted">
-          Search visibility work helps a prospective customer recognize the business and land on a page that answers the question they asked. Logixyn reviews discovery, public identity and the service pages themselves. Rankings, traffic and mentions in AI answers cannot be guaranteed.
+          Search visibility work helps a prospective customer recognize the business and land on a page that answers the question they asked. Logixyn reviews discovery, public identity and the service pages themselves.
         </p>
       </section>
 
@@ -68,7 +93,7 @@ export default function Page() {
           </section>
           <section className="rounded-card border border-line bg-surface-muted p-7 sm:col-span-2">
             <h2 className="text-xl font-semibold">Measure meaningful visits</h2>
-            <p className="mt-3 leading-relaxed text-muted">Track relevant search impressions, clicks and qualified inquiries separately. Search rankings and mentions in AI answers cannot be guaranteed.</p>
+            <p className="mt-3 leading-relaxed text-muted">Track relevant search impressions, clicks and qualified inquiries separately. Rankings and mentions in AI answers are measured, not promised.</p>
           </section>
         </div>
       </section>
@@ -80,9 +105,12 @@ export default function Page() {
           { href: "/services/websites", label: "Website services" },
           { href: "/solutions/digital", label: "Logixyn Digital websites and portals" },
           { href: "/charlotte", label: "Charlotte technology services" },
+          { href: "/north-carolina", label: "Technology solutions in North Carolina" },
+          { href: "/nonprofits", label: "Nonprofit and school technology" },
+          { href: "/resources", label: "Worksheets and planning guides" },
         ]}
       />
-      <FaqList items={faqs} title="Questions about search visibility" />
+      <FaqList items={faqs} title="Questions about search visibility" includeJsonLd={false} />
       <CtaBand
         auditHref="/contact?topic=marketing-seo"
         title="Discuss a search visibility project."
