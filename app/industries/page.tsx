@@ -20,8 +20,8 @@ export const metadata: Metadata = pageMetadata({
 
 const faqs = [
   {
-    q: "Which industries does Logixyn work with?",
-    a: "Logixyn works with home and field services, property management, professional offices, salons and personal services, nonprofits and schools, and technology partners.",
+    q: "Which industries are Logixyn's services designed for?",
+    a: "Our services are designed for home and field services, property management, professional offices, salons and personal services, nonprofits and schools, and technology partners.",
   },
   {
     q: "What kinds of work can Logixyn take on for an industry team?",
