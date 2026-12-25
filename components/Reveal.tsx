@@ -14,6 +14,8 @@ type RevealProps = {
 /**
  * Shared scroll-reveal wrapper: fade + slide-up when the
  * element enters the viewport, once. Respects prefers-reduced-motion.
+ * The server cannot know that preference and renders the hidden start state,
+ * so CSS shows the content at once for those visitors.
  */
 export default function Reveal({ children, delay = 0, className, id }: RevealProps) {
   const reduceMotion = useReducedMotion();
@@ -21,7 +23,7 @@ export default function Reveal({ children, delay = 0, className, id }: RevealPro
   return (
     <motion.div
       id={id}
-      className={className}
+      className={`${className ?? ""} motion-reduce:transform-none! motion-reduce:opacity-100!`}
       initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
