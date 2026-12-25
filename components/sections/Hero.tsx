@@ -79,7 +79,8 @@ export default function Hero() {
           style={reduceMotion ? undefined : { y: orbY2 }}
         />
         <NeuralField />
-        {!reduceMotion && <motion.div className="absolute inset-0" style={{ backgroundImage: spotlight }} />}
+        {/* Hidden with CSS so the server and client markup match. */}
+        <motion.div className="absolute inset-0 motion-reduce:hidden" style={{ backgroundImage: spotlight }} />
       </div>
 
       <div className="relative mx-auto grid min-h-[92svh] max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 md:py-32 lg:grid-cols-[1.15fr_0.85fr]">

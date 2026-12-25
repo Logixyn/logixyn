@@ -174,13 +174,12 @@ export default function NeuralField() {
     };
   }, [reduceMotion]);
 
-  if (reduceMotion) return null;
-
+  // Always render the canvas so the server and client markup match.
   return (
     <canvas
       ref={canvasRef}
       aria-hidden
-      className="absolute inset-0 h-full w-full opacity-70"
+      className="absolute inset-0 h-full w-full opacity-70 motion-reduce:hidden"
     />
   );
 }
