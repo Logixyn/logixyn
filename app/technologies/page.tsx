@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/technologies",
   title: "Technologies | Logixyn",
   description:
-    "The tools behind the AI systems we build.",
+    "Technologies Logixyn can draw on for software, integration and automation projects.",
   noindex: true,
 });
 
@@ -29,11 +29,12 @@ export default function TechnologiesPage() {
               Technologies
             </p>
             <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
-              The tools. All of them.
+              Technologies we can draw on.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              We pick the right tool for the job — not the familiar one. Here&apos;s
-              the full stack we bring to every project, across every discipline.
+              We choose tools to fit each project, so no project uses everything
+              here. Treat this as a list of options to discuss, not a claim of
+              certification or partnership.
             </p>
           </Reveal>
 
@@ -107,8 +108,8 @@ export default function TechnologiesPage() {
               </h2>
               <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-muted">
                 We pick technology based on what your project needs. If you&apos;re
-                working with something not on this list, let&apos;s talk — odds
-                are we&apos;ve worked with it or can.
+                working with something not on this list, tell us about it and
+                we&apos;ll say honestly whether we&apos;re a fit.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <a

@@ -1,6 +1,6 @@
 /*
- * Technology footprint — single source for /technologies and the homepage
- * marquee. Curated, production-grade, honestly what we work with.
+ * Technology options — single source for /technologies. A list of tools to
+ * choose from per project, not a claim that every project uses them.
  */
 
 export type TechGroup = { label: string; items: string[] };
@@ -104,7 +104,7 @@ export const techCategories: TechCategory[] = [
   {
     id: "security",
     name: "Security & Compliance",
-    blurb: "Regulatory awareness designed in from the first commit.",
+    blurb: "Access and data-handling options to plan early. Compliance needs are confirmed per project.",
     groups: [
       { label: "Auth", items: ["Auth0", "Clerk", "Supabase Auth", "OAuth 2.0 / OIDC"] },
       { label: "Compliance", items: ["HIPAA-aware", "FERPA-aware", "SOC 2 readiness"] },

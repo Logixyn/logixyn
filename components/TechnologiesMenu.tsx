@@ -89,10 +89,10 @@ export default function TechnologiesMenu() {
               <div className="flex flex-col justify-between bg-band-bg p-6">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                    Full stack
+                    Technologies
                   </p>
                   <p className="mt-2 font-heading text-base font-semibold leading-snug">
-                    The right tool, every time.
+                    Chosen to fit the project.
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     We pick technology to fit the project, not the other way
@@ -114,7 +114,7 @@ export default function TechnologiesMenu() {
                 href="/technologies"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
               >
-                View the full stack
+                View technologies
                 <ArrowRight size={14} aria-hidden />
               </Link>
             </div>

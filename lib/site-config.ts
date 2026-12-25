@@ -8,15 +8,15 @@ export const siteConfig = {
   name: "Logixyn",
   tagline: "Intelligent Technology. Global Possibilities.",
   description:
-    "Logixyn builds AI agents, custom software and connected systems. Remote delivery is available worldwide, subject to project requirements.",
+    "Logixyn is a technology solutions company. We build custom software, connect the systems you already use and automate workflows, with voice, chat and AI agents where they fit. Remote delivery is available worldwide, subject to project requirements.",
   location: "Charlotte, NC",
   /** Logixyn Voice AI's public line. Empty = Logixyn Voice AI call buttons stay hidden. */
   voicePhone: "" as string,
   auditCtaLabel: "Request My Free AI Opportunity Audit",
-  auditHref: "/ai-opportunity-audit#audit",
   auditIntro: "Bring one repetitive task to a complimentary 30-minute conversation. We'll discuss whether automation is a good fit and what a sensible next step could be.",
-  /** Header "Free Audit" nav button. */
-  auditPageHref: "/ai-opportunity-audit",
+  /** Main call to action in the shared header, footer and command palette. */
+  ctaLabel: "Discuss Your Project",
+  ctaHref: "/ai-opportunity-audit",
 
   // ---- Founder ----
   founder: {
@@ -61,7 +61,6 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
-  ctaLabel: "Book a free consultation",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

@@ -126,10 +126,10 @@ export default function ServicesMenu() {
                 </p>
               </div>
               <Link
-                href={siteConfig.auditHref}
+                href={siteConfig.ctaHref}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-pill bg-accent px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-accent-strong"
               >
-                {siteConfig.auditCtaLabel}
+                {siteConfig.ctaLabel}
                 <ArrowRight size={13} aria-hidden />
               </Link>
             </div>

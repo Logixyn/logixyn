@@ -2,18 +2,20 @@ import Link from "next/link";
 import Marquee from "@/components/Marquee";
 import LogoMark from "@/components/LogoMark";
 import { siteConfig } from "@/lib/site-config";
-import { serviceCategories } from "@/lib/services";
 
-const serviceLinks = serviceCategories.map((c) => ({
-  label: c.title,
-  href: `/services#${c.id}`,
-}));
+const serviceLinks = [
+  { label: "Custom software and integration", href: "/services/software-integration" },
+  { label: "Workflow automation", href: "/services/workflow-automation" },
+  { label: "Voice, chat and AI agents", href: "/services/ai-agents" },
+  { label: "Data and reporting", href: "/solutions/intelligence" },
+  { label: "Websites", href: "/services/websites" },
+  { label: "Marketing and SEO", href: "/services/marketing-seo" },
+  { label: "Managed support", href: "/ai-partnership" },
+  { label: "All services", href: "/services" },
+];
 
 const companyLinks = [
-  { label: "Find an AI Opportunity", href: "/ai-opportunity-audit" },
   { label: "Solutions", href: "/solutions" },
-  { label: "AI Partnership", href: "/ai-partnership" },
-  { label: "How we run on AI", href: "/how-we-run-on-ai" },
   { label: "Industries", href: "/industries" },
   { label: "Nonprofits", href: "/nonprofits" },
   { label: "Case Studies", href: "/portfolio" },
@@ -21,7 +23,8 @@ const companyLinks = [
   { label: "Technology partners", href: "/partners" },
   { label: "Charlotte", href: "/charlotte" },
   { label: "North Carolina", href: "/north-carolina" },
-  { label: "Security & responsible AI", href: "/security" },
+  { label: "Security", href: "/security" },
+  { label: "How we use AI", href: "/how-we-run-on-ai" },
   { label: "Insights", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -116,12 +119,12 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a
-                href="/contact"
+              <Link
+                href={siteConfig.ctaHref}
                 className="inline-flex items-center gap-1.5 rounded-pill border border-line px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
               >
-                Schedule a Consultation
-              </a>
+                {siteConfig.ctaLabel}
+              </Link>
             </li>
           </ul>
         </div>
