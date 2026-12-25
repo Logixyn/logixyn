@@ -4,7 +4,18 @@ import { useState, useRef, useEffect } from "react";
 import { X, Send, Calendar } from "lucide-react";
 import BookingModal from "@/components/BookingModal";
 
-type Message = { role: "user" | "assistant"; content: string };
+/** `failed` marks a turn that got no reply; it stays on screen but is not sent again. */
+type Message = { role: "user" | "assistant"; content: string; failed?: boolean };
+
+/* Keep within the limits in app/api/chat/route.ts. */
+const MAX_INPUT_CHARS = 2000;
+const MAX_HISTORY = 20;
+
+function errorText(status?: number) {
+  if (status === 429) return "You've sent a lot of messages in a short time. Please wait a few minutes and try again.";
+  if (status === 400 || status === 413) return "I couldn't read that message. Please try a shorter one.";
+  return "Sorry, I can't reply right now. Please try again in a moment.";
+}
 
 const INITIAL_MESSAGE: Message = {
   role: "assistant",
@@ -80,13 +91,19 @@ export default function ChatWidget() {
     setInput("");
     setLoading(true);
     setMessages([...next, { role: "assistant", content: "" }]);
+    const history = next
+      .filter((m) => !m.failed)
+      .slice(-MAX_HISTORY)
+      .map(({ role, content }) => ({ role, content }));
+    let status: number | undefined;
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
+        body: JSON.stringify({ messages: history }),
       });
+      status = res.status;
       if (!res.ok || !res.body) throw new Error();
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -97,8 +114,13 @@ export default function ChatWidget() {
         acc += decoder.decode(value, { stream: true });
         setMessages([...next, { role: "assistant", content: acc }]);
       }
+      if (!acc.trim()) throw new Error();
     } catch {
-      setMessages([...next, { role: "assistant", content: "Something went wrong — try again or book a call directly." }]);
+      setMessages([
+        ...messages,
+        { ...userMsg, failed: true },
+        { role: "assistant", content: errorText(status), failed: true },
+      ]);
     } finally {
       setLoading(false);
     }
@@ -145,7 +167,7 @@ export default function ChatWidget() {
                     <RobotFace size={18} />
                   </div>
                 )}
-                <div className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                <div role={m.failed && m.role === "assistant" ? "alert" : undefined} className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                   m.role === "user"
                     ? "rounded-tr-sm bg-accent text-surface"
                     : "rounded-tl-sm bg-surface-muted text-ink"
@@ -159,7 +181,10 @@ export default function ChatWidget() {
                         <span className="h-1.5 w-1.5 rounded-full bg-muted animate-bounce" style={{ animationDelay: "300ms" }} />
                       </span>
                     )}
-                  {m.role === "assistant" && i > 0 && !(loading && i === messages.length - 1) && /\b(book|call)\b/i.test(m.content) && (
+                  {m.role === "assistant" && m.failed && (
+                    <a className="mt-2 block font-semibold text-accent underline" href="/contact">Contact our team</a>
+                  )}
+                  {m.role === "assistant" && !m.failed && i > 0 && !(loading && i === messages.length - 1) && /\b(book|call)\b/i.test(m.content) && (
                     <button
                       onClick={() => setBookingOpen(true)}
                       className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-surface transition-colors hover:bg-accent-strong"
@@ -180,6 +205,7 @@ export default function ChatWidget() {
               <textarea
                 aria-label="Message Logi" ref={inputRef}
                 rows={1}
+                maxLength={MAX_INPUT_CHARS}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={onKey}
