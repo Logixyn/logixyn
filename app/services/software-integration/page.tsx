@@ -81,6 +81,7 @@ export default function Page() {
           { href: "/blog/scope-api-connector", label: "How to scope an API connector" },
           { href: "/blog/connecting-crm-scheduling-accounting-without-reentry", label: "How to Connect CRM, Scheduling, and Accounting Without Ripping Out Your Existing Software" },
           { href: "/blog/quickbooks-field-service-integration-charlotte", label: "field service dispatch and QuickBooks handoff" },
+          { href: "/blog/replacing-legacy-access-and-excel-ops-trackers", label: "moving a legacy operations tracker into an internal portal" },
           { href: "/blog/integration-handoff", label: "Who owns an integration after launch?" },
           { href: "/security", label: "Review project safeguards" },
           { href: "/portfolio/ai-receptionist", label: "Voice platform case study" },

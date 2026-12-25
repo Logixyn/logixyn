@@ -193,6 +193,8 @@ export const wave2GuidePosts: BlogPost[] = [
       [
         "When the next step is connecting those systems rather than matching them by hand, see ",
         { text: "how dispatch records map to QuickBooks invoices", href: "/blog/quickbooks-field-service-integration-charlotte" },
+        ". For the work that happens before dispatch is complete, see ",
+        { text: "multi-crew intake and scheduling automation in Charlotte", href: "/blog/charlotte-service-business-intake-and-scheduling-automation" },
         ".",
       ],
       { h2: "Discuss Your Project" },
@@ -384,7 +386,9 @@ export const wave2GuidePosts: BlogPost[] = [
         { text: "nonprofit intake", href: "/blog/nonprofit-intake" },
         ". For ",
         { text: "volunteer intake and board-ready reporting for Charlotte nonprofits", href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte" },
-        ", see how verified hours and donor totals stay tied to the same records. If the staff hours spent reconciling these spreadsheets are what you want to size from your own inputs, the ",
+        ", see how verified hours and donor totals stay tied to the same records. For ",
+        { text: "multi-program grant compliance tracking for Charlotte nonprofits", href: "/nonprofits/multi-program-grant-compliance-tracking-charlotte" },
+        ", keep funder calendars, restricted funds, and sign-off gates on the same records. If the staff hours spent reconciling these spreadsheets are what you want to size from your own inputs, the ",
         { text: "Unbilled Work and Admin Time Estimator", href: "/tools/ops-leak-estimator" },
         " turns entered volumes and hours into illustrative figures. Those figures are not a measured result.",
       ],
@@ -623,6 +627,11 @@ export const wave2GuidePosts: BlogPost[] = [
       ],
       "A service coordinator keeps a shared spreadsheet of 40 open jobs. Three people edit it. At the Friday review, two copies disagree on 6 job statuses, and 2 jobs have no recorded approver. The spreadsheet still works as a list. It no longer works as the record of who approved the work.",
       "If an off-the-shelf product already uses those statuses and records the approver, that product is the candidate. If the approval depends on a rule the product cannot represent, and the side spreadsheet would remain, a custom portal that stores the job ID, the allowed statuses, the approver, and the audit trail is the candidate. The 6 disagreements and 2 missing approvers are the fictional symptoms to design against. They are not a measured result.",
+      [
+        "After that build-versus-buy decision, the next step is ",
+        { text: "migrating an Excel or Access tracker into a custom portal", href: "/blog/replacing-legacy-access-and-excel-ops-trackers" },
+        ": inventory the current tracker, normalize the records, validate each row, and run both systems in parallel until a named owner signs off.",
+      ],
       { h2: "Checklist before you commission a build" },
       {
         checklist: [
