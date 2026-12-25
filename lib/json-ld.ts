@@ -67,6 +67,28 @@ const topLevelPages: Record<string, string> = {
   "/technologies": "Technologies",
 };
 
+const verticalPages: Record<
+  string,
+  { parent: BreadcrumbItem; name: string }
+> = {
+  "/industries/field-service-contractors": {
+    parent: { name: "Who we serve", path: "/industries" },
+    name: "Field service contractors",
+  },
+  "/industries/property-and-restoration": {
+    parent: { name: "Who we serve", path: "/industries" },
+    name: "Property and restoration",
+  },
+  "/industries/freight-and-logistics": {
+    parent: { name: "Who we serve", path: "/industries" },
+    name: "Freight and logistics",
+  },
+  "/nonprofits/grant-and-impact-reporting": {
+    parent: { name: "Nonprofits", path: "/nonprofits" },
+    name: "Grant and impact reporting",
+  },
+};
+
 export function canonicalUrl(path: string): string {
   return path === "/" ? ORIGIN : `${ORIGIN}${path}`;
 }
@@ -139,6 +161,11 @@ export function breadcrumbsForPath(pathname: string): BreadcrumbItem[] | null {
 
   if (topLevelPages[path]) {
     return crumbs({ name: topLevelPages[path], path });
+  }
+
+  if (verticalPages[path]) {
+    const page = verticalPages[path];
+    return crumbs(page.parent, { name: page.name, path });
   }
 
   if (servicePages[path]) {
@@ -219,15 +246,64 @@ export function breadcrumbJsonLd(pathname: string): JsonLd | null {
   };
 }
 
-export function faqJsonLd(items: { q: string; a: string }[]): JsonLd {
+export function faqJsonLd(
+  items: { q: string; a: string }[],
+  path?: string,
+): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    ...(path ? { "@id": `${canonicalUrl(path)}#faq` } : {}),
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
+  };
+}
+
+/** Service JSON-LD for dedicated vertical landing pages. */
+export function verticalServiceJsonLd({
+  name,
+  description,
+  serviceType,
+  path,
+  audienceType,
+}: {
+  name: string;
+  description: string;
+  serviceType: string;
+  path: string;
+  audienceType: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${canonicalUrl(path)}#service`,
+    name,
+    description,
+    serviceType,
+    url: canonicalUrl(path),
+    provider: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: "Logixyn LLC",
+      url: ORIGIN,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Charlotte",
+        addressRegion: "NC",
+        addressCountry: "US",
+      },
+    },
+    areaServed: [
+      { "@type": "City", name: "Charlotte, North Carolina" },
+      { "@type": "State", name: "North Carolina" },
+    ],
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType,
+    },
   };
 }
 

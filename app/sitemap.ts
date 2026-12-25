@@ -10,9 +10,17 @@ const BASE = `https://${siteConfig.domain}`;
 
 /** Real content dates only. Routes without one leave lastModified out. */
 const HOW_WE_RUN_LASTMOD = "2026-12-22";
+const WAVE3_LASTMOD = "2026-12-25";
+const WAVE3_PATHS = new Set([
+  "/industries/field-service-contractors",
+  "/industries/property-and-restoration",
+  "/industries/freight-and-logistics",
+  "/nonprofits/grant-and-impact-reporting",
+]);
 
 function lastmodFor(path: string): string | undefined {
   if (path === "/how-we-run-on-ai") return HOW_WE_RUN_LASTMOD;
+  if (WAVE3_PATHS.has(path)) return WAVE3_LASTMOD;
   return (
     posts.find((p) => path === `/blog/${p.slug}`)?.date ??
     resources.find((r) => path === `/resources/${r.slug}`)?.date
@@ -37,9 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
     { path: "/portfolio", priority: 0.8, changeFrequency: "monthly" },
     { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/industries/field-service-contractors", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/industries/property-and-restoration", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/industries/freight-and-logistics", priority: 0.7, changeFrequency: "monthly" },
     { path: "/about", priority: 0.6, changeFrequency: "yearly" },
     { path: "/ai-opportunity-audit", priority: 0.9, changeFrequency: "monthly" },
     { path: "/nonprofits", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/nonprofits/grant-and-impact-reporting", priority: 0.7, changeFrequency: "monthly" },
     { path: "/ai-partnership", priority: 0.7, changeFrequency: "monthly" },
     { path: "/how-we-run-on-ai", priority: 0.6, changeFrequency: "monthly" },
     { path: "/charlotte", priority: 0.7, changeFrequency: "monthly" },
