@@ -1,0 +1,68 @@
+import { solutions } from "@/lib/solutions";
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/site-config";
+import { caseStudies } from "@/lib/case-studies";
+import { receptionistIndustries } from "@/lib/receptionist-industries";
+import { posts } from "@/lib/blog";
+
+const BASE = `https://${siteConfig.domain}`;
+
+/**
+ * Sitemap for Google Search Console. Static routes are listed explicitly and
+ * case-study detail pages are derived from lib/case-studies.ts, so adding a
+ * case study picks it up automatically. Add new top-level routes here.
+ */
+export default function sitemap(): MetadataRoute.Sitemap {
+  // Omit lastModified until per-page content dates are available.
+
+  const routes: Array<{
+    path: string;
+    priority: number;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  }> = [
+    { path: "/", priority: 1, changeFrequency: "weekly" },
+    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/solutions", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
+    { path: "/portfolio", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/about", priority: 0.6, changeFrequency: "yearly" },
+    { path: "/ai-opportunity-audit", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/nonprofits", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/ai-partnership", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/how-we-run-on-ai", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/charlotte", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/north-carolina", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/government", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/partners", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/security", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/services/ai-agents", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/services/workflow-automation", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/services/software-integration", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/services/websites", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/services/marketing-seo", priority: 0.7, changeFrequency: "monthly" },
+    ...solutions.map(({slug})=>({path:"/solutions/"+slug,priority:0.7,changeFrequency:"monthly" as const})),
+    ...receptionistIndustries.map((r) => ({
+      path: `/ai-receptionist/${r.slug}`,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
+    ...(posts.length
+      ? [{ path: "/blog", priority: 0.6, changeFrequency: "weekly" as const }]
+      : []),
+    ...posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.6, changeFrequency: "yearly" as const })),
+  ];
+
+  return [
+    ...routes.map(({ path, priority, changeFrequency }) => ({
+      url: `${BASE}${path}`,
+      changeFrequency,
+      priority,
+    })),
+    ...caseStudies.map((cs) => ({
+      url: `${BASE}/portfolio/${cs.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
+}

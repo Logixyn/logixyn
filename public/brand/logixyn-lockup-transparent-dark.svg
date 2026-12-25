@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 244" width="728" height="244">
+  <defs>
+  <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fbbf24"/>
+    <stop offset="100%" stop-color="#f59e0b"/>
+  </linearGradient></defs>
+  
+  <g transform="translate(56,56) scale(0.2578125)">
+    
+    
+  <g fill="none" stroke="url(#amber)" stroke-width="38" stroke-linecap="round">
+    <path d="M199.4,199.4 L137.2,137.2"/>
+    <path d="M312.6,199.4 L374.8,137.2"/>
+    <path d="M199.4,312.6 L137.2,374.8"/>
+    <path d="M312.6,312.6 L374.8,374.8"/>
+  </g>
+  <circle cx="256" cy="256" r="40" fill="url(#amber)"/>
+  </g>
+  <g transform="translate(228,91) scale(0.775)">
+    <g fill="none" stroke="#0c0a07" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0,0)"><path d="M6,6 V74 H50"/></g>
+    <g transform="translate(72,0)"><ellipse cx="28" cy="40" rx="22" ry="34"/></g>
+    <g transform="translate(144,0)"><path d="M46,20.5 A22,34 0 1,0 50,40 H34"/></g>
+    <g transform="translate(216,0)"><path d="M6,6 V74"/></g>
+    <g transform="translate(244,0)"><path d="M6,6 L50,74"/><path d="M50,6 L6,74"/></g>
+    <g transform="translate(316,0)"><path d="M6,6 L28,42 L50,6"/><path d="M28,42 V74"/></g>
+    <g transform="translate(388,0)"><path d="M6,74 V6 L50,74 V6"/></g>
+  </g>
+  </g>
+</svg>
