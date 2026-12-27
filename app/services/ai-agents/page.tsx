@@ -41,8 +41,9 @@ const faqs = [
 
 export const metadata = pageMetadata({
   path: "/services/ai-agents",
-  title: content[1] + " | Logixyn",
-  description: content[2],
+  title: "AI Agents and Phone Automation, Charlotte NC | Logixyn",
+  description:
+    "Logixyn builds AI agents for one narrow job at a time, such as collecting callback details or drafting routine replies, with a handoff to your staff.",
 });
 
 export default function Page() {

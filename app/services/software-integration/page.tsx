@@ -29,9 +29,9 @@ const faqs = [
 
 export const metadata = pageMetadata({
   path: "/services/software-integration",
-  title: "Custom software, APIs and systems integration | Logixyn",
+  title: "Custom Software and API Integration, Charlotte | Logixyn",
   description:
-    "Connect business tools or design a focused application when existing screens leave staff copying records by hand.",
+    "Connect the business tools you already use, or design a focused application when existing screens leave staff copying records from system to system.",
 });
 
 export default function Page() {

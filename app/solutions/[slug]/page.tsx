@@ -13,6 +13,15 @@ const topics: Record<string,string> = {
  "managed-ai":"Monitoring, Training and Support"
 }
 
+/** Search descriptions. The shorter `intro` stays as the visible page text. */
+const descriptions: Record<string,string> = {
+ communications:"Keep a shared inbox organized while your team controls replies. An assistant suggests a category and prepares a draft reply for staff to review.",
+ workflow:"Move routine requests between teams without losing track of approval. Incomplete items go back for correction before a manager can approve them.",
+ connect:"Connect customer records across a CRM, an ERP or a custom application. Matching uses account IDs, and conflicting changes are queued for review.",
+ intelligence:"Turn scattered records into reports teams read the same way, with agreed definitions, missing owners flagged and the last refresh time shown.",
+ "managed-ai":"Plan ongoing support for automation as tools and responsibilities change. Reviewers check exceptions, and rule changes are tested before rollout.",
+}
+
 type Props = {params:Promise<{slug:string}>};
 export function generateStaticParams(){return solutions.filter(({slug})=>slug!=="digital" && slug!=="voice-ai").map(({slug})=>({slug}))}
 async function solution({params}:Props){
@@ -21,7 +30,7 @@ async function solution({params}:Props){
 }
 export async function generateMetadata(props:Props){
  const item=await solution(props)
- return pageMetadata({path:"/solutions/"+item.slug,title:item.name+" | "+topics[item.slug],description:item.intro})
+ return pageMetadata({path:"/solutions/"+item.slug,title:item.name+" | "+topics[item.slug],description:descriptions[item.slug] ?? item.intro})
 }
 export default async function Solution(props:Props){
  const item=await solution(props)
