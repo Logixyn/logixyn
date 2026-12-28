@@ -146,7 +146,7 @@ export default function PortfolioPage() {
               </Link>
               <ul className="mt-4 flex flex-col gap-2 text-sm text-accent">
                 {(relatedBySlug[cs.slug] ?? []).map((link) => (
-                  <li key={link.href + link.label}>
+                  <li key={`${link.label}|${link.href}`}>
                     <Link className="underline underline-offset-4" href={link.href}>
                       {link.label}
                     </Link>
