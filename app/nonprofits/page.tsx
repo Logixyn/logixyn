@@ -48,8 +48,9 @@ const useCases = [
 
 const faqs = [
   {
-    q: "Does Logixyn provide general IT help-desk or managed desktop support for Charlotte nonprofits?",
-    a: "No. Logixyn helps with technology projects such as system integration, workflow support, websites and reporting. Day-to-day device support and help-desk coverage are outside this work.",
+    q: "Does Logixyn provide everyday IT support for Charlotte nonprofits?",
+    a: "Yes. We help nonprofits in the Charlotte area with accounts and email, computers and printers, Wi-Fi and networks, and security basics, on-site and remotely during weekday business hours. It is scoped separately from automation and reporting projects.",
+    link: { href: "/nonprofits/it-support-charlotte", label: "IT support for Charlotte nonprofits" },
   },
   {
     q: "Can you work with the donor database, email and spreadsheets we already use?",
@@ -80,7 +81,7 @@ export default function NonprofitsPage() {
           on the people you serve.
         </p>
         <p className="answer-first">
-          Logixyn helps Charlotte and North Carolina nonprofits and schools keep volunteer intake, donor follow-up, and board reporting consistent across the tools they already use. Staff review stays in the process, projects start with one recurring task, and general help-desk or managed desktop support is outside this work.
+          Logixyn helps Charlotte and North Carolina nonprofits and schools keep volunteer intake, donor follow-up, and board reporting consistent across the tools they already use. Staff review stays in the process, and projects start with one recurring task. Everyday IT support for Charlotte nonprofits is a separate service.
         </p>
         <div className="pt-4">
           <AuditButton href="/contact?intent=nonprofit" label="Discuss Your Organization&apos;s Needs" />
@@ -94,7 +95,9 @@ export default function NonprofitsPage() {
               Nonprofit technology, system integration and workflow support in Charlotte and North Carolina
             </h2>
             <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted">
-              Charlotte and North Carolina nonprofits often need volunteer intake, donor follow-up and board reporting to move cleanly between the tools they already use. Logixyn helps with that technology work: mapping the current process, connecting systems where access allows, and automating a repeatable step with staff review. General help-desk and managed IT support are not part of this work. Teams in Charlotte can also review our{" "}
+              Charlotte and North Carolina nonprofits often need volunteer intake, donor follow-up and board reporting to move cleanly between the tools they already use. Logixyn helps with that technology work: mapping the current process, connecting systems where access allows, and automating a repeatable step with staff review. Everyday help with accounts, computers and Wi-Fi is covered separately under{" "}
+              <Link href="/nonprofits/it-support-charlotte" className="text-accent underline">IT support for Charlotte nonprofits</Link>
+              . Teams in Charlotte can also review our{" "}
               <Link href="/charlotte" className="text-accent underline">Charlotte technology services</Link>
               {" "}and the broader{" "}
               <Link href="/services" className="text-accent underline">capabilities list</Link>.

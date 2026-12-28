@@ -207,6 +207,10 @@ const verticalPages: Record<
     parent: { name: "Who we serve", path: "/industries" },
     name: "Freight and logistics",
   },
+  "/nonprofits/it-support-charlotte": {
+    parent: { name: "Nonprofits", path: "/nonprofits" },
+    name: "IT support in Charlotte",
+  },
   "/nonprofits/grant-and-impact-reporting": {
     parent: { name: "Nonprofits", path: "/nonprofits" },
     name: "Grant and impact reporting",
@@ -714,6 +718,7 @@ function serviceOfferGraphJsonLd({
   serviceName,
   description,
   serviceType,
+  areaServed = SERVICE_AREA_SERVED,
   faqs,
 }: {
   path: string;
@@ -721,6 +726,7 @@ function serviceOfferGraphJsonLd({
   serviceName: string;
   description: string;
   serviceType: string;
+  areaServed?: typeof SERVICE_AREA_SERVED;
   faqs: FaqEntry[];
 }): JsonLd {
   return graphJsonLd([
@@ -742,7 +748,7 @@ function serviceOfferGraphJsonLd({
       serviceType,
       url: canonicalUrl(path),
       provider: { "@id": ORGANIZATION_ID },
-      areaServed: SERVICE_AREA_SERVED,
+      areaServed,
     },
     breadcrumbNode(path),
     faqNode(faqs, path),
@@ -824,6 +830,19 @@ export function marketingSeoPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
     description:
       "Help prospective customers recognize your business and find a service page that answers their question.",
     serviceType: "Search visibility and local SEO",
+    faqs,
+  });
+}
+
+export function nonprofitItSupportPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return serviceOfferGraphJsonLd({
+    path: "/nonprofits/it-support-charlotte",
+    pageName: "Nonprofit IT Support in Charlotte, NC | Logixyn",
+    serviceName: "IT support for Charlotte nonprofits",
+    description:
+      "Everyday IT support for nonprofits in the Charlotte area, on-site and remote during weekday business hours.",
+    serviceType: "Nonprofit IT support",
+    areaServed: [{ "@type": "City", name: "Charlotte" }],
     faqs,
   });
 }
