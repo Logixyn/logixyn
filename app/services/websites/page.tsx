@@ -44,8 +44,9 @@ const faqs = [
 
 export const metadata = pageMetadata({
   path: "/services/websites",
-  title: content[1] + " | Logixyn",
-  description: content[2],
+  title: "Website and Portal Development in Charlotte | Logixyn",
+  description:
+    "Logixyn designs websites and portals that help visitors find a service, complete a task and reach the right person, with upkeep agreed before launch.",
 });
 
 export default function Page() {

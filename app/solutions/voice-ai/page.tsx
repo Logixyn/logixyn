@@ -29,7 +29,8 @@ const faqs = [
 export const metadata = pageMetadata({
   path: "/solutions/voice-ai",
   title: "Logixyn Voice AI | AI Receptionist and Call Routing",
-  description: "Give callers a way to request an appointment when staff are busy.",
+  description:
+    "An AI receptionist asks callers for a preferred time and routes the request to your office. Staff confirm availability before any visit is booked.",
 });
 
 export default function VoiceAiPage() {

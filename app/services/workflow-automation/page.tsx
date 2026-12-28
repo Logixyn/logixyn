@@ -44,8 +44,9 @@ const faqs = [
 
 export const metadata = pageMetadata({
   path: "/services/workflow-automation",
-  title: content[1] + " | Logixyn",
-  description: content[2],
+  title: "Workflow Automation Services in Charlotte | Logixyn",
+  description:
+    "Trace how one request moves from the inbox to the person who completes it, keep staff approval where it matters, and measure a pilot before expanding.",
 });
 
 export default function Page() {

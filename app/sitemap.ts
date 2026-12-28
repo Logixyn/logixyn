@@ -26,12 +26,12 @@ const WAVE5_PATHS = new Set([
   "/nonprofits/multi-program-grant-compliance-tracking-charlotte",
 ]);
 
-/** Post-import substantive commits on main, all dated 2026-12-25. */
+/** Date of the last substantive content change to each page. */
 const SUBSTANTIVE_LASTMOD: Record<string, string> = {
   "/": "2026-12-25",
   "/services": "2026-12-25",
   "/solutions": "2026-12-25",
-  "/portfolio": "2026-12-25",
+  "/portfolio": "2026-12-27",
   "/industries": "2026-12-25",
   "/about": "2026-12-25",
   "/nonprofits": "2026-12-25",
@@ -41,12 +41,12 @@ const SUBSTANTIVE_LASTMOD: Record<string, string> = {
   "/government": "2026-12-25",
   "/partners": "2026-12-25",
   "/security": "2026-12-25",
-  "/services/ai-agents": "2026-12-25",
+  "/services/ai-agents": "2026-12-27",
   "/services/workflow-automation": "2026-12-25",
   "/services/software-integration": "2026-12-25",
-  "/services/websites": "2026-12-25",
-  "/services/marketing-seo": "2026-12-25",
-  "/solutions/voice-ai": "2026-12-25",
+  "/services/websites": "2026-12-27",
+  "/services/marketing-seo": "2026-12-27",
+  "/solutions/voice-ai": "2026-12-27",
   "/solutions/communications": "2026-12-25",
   "/solutions/workflow": "2026-12-25",
   "/solutions/connect": "2026-12-25",
@@ -58,7 +58,7 @@ const SUBSTANTIVE_LASTMOD: Record<string, string> = {
   "/ai-receptionist/salons-barbershops": "2026-12-25",
   "/ai-receptionist/professional-offices": "2026-12-25",
   "/blog": "2026-12-25",
-  "/resources": "2026-12-25",
+  "/resources": "2026-12-27",
   "/tools/ops-leak-estimator": "2026-12-25",
   "/portfolio/email-automation": "2026-12-25",
 };

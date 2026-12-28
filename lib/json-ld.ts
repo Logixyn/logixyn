@@ -594,7 +594,7 @@ export function workflowAutomationPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
       "@type": "WebPage",
       "@id": pageId("/services/workflow-automation", "webpage"),
       url: canonicalUrl("/services/workflow-automation"),
-      name: "Workflow automation for everyday operations | Logixyn",
+      name: "Workflow Automation Services in Charlotte | Logixyn",
       isPartOf: { "@id": WEBSITE_ID },
       speakable: SPEAKABLE,
     },
@@ -625,7 +625,7 @@ export function softwareIntegrationPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
       "@type": "WebPage",
       "@id": pageId("/services/software-integration", "webpage"),
       url: canonicalUrl("/services/software-integration"),
-      name: "Custom software, APIs and systems integration | Logixyn",
+      name: "Custom Software and API Integration, Charlotte | Logixyn",
       isPartOf: { "@id": WEBSITE_ID },
       speakable: SPEAKABLE,
     },
@@ -795,7 +795,7 @@ function collectionPageGraphJsonLd({
 export function aiAgentsPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
   return serviceOfferGraphJsonLd({
     path: "/services/ai-agents",
-    pageName: "AI agents and voice automation | Logixyn",
+    pageName: "AI Agents and Phone Automation, Charlotte NC | Logixyn",
     serviceName: "AI agents and voice automation",
     description:
       "Choose a narrow job for an agent, such as collecting callback details or drafting answers to routine requests.",
@@ -807,7 +807,7 @@ export function aiAgentsPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
 export function websitesPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
   return serviceOfferGraphJsonLd({
     path: "/services/websites",
-    pageName: "Websites, portals and digital experiences | Logixyn",
+    pageName: "Website and Portal Development in Charlotte | Logixyn",
     serviceName: "Websites, portals and digital experiences",
     description:
       "Help visitors find the right service, complete a task and reach the right person.",
@@ -819,7 +819,7 @@ export function websitesPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
 export function marketingSeoPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
   return serviceOfferGraphJsonLd({
     path: "/services/marketing-seo",
-    pageName: "Search visibility and local SEO | Logixyn",
+    pageName: "Local SEO and Search Visibility, Charlotte | Logixyn",
     serviceName: "Search visibility and local SEO",
     description:
       "Help prospective customers recognize your business and find a service page that answers their question.",

@@ -29,9 +29,9 @@ const faqs = [
 
 export const metadata = pageMetadata({
   path: "/services/marketing-seo",
-  title: "Search visibility and local SEO | Logixyn",
+  title: "Local SEO and Search Visibility, Charlotte | Logixyn",
   description:
-    "Help prospective customers recognize your business and find a service page that answers their question.",
+    "We review how people find your business, whether public profiles match your site, and whether each service page answers the question a customer asked.",
 });
 
 export default function Page() {

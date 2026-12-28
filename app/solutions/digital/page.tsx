@@ -12,7 +12,8 @@ import { serviceJsonLd } from "@/lib/json-ld";
 export const metadata: Metadata = pageMetadata({
   path: "/solutions/digital",
   title: "Logixyn Digital | Websites, Portals and Custom Apps",
-  description: "Design a website, portal or custom application around a task visitors need to finish.",
+  description:
+    "Design a website, portal or custom application around the task visitors need to finish, with keyboard access, phone layouts and failed forms tested.",
 });
 
 const faqs = [
