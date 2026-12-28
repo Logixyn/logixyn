@@ -13,7 +13,7 @@ import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/nonprofits",
-  title: "Nonprofit Technology & Workflow Automation | Logixyn",
+  title: "Nonprofit Technology and Automation, Charlotte | Logixyn",
   description:
     "Technology and workflow automation for nonprofits & schools. Donor thank-yous, volunteer scheduling, grant deadlines, and reporting.",
 });

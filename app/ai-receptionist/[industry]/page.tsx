@@ -60,6 +60,15 @@ export default async function ReceptionistIndustryPage({ params }: Props) {
               </Reveal>
             ))}
           </div>
+          {r.slug === "hvac-plumbing" && (
+            <p className="mt-8 max-w-3xl leading-relaxed text-muted">
+              Once the visit is done, the completed job still has to reach accounting. See{" "}
+              <Link href="/industries/field-service-contractors" className="text-accent underline underline-offset-4">
+                operations and billing systems for field service contractors
+              </Link>
+              .
+            </p>
+          )}
         </div>
       </section>
 
@@ -127,7 +136,7 @@ export default async function ReceptionistIndustryPage({ params }: Props) {
       </section>
 
       <div className="mx-auto flex max-w-6xl flex-wrap gap-6 px-5 text-accent">
-        <Link href="/solutions/voice-ai">Explore Logixyn Voice AI</Link>
+        <Link href="/solutions/voice-ai">AI receptionist for Charlotte businesses</Link>
         <Link href={r.slug === "property-management" ? "/portfolio/email-automation" : "/portfolio/ai-receptionist"}>Related case study</Link>
         <Link href={"/contact?topic=" + r.slug}>{r.slug === "property-management" ? "Discuss a property workflow" : r.slug === "salons-barbershops" ? "Explore salon booking automation" : r.slug === "professional-offices" ? "Discuss professional intake" : "Discuss service intake"}</Link>
       </div>
