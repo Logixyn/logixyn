@@ -60,7 +60,10 @@ const SUBSTANTIVE_LASTMOD: Record<string, string> = {
   "/blog": "2026-12-25",
   "/resources": "2026-12-27",
   "/tools/ops-leak-estimator": "2026-12-25",
-  "/portfolio/email-automation": "2026-12-25",
+  "/portfolio/ai-receptionist": "2026-12-28",
+  "/portfolio/email-automation": "2026-12-28",
+  "/portfolio/service-brand-site": "2026-12-28",
+  "/portfolio/charter-school-website": "2026-12-28",
 };
 
 function lastmodFor(path: string): string | undefined {
