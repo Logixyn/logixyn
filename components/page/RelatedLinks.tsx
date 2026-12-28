@@ -18,7 +18,7 @@ export default function RelatedLinks({
       {intro ? <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">{intro}</p> : null}
       <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-accent">
         {links.map((link) => (
-          <li key={link.href + link.label}>
+          <li key={`${link.label}|${link.href}`}>
             <Link className="underline underline-offset-4" href={link.href}>
               {link.label}
             </Link>
