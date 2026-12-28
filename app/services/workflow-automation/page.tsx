@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BriefPage from "@/components/page/BriefPage";
 import CapabilityTable from "@/components/page/CapabilityTable";
 import JsonLd from "@/components/seo/JsonLd";
@@ -62,6 +63,7 @@ export default function Page() {
         faqs={faqs}
         faqTitle="Common questions about workflow automation"
         afterBody={
+          <>
           <CapabilityTable
             embedded
             label="Workflow automation stages"
@@ -84,6 +86,14 @@ export default function Page() {
               ],
             ]}
           />
+          <p className="mt-8 max-w-3xl leading-relaxed text-muted">
+            In a field service business, the request to trace is often a finished job on its way to an invoice. See{" "}
+            <Link href="/industries/field-service-contractors" className="text-accent underline underline-offset-4">
+              billing workflows for field service contractors
+            </Link>
+            .
+          </p>
+          </>
         }
       />
     </>

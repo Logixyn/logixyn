@@ -127,6 +127,7 @@ export default function Page() {
           { href: "/industries/property-and-restoration", label: "Property and restoration work orders" },
           { href: "/industries/freight-and-logistics", label: "Freight dispatch-to-POD billing verification" },
           { href: "/ai-receptionist/hvac-plumbing", label: "Logixyn Voice AI for field services" },
+          { href: "/solutions/voice-ai", label: "AI receptionist for Charlotte businesses" },
           { href: "/north-carolina", label: "North Carolina nonprofit and school projects" },
           { href: "/nonprofits", label: "Technology support for nonprofits and schools" },
           { href: "/nonprofits/grant-and-impact-reporting", label: "Grant and impact reporting" },

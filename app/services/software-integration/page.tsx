@@ -1,3 +1,4 @@
+import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { softwareIntegrationPageGraphJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
@@ -54,6 +55,13 @@ export default function Page() {
         <h2 className="text-3xl font-bold">Connect the systems your team already uses</h2>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted">
           Software integration starts with one change that should travel between two systems. Logixyn maps the records, agrees on field ownership and builds a complete path that staff can test. Custom software is used when a connector cannot support the screens or approval rules the work requires.
+        </p>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          For contractors, the record is often a completed job that needs to match a posted invoice. See how that works in{" "}
+          <Link href="/industries/field-service-contractors" className="text-accent underline underline-offset-4">
+            dispatch and accounting systems for field service contractors
+          </Link>
+          .
         </p>
       </section>
 

@@ -564,7 +564,7 @@ export function nonprofitsPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
       "@type": "WebPage",
       "@id": pageId("/nonprofits", "webpage"),
       url: canonicalUrl("/nonprofits"),
-      name: "Nonprofit Technology & Workflow Automation | Logixyn",
+      name: "Nonprofit Technology and Automation, Charlotte | Logixyn",
       isPartOf: { "@id": WEBSITE_ID },
       speakable: SPEAKABLE,
     },
@@ -831,7 +831,7 @@ export function marketingSeoPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
 export function voiceAiPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
   return serviceOfferGraphJsonLd({
     path: "/solutions/voice-ai",
-    pageName: "Logixyn Voice AI | AI Receptionist and Call Routing",
+    pageName: "AI Receptionist in Charlotte, NC | Logixyn Voice AI",
     serviceName: "Logixyn Voice AI",
     description: "Give callers a way to request an appointment when staff are busy.",
     serviceType: "AI Receptionist and Call Routing",
