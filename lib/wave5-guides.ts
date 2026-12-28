@@ -148,6 +148,8 @@ export const wave5GuidePosts: BlogPost[] = [
       [
         "For connecting the portal to systems that stay in place, see ",
         { text: "software integration", href: "/services/software-integration" },
+        ". For the public site and authenticated portal split, see ",
+        { text: "Websites, portals and digital experiences", href: "/services/websites" },
         ". For the steps around the tracker that can be automated after the records are stable, see ",
         { text: "workflow automation", href: "/services/workflow-automation" },
         ".",
@@ -228,6 +230,11 @@ export const wave5GuidePosts: BlogPost[] = [
       ],
       { h2: "Capture each lead once" },
       "A lead should enter one intake record, even if the customer calls and also submits a form.",
+      [
+        "When the first step is collecting callback details or drafting a routine answer, see ",
+        { text: "AI agents and voice automation", href: "/services/ai-agents" },
+        ".",
+      ],
       {
         table: {
           headers: ["Intake field", "Why it is captured", "If it is missing"],

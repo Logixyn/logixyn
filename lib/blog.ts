@@ -243,7 +243,12 @@ export const posts: BlogPost[] = [
       {
         "h2": "Which option should you choose?"
       },
-      "For repeated questions with approved answers, pilot automated intake during a limited window. For complex or emotionally sensitive calls, prioritize trained people. A mixed model can route routine requests while preserving a direct human option. Compare total monthly costs, including transfers, setup, call minutes and time spent resolving errors."
+      "For repeated questions with approved answers, pilot automated intake during a limited window. For complex or emotionally sensitive calls, prioritize trained people. A mixed model can route routine requests while preserving a direct human option. Compare total monthly costs, including transfers, setup, call minutes and time spent resolving errors.",
+      [
+        "For appointment requests and call routing with staff confirmation, see ",
+        { "text": "Logixyn Voice AI", "href": "/solutions/voice-ai" },
+        "."
+      ]
     ]
   },
   {

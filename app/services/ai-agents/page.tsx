@@ -1,6 +1,7 @@
 import BriefPage from "@/components/page/BriefPage";
+import CapabilityTable from "@/components/page/CapabilityTable";
 import JsonLd from "@/components/seo/JsonLd";
-import { servicePageJsonLd } from "@/lib/json-ld";
+import { aiAgentsPageGraphJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 const content = [
@@ -15,7 +16,9 @@ const content = [
   "Email Agent|/solutions/communications",
   "Compare answering options|/blog/receptionist-options",
   "How to test an AI agent before it acts|/blog/agent-review",
-  "Technology solutions in Charlotte|/charlotte"
+  "Technology solutions in Charlotte|/charlotte",
+  "Charlotte service business intake and scheduling automation|/blog/charlotte-service-business-intake-and-scheduling-automation",
+  "Intelligent voice and customer intake platform|/portfolio/ai-receptionist",
 ];
 
 const opening =
@@ -43,11 +46,47 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  const service = servicePageJsonLd("/services/ai-agents");
   return (
     <>
-      {service ? <JsonLd data={service} /> : null}
-      <BriefPage content={content} path="/services/ai-agents" opening={opening} faqs={faqs} faqTitle="Common questions about AI agents" />
+      <JsonLd data={aiAgentsPageGraphJsonLd(faqs)} />
+      <BriefPage
+        content={content}
+        path="/services/ai-agents"
+        opening={opening}
+        openingClassName="answer-first"
+        includeJsonLd={false}
+        faqs={faqs}
+        faqTitle="Common questions about AI agents"
+        beforeBody={
+          <CapabilityTable
+            embedded
+            label="AI agent jobs, agent actions, and staff ownership"
+            headers={["Job", "Agent may do", "Staff keeps"]}
+            rows={[
+              [
+                "Collect callback details",
+                "Record the caller, reason, and preferred time",
+                "Confirm the callback and any commitment",
+              ],
+              [
+                "Draft a routine answer",
+                "Draft from approved service information",
+                "Approve anything that changes a policy, price, or exception",
+              ],
+              [
+                "Caller asks for a person",
+                "Offer the handoff",
+                "The named queue owner takes the request",
+              ],
+              [
+                "Calendar or inbox is offline",
+                "Surface the failed handoff",
+                "The backup contact can still see the request",
+              ],
+            ]}
+          />
+        }
+      />
     </>
   );
 }

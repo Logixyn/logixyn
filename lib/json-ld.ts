@@ -23,6 +23,12 @@ const SPEAKABLE = {
   cssSelector: [".answer-first"],
 };
 
+const SERVICE_AREA_SERVED = [
+  { "@type": "City", name: "Charlotte" },
+  { "@type": "AdministrativeArea", name: "Mecklenburg County" },
+  { "@type": "State", name: "North Carolina" },
+];
+
 /** Canonical Organization / ProfessionalService node. Referenced sitewide by `@id`. */
 export function organizationNode(): JsonLd {
   return {
@@ -700,4 +706,191 @@ export function servicesHubGraphJsonLd(faqs: FaqEntry[]): JsonLd {
     breadcrumbNode("/services"),
     faqNode(faqs, "/services"),
   ]);
+}
+
+function serviceOfferGraphJsonLd({
+  path,
+  pageName,
+  serviceName,
+  description,
+  serviceType,
+  faqs,
+}: {
+  path: string;
+  pageName: string;
+  serviceName: string;
+  description: string;
+  serviceType: string;
+  faqs: FaqEntry[];
+}): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "WebPage",
+      "@id": pageId(path, "webpage"),
+      url: canonicalUrl(path),
+      name: pageName,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": pageId(path, "service") },
+      speakable: SPEAKABLE,
+    },
+    {
+      "@type": "Service",
+      "@id": pageId(path, "service"),
+      name: serviceName,
+      description,
+      serviceType,
+      url: canonicalUrl(path),
+      provider: { "@id": ORGANIZATION_ID },
+      areaServed: SERVICE_AREA_SERVED,
+    },
+    breadcrumbNode(path),
+    faqNode(faqs, path),
+  ]);
+}
+
+function collectionPageGraphJsonLd({
+  path,
+  pageName,
+  listId,
+  listName,
+  items,
+  faqs,
+}: {
+  path: string;
+  pageName: string;
+  listId: string;
+  listName: string;
+  items: { name: string; path: string }[];
+  faqs: FaqEntry[];
+}): JsonLd {
+  return graphJsonLd([
+    organizationNode(),
+    {
+      "@type": "CollectionPage",
+      "@id": pageId(path, "webpage"),
+      url: canonicalUrl(path),
+      name: pageName,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORGANIZATION_ID },
+      mainEntity: { "@id": pageId(path, listId) },
+      speakable: SPEAKABLE,
+    },
+    {
+      "@type": "ItemList",
+      "@id": pageId(path, listId),
+      name: listName,
+      itemListElement: items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: canonicalUrl(item.path),
+      })),
+    },
+    breadcrumbNode(path),
+    faqNode(faqs, path),
+  ]);
+}
+
+export function aiAgentsPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return serviceOfferGraphJsonLd({
+    path: "/services/ai-agents",
+    pageName: "AI agents and voice automation | Logixyn",
+    serviceName: "AI agents and voice automation",
+    description:
+      "Choose a narrow job for an agent, such as collecting callback details or drafting answers to routine requests.",
+    serviceType: "AI agents and voice automation",
+    faqs,
+  });
+}
+
+export function websitesPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return serviceOfferGraphJsonLd({
+    path: "/services/websites",
+    pageName: "Websites, portals and digital experiences | Logixyn",
+    serviceName: "Websites, portals and digital experiences",
+    description:
+      "Help visitors find the right service, complete a task and reach the right person.",
+    serviceType: "Websites, portals and digital experiences",
+    faqs,
+  });
+}
+
+export function marketingSeoPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return serviceOfferGraphJsonLd({
+    path: "/services/marketing-seo",
+    pageName: "Search visibility and local SEO | Logixyn",
+    serviceName: "Search visibility and local SEO",
+    description:
+      "Help prospective customers recognize your business and find a service page that answers their question.",
+    serviceType: "Search visibility and local SEO",
+    faqs,
+  });
+}
+
+export function voiceAiPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return serviceOfferGraphJsonLd({
+    path: "/solutions/voice-ai",
+    pageName: "Logixyn Voice AI | AI Receptionist and Call Routing",
+    serviceName: "Logixyn Voice AI",
+    description: "Give callers a way to request an appointment when staff are busy.",
+    serviceType: "AI Receptionist and Call Routing",
+    faqs,
+  });
+}
+
+export function resourcesPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return collectionPageGraphJsonLd({
+    path: "/resources",
+    pageName: "Worksheets and Planning Guides | Logixyn Resources",
+    listId: "list",
+    listName: "Logixyn worksheets and planning guides",
+    items: [
+      {
+        name: "Job-to-invoice reconciliation worksheet",
+        path: "/resources/job-to-invoice-reconciliation",
+      },
+      {
+        name: "Unbilled Work and Admin Time Estimator",
+        path: "/tools/ops-leak-estimator",
+      },
+      {
+        name: "How Field Service Contractors Catch Unbilled Work Between Dispatch and Accounting",
+        path: "/blog/field-service-dispatch-to-invoice-gaps",
+      },
+      {
+        name: "Unique Participants vs. Total Attendance",
+        path: "/blog/nonprofit-grant-reporting-unique-participants",
+      },
+    ],
+    faqs,
+  });
+}
+
+export function portfolioPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return collectionPageGraphJsonLd({
+    path: "/portfolio",
+    pageName: "Selected Technology Work | Logixyn",
+    listId: "list",
+    listName: "Selected Logixyn technology work",
+    items: [
+      {
+        name: "Intelligent voice and customer intake platform",
+        path: "/portfolio/ai-receptionist",
+      },
+      {
+        name: "Communications and workflow automation",
+        path: "/portfolio/email-automation",
+      },
+      {
+        name: "Digital experience for a field services business",
+        path: "/portfolio/service-brand-site",
+      },
+      {
+        name: "Digital experience for an educational organization",
+        path: "/portfolio/charter-school-website",
+      },
+    ],
+    faqs,
+  });
 }

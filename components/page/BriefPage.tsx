@@ -9,6 +9,7 @@ export default function BriefPage({
   path,
   opening,
   openingClassName,
+  beforeBody,
   afterBody,
   faqs,
   faqTitle,
@@ -19,6 +20,7 @@ export default function BriefPage({
   /** Replaces the short intro on the page; the intro still serves as the meta description. */
   opening?: string;
   openingClassName?: string;
+  beforeBody?: ReactNode;
   afterBody?: ReactNode;
   faqs?: FaqItem[];
   faqTitle?: string;
@@ -38,7 +40,8 @@ export default function BriefPage({
         <Link className="mt-4 inline-block rounded-pill bg-accent px-6 py-3 text-base font-semibold text-surface" href={links[0].split("|")[1]}>{links[0].split("|")[0]}</Link>
       </PageHero>
       <div className="mx-auto max-w-5xl px-5 pb-24">
-        <div className="grid gap-6 sm:grid-cols-2">
+        {beforeBody}
+        <div className={`grid gap-6 sm:grid-cols-2${beforeBody ? " mt-10" : ""}`}>
           {sections.map(item => {
             const [heading, text] = item.split("|");
             return <section key={heading} className="rounded-card border border-line bg-surface-muted p-7">

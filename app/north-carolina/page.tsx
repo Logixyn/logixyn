@@ -87,6 +87,7 @@ export default function Page() {
           { href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", label: "Charlotte nonprofit volunteer intake and reporting" },
           { href: "/portfolio/charter-school-website", label: "Education website example" },
           { href: "/charlotte", label: "Charlotte business automation" },
+          { href: "/services/marketing-seo", label: "Search visibility and local SEO" },
         ]}
       />
       <FaqList items={faqs} title="Common questions from North Carolina teams" includeJsonLd={false} />

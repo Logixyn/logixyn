@@ -1036,6 +1036,11 @@ export const verticalLandings: VerticalLanding[] = [
       },
       "Donor reporting can use the same verified totals, with donor communication preferences respected. Staff approve every figure before it is shared with the board or with donors. The reporting system prepares the draft. It does not send it.",
       [
+        "Worksheets and planning material for reviewing operational records are collected under ",
+        { text: "Worksheets and planning guides", href: "/resources" },
+        ".",
+      ],
+      [
         "For the broader reporting model, see ",
         { text: "Charlotte nonprofit grant and impact reporting", href: "/nonprofits/grant-and-impact-reporting" },
         " and ",
@@ -1166,6 +1171,8 @@ export const verticalLandings: VerticalLanding[] = [
       [
         "For unique participants versus total attendance, which belongs in impact reporting rather than in the compliance ledger, see ",
         { text: "unique participants vs. total attendance", href: "/blog/nonprofit-grant-reporting-unique-participants" },
+        ". Planning worksheets for reviewing records before a packet is assembled are listed under ",
+        { text: "Worksheets and planning guides", href: "/resources" },
         ". For the broader nonprofit practice, see ",
         { text: "how Logixyn works with nonprofits", href: "/nonprofits" },
         ".",
