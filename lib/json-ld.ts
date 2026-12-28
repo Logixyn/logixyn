@@ -207,6 +207,10 @@ const verticalPages: Record<
     parent: { name: "Who we serve", path: "/industries" },
     name: "Freight and logistics",
   },
+  "/nonprofits/it-support-charlotte": {
+    parent: { name: "Nonprofits", path: "/nonprofits" },
+    name: "IT support in Charlotte",
+  },
   "/nonprofits/grant-and-impact-reporting": {
     parent: { name: "Nonprofits", path: "/nonprofits" },
     name: "Grant and impact reporting",
@@ -564,7 +568,7 @@ export function nonprofitsPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
       "@type": "WebPage",
       "@id": pageId("/nonprofits", "webpage"),
       url: canonicalUrl("/nonprofits"),
-      name: "Nonprofit Technology & Workflow Automation | Logixyn",
+      name: "Nonprofit Technology and Automation, Charlotte | Logixyn",
       isPartOf: { "@id": WEBSITE_ID },
       speakable: SPEAKABLE,
     },
@@ -714,6 +718,7 @@ function serviceOfferGraphJsonLd({
   serviceName,
   description,
   serviceType,
+  areaServed = SERVICE_AREA_SERVED,
   faqs,
 }: {
   path: string;
@@ -721,6 +726,7 @@ function serviceOfferGraphJsonLd({
   serviceName: string;
   description: string;
   serviceType: string;
+  areaServed?: typeof SERVICE_AREA_SERVED;
   faqs: FaqEntry[];
 }): JsonLd {
   return graphJsonLd([
@@ -742,7 +748,7 @@ function serviceOfferGraphJsonLd({
       serviceType,
       url: canonicalUrl(path),
       provider: { "@id": ORGANIZATION_ID },
-      areaServed: SERVICE_AREA_SERVED,
+      areaServed,
     },
     breadcrumbNode(path),
     faqNode(faqs, path),
@@ -828,10 +834,23 @@ export function marketingSeoPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
   });
 }
 
+export function nonprofitItSupportPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
+  return serviceOfferGraphJsonLd({
+    path: "/nonprofits/it-support-charlotte",
+    pageName: "Nonprofit IT Support in Charlotte, NC | Logixyn",
+    serviceName: "IT support for Charlotte nonprofits",
+    description:
+      "Everyday IT support for nonprofits in the Charlotte area, on-site and remote during weekday business hours.",
+    serviceType: "Nonprofit IT support",
+    areaServed: [{ "@type": "City", name: "Charlotte" }],
+    faqs,
+  });
+}
+
 export function voiceAiPageGraphJsonLd(faqs: FaqEntry[]): JsonLd {
   return serviceOfferGraphJsonLd({
     path: "/solutions/voice-ai",
-    pageName: "Logixyn Voice AI | AI Receptionist and Call Routing",
+    pageName: "AI Receptionist in Charlotte, NC | Logixyn Voice AI",
     serviceName: "Logixyn Voice AI",
     description: "Give callers a way to request an appointment when staff are busy.",
     serviceType: "AI Receptionist and Call Routing",

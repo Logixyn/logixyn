@@ -83,6 +83,7 @@ export default function Page() {
         title="Related North Carolina resources"
         links={[
           { href: "/nonprofits", label: "Technology and workflow support for nonprofits" },
+          { href: "/nonprofits/it-support-charlotte", label: "IT support for Charlotte nonprofits" },
           { href: "/blog/nonprofit-intake", label: "Nonprofit intake and reporting checklist" },
           { href: "/nonprofits/volunteer-intake-and-donor-reporting-charlotte", label: "Charlotte nonprofit volunteer intake and reporting" },
           { href: "/portfolio/charter-school-website", label: "Education website example" },

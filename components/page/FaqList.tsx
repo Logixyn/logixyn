@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
-export type FaqItem = { q: string; a: string };
+/** `link` shows below the answer and stays out of the structured data. */
+export type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
 
 /** Accessible FAQ accordion (native <details>) with FAQPage structured data. */
 export default function FaqList({
@@ -33,6 +35,11 @@ export default function FaqList({
                 <ChevronDown size={18} aria-hidden className="shrink-0 text-muted transition-transform group-open:rotate-180" />
               </summary>
               <p className="mt-3 text-base leading-relaxed text-muted">{f.a}</p>
+              {f.link ? (
+                <Link href={f.link.href} className="mt-3 inline-block text-accent underline underline-offset-4">
+                  {f.link.label}
+                </Link>
+              ) : null}
             </details>
           ))}
         </div>

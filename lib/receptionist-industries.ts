@@ -26,7 +26,7 @@ export const receptionistIndustries: ReceptionistIndustry[] = [
     "name": "HVAC & plumbing",
     "metaTitle": "AI Receptionist for HVAC and Plumbing | Logixyn",
     "metaDescription": "Give HVAC and plumbing callers a way to request routine service while technicians are on a job. Collect a callback number and preferred day for staff.",
-    "h1": "AI receptionist for hvac & plumbing",
+    "h1": "AI receptionist for HVAC and plumbing",
     "intro": "Give callers a way to request help with routine service visits. Define what Logixyn Voice AI can collect and when staff take over.",
     "scenarios": [
       {
