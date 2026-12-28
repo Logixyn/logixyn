@@ -107,15 +107,37 @@ export default async function CaseStudyPage({ params }: Props) {
             </section>
           </Reveal>
         ))}
+        <Reveal>
+          <section>
+            <h2 className="font-heading text-2xl font-bold">{cs.steps.heading}</h2>
+            {cs.steps.intro ? <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">{cs.steps.intro}</p> : null}
+            <ol className="mt-4 max-w-3xl list-decimal space-y-3 pl-6 text-base leading-relaxed text-muted marker:text-accent">
+              {cs.steps.items.map((item) => <li key={item}>{item}</li>)}
+            </ol>
+          </section>
+        </Reveal>
+        <Reveal>
+          <section>
+            <h2 className="font-heading text-2xl font-bold">{cs.people.heading}</h2>
+            <ul className="mt-4 max-w-3xl list-disc space-y-3 pl-6 text-base leading-relaxed text-muted marker:text-accent">
+              {cs.people.items.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        </Reveal>
+        <Reveal>
+          <section>
+            <h2 className="font-heading text-2xl font-bold">What is a demonstration</h2>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">{cs.demonstration}</p>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+              {cs.service.lead}
+              <Link className="text-accent underline underline-offset-4" href={cs.service.href}>{cs.service.label}</Link>.
+            </p>
+          </section>
+        </Reveal>
       </div>
 
       <div className="mt-12 flex flex-wrap gap-5 text-accent underline">
-        {cs.slug === "ai-receptionist" && (
-          <>
-            <Link href="/solutions/voice-ai">Explore Logixyn Voice AI</Link>
-            <Link href="/services/ai-agents">AI agents and voice automation</Link>
-          </>
-        )}
+        {cs.slug === "ai-receptionist" && <Link href="/solutions/voice-ai">Explore Logixyn Voice AI</Link>}
         {cs.slug === "email-automation" && (
           <>
             <Link href="/solutions/communications">Explore Email Agent</Link>
