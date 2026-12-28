@@ -130,6 +130,7 @@ export default function Page() {
           { href: "/solutions/voice-ai", label: "AI receptionist for Charlotte businesses" },
           { href: "/north-carolina", label: "North Carolina nonprofit and school projects" },
           { href: "/nonprofits", label: "Technology support for nonprofits and schools" },
+          { href: "/nonprofits/it-support-charlotte", label: "IT support for Charlotte nonprofits" },
           { href: "/nonprofits/grant-and-impact-reporting", label: "Grant and impact reporting" },
           { href: "/blog/custom-internal-portal-vs-spreadsheets", label: "When Charlotte Businesses Outgrow Spreadsheets: Custom Operations Portals vs. Off-the-Shelf SaaS" },
           { href: "/blog/workflow-automation-vs-hiring-ops-admin", label: "automation or another ops admin: a cost comparison for Charlotte teams" },
