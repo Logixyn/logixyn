@@ -28,7 +28,11 @@ export default function WhoWeServe() {
               <HeartHandshake size={26} className="text-accent" strokeWidth={1.75} aria-hidden />
               <h3 className="mt-5 font-heading text-xl font-semibold">Nonprofits &amp; education</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                Explore volunteer scheduling, donor communication and school websites with staff oversight.
+                Explore volunteer scheduling, donor communication and school websites with staff oversight. We also provide{" "}
+                <Link href="/nonprofits/it-support-charlotte" className="text-accent underline underline-offset-4">
+                  IT support for Charlotte nonprofits
+                </Link>
+                .
               </p>
               <Link
                 href="/nonprofits"

@@ -85,7 +85,11 @@ export default function ServicesPage() {
             Software, automation, integration, websites and search visibility
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted">
-            Logixyn is a Charlotte technology company that builds custom software, connects existing systems and automates repeatable work. AI agents are used where they fit. You can start with a website, a connector or a single workflow.
+            Logixyn is a Charlotte technology company that builds custom software, connects existing systems and automates repeatable work. AI agents are used where they fit. You can start with a website, a connector or a single workflow. For nonprofits only, we also provide everyday{" "}
+            <Link href="/nonprofits/it-support-charlotte" className="text-accent underline underline-offset-4">
+              IT support for Charlotte nonprofits
+            </Link>
+            .
           </p>
           <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-6 text-base leading-relaxed text-muted">
             <li>If staff repeat the same steps between tools, start with workflow automation.</li>
